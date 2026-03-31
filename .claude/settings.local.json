@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create:*)",
+      "Bash(npx create-vite@latest . --template react-ts)",
+      "Bash(npm init:*)",
+      "Bash(npm install:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npx vite:*)",
+      "Bash(node -e \":*)",
+      "Bash(wc -l src/data/mockData.ts src/pages/*.tsx src/components/*.tsx)",
+      "Bash(npm run:*)",
+      "Bash(wc:*)"
+    ]
+  }
+}
