@@ -7,6 +7,7 @@ Endpoints:
   GET  /companies               — paginated company list with filters
   GET  /companies/{number}      — full company detail
   GET  /companies/{number}/financials — time-series financials with YoY growth
+  GET  /companies/{number}/financials/statements — full 3-statement reconstruction
   POST /rag/query               — RAG query against company filings
   POST /chat                    — streaming chatbot (company-contextual or general)
   POST /admin/refresh-bulk-csv  — manual trigger of bulk CSV refresh
@@ -33,7 +34,7 @@ from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
-from sqlalchemy import func, select, text
+from sqlalchemy import func, select, text, update as sa_update
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -182,23 +183,118 @@ def _compute_yoy(financials: list[Financial]) -> list[dict]:
             "cost_of_sales": fin.cost_of_sales,
             "gross_profit": fin.gross_profit,
             "operating_profit": fin.operating_profit,
-            "net_profit": fin.net_profit,
+            "profit_after_tax": fin.profit_after_tax,
             "depreciation": fin.depreciation,
             "amortisation": fin.amortisation,
             "total_assets": fin.total_assets,
             "total_liabilities": fin.total_liabilities,
             "net_assets": fin.net_assets,
-            "fixed_assets": fin.fixed_assets,
-            "current_assets": fin.current_assets,
-            "creditors": fin.creditors,
+            "total_fixed_assets": fin.total_fixed_assets,
+            "total_current_assets": fin.total_current_assets,
             "cash": fin.cash,
             "employee_count": fin.employee_count,
             "gross_margin_pct": fin.gross_margin_pct,
+            "operating_margin_pct": fin.operating_margin_pct,
+            "net_margin_pct": fin.net_margin_pct,
             "ebitda": fin.ebitda,
             "ebitda_margin": fin.ebitda_margin,
+            "net_debt": fin.net_debt,
             "revenue_yoy_growth": yoy,
         })
     return result
+
+
+# ── Statement map: section → ordered field list ───────────────────────────────
+
+_STATEMENT_MAP: dict[str, list[str]] = {
+    "income_statement": [
+        "revenue", "cost_of_sales", "gross_profit", "distribution_costs",
+        "admin_expenses", "other_operating_income", "operating_profit",
+        "finance_income", "finance_costs", "profit_before_tax",
+        "tax_expense", "profit_after_tax", "exceptional_items",
+        "depreciation", "amortisation", "employee_costs", "dividends",
+    ],
+    "balance_sheet.non_current_assets": [
+        "intangible_assets", "goodwill", "tangible_fixed_assets",
+        "right_of_use_assets", "investment_properties", "investments_fixed",
+    ],
+    "balance_sheet.current_assets": [
+        "inventories", "trade_receivables", "other_receivables",
+        "cash", "short_term_investments",
+    ],
+    "balance_sheet.current_liabilities": [
+        "trade_payables", "other_payables", "accruals_deferred_income",
+        "short_term_borrowings", "current_tax_liability",
+    ],
+    "balance_sheet.non_current_liabilities": [
+        "long_term_borrowings", "lease_liabilities_noncurrent", "provisions",
+        "pension_obligations", "deferred_tax",
+    ],
+    "balance_sheet.equity": [
+        "share_capital", "share_premium", "retained_earnings",
+        "other_reserves", "minority_interest",
+    ],
+    "cash_flow_statement": [
+        "cash_from_operations", "tax_paid", "net_cash_operating",
+        "capex_ppe", "capex_intangibles", "proceeds_disposal_ppe",
+        "acquisitions", "investment_income_received", "net_cash_investing",
+        "proceeds_borrowings", "repayment_borrowings", "dividends_paid_cf",
+        "lease_payments", "net_cash_financing",
+        "net_change_cash", "opening_cash", "closing_cash",
+    ],
+    "derived_metrics": [
+        "gross_margin_pct", "operating_margin_pct", "net_margin_pct",
+        "ebitda", "ebitda_margin", "total_capex", "fcf",
+        "net_debt", "current_ratio",
+    ],
+    "supplementary": [
+        "employee_count", "director_remuneration", "audit_fees",
+    ],
+}
+
+# Section totals: section_path → db column name
+_SECTION_TOTALS: dict[str, str] = {
+    "balance_sheet.non_current_assets": "total_fixed_assets",
+    "balance_sheet.current_assets": "total_current_assets",
+    "balance_sheet.current_liabilities": "total_current_liabilities",
+    "balance_sheet.non_current_liabilities": "total_noncurrent_liabilities",
+    "balance_sheet.equity": "total_equity",
+}
+
+
+def _build_statements_response(company: Company, fin: Financial) -> dict:
+    def g(field: str):
+        return getattr(fin, field, None)
+
+    response: dict = {
+        "company_number": company.company_number,
+        "company_name": company.company_name,
+        "period_end_date": fin.period_end_date,
+        "period_start_date": fin.period_start_date,
+        "is_consolidated": fin.is_consolidated,
+        "data_quality": fin.data_quality,
+        "currency": fin.currency or "GBP",
+    }
+
+    for section_path, fields in _STATEMENT_MAP.items():
+        sec_data = {f: g(f) for f in fields}
+        if section_path in _SECTION_TOTALS:
+            sec_data["total"] = g(_SECTION_TOTALS[section_path])
+
+        parts = section_path.split(".", 1)
+        if len(parts) == 1:
+            response[parts[0]] = sec_data
+        else:
+            if parts[0] not in response:
+                response[parts[0]] = {}
+            response[parts[0]][parts[1]] = sec_data
+
+    # Top-level balance sheet scalars
+    response["balance_sheet"]["total_assets"] = g("total_assets")
+    response["balance_sheet"]["total_liabilities"] = g("total_liabilities")
+    response["balance_sheet"]["net_assets"] = g("net_assets")
+
+    return response
 
 
 # ─── Endpoints ────────────────────────────────────────────────────────────────
@@ -413,6 +509,56 @@ async def get_financials(number: str, session: AsyncSession = Depends(get_sessio
     return {"company_number": number, "financials": _compute_yoy(company.financials)}
 
 
+@app.get("/companies/{number}/financials/statements")
+async def get_financial_statements(
+    number: str,
+    year: Optional[int] = Query(None, description="Filter to a specific year (YYYY)"),
+    years: Optional[str] = Query(None, description="Pass 'all' to return all periods"),
+    consolidated: Optional[bool] = Query(None, description="True=consolidated only, False=standalone only"),
+    session: AsyncSession = Depends(get_session),
+):
+    co_result = await session.execute(
+        select(Company).where(Company.company_number == number)
+    )
+    company = co_result.scalar_one_or_none()
+    if not company:
+        raise HTTPException(status_code=404, detail="Company not found")
+
+    q = (
+        select(Financial)
+        .where(
+            Financial.company_id == company.id,
+            Financial.is_comparative == False,
+        )
+        .order_by(Financial.period_end_date.desc())
+    )
+
+    if consolidated is True:
+        q = q.where(Financial.is_consolidated == True)
+    elif consolidated is False:
+        q = q.where(Financial.is_consolidated == False)
+
+    if year is not None:
+        q = q.where(func.extract("year", Financial.period_end_date) == year)
+
+    fin_result = await session.execute(q)
+    financials = list(fin_result.scalars().all())
+
+    # If consolidated preference not specified, prefer consolidated rows if any exist
+    if consolidated is None and financials:
+        consolidated_rows = [f for f in financials if f.is_consolidated]
+        if consolidated_rows:
+            financials = consolidated_rows
+
+    if not financials:
+        raise HTTPException(status_code=404, detail="No financial data found for this company")
+
+    if years == "all":
+        return [_build_statements_response(company, fin) for fin in financials]
+
+    return _build_statements_response(company, financials[0])
+
+
 @app.post("/rag/query")
 async def rag_query(req: RAGQueryRequest):
     result = rag_index.query(req.question, company_number=req.company_number)
@@ -595,6 +741,56 @@ def cli_load_bulk(
         await init_db()
         summary = await run_bulk_load(test_mode=test, force=force)
         typer.echo(f"Bulk load summary: {summary}")
+
+    asyncio.run(_run())
+
+
+@cli.command("enrich")
+def cli_enrich(
+    limit: int = typer.Option(0, "--limit", help="Max companies to process (0 = all)"),
+    force: bool = typer.Option(False, "--force", help="Re-ingest even if recently updated"),
+):
+    """Fetch officers, filings, and financials for companies already in the DB."""
+    async def _run():
+        await init_db()
+        async with AsyncSessionLocal() as session:
+            q = select(Company.company_number)
+            if not force:
+                has_financials = (
+                    select(Financial.company_id)
+                    .where(Financial.company_id == Company.id)
+                    .correlate(Company)
+                    .exists()
+                )
+                q = q.where(~has_financials)
+            q = q.order_by(Company.company_number.asc())
+            if limit > 0:
+                q = q.limit(limit)
+
+            result = await session.execute(q)
+            company_numbers = [row[0] for row in result.fetchall()]
+
+        if not company_numbers:
+            typer.echo("No companies to enrich.")
+            return
+
+        typer.echo(f"Enriching {len(company_numbers)} companies...")
+
+        async with AsyncSessionLocal() as session:
+            job = IngestionJob(
+                job_type=JobType.bulk,
+                parameters={"source": "enrich", "force": force},
+                status=JobStatus.pending,
+            )
+            session.add(job)
+            await session.commit()
+            await session.refresh(job)
+
+
+            await run_ingestion_job(job, company_numbers, session)
+
+        typer.echo(f"Enrichment complete: {len(company_numbers)} companies processed.")
+        await ch_client.close()
 
     asyncio.run(_run())
 

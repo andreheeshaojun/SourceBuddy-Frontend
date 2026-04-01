@@ -7,6 +7,7 @@ alembic
 ixbrl-parse
 beautifulsoup4
 lxml
+pdfplumber
 sentence-transformers
 faiss-cpu
 llama-cpp-python

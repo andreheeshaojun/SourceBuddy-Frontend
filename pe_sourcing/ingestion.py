@@ -45,11 +45,13 @@ from db import (
     Narrative,
     NarrativeSectionType,
     Officer,
+    PdfExtractionLog,
     PSC,
     TagAudit,
 )
 from dedup import run_dedup
-from ixbrl_parser import parse_ixbrl_file
+from ixbrl_parser import _derive_fields, parse_ixbrl_file
+from pdf_parser import parse_pdf_with_llm
 
 logger = logging.getLogger(__name__)
 
@@ -340,6 +342,111 @@ async def _download_and_store_filing(
     return db_filing
 
 
+def _build_financial_row(company_id: int, filing_date, is_group: bool, v: dict) -> Financial:
+    """Construct a Financial ORM object from a values dict."""
+    return Financial(
+        company_id=company_id,
+        period_end_date=v.get("period_end_date"),
+        period_start_date=v.get("period_start_date"),
+        filing_date=filing_date,
+        data_quality=v.get("data_quality"),
+        is_consolidated=is_group,
+        is_comparative=v.get("is_comparative", False),
+        currency=v.get("currency"),
+        extraction_source=v.get("extraction_source", "ixbrl"),
+        # Income Statement
+        revenue=v.get("revenue"),
+        cost_of_sales=v.get("cost_of_sales"),
+        gross_profit=v.get("gross_profit"),
+        distribution_costs=v.get("distribution_costs"),
+        admin_expenses=v.get("admin_expenses"),
+        other_operating_income=v.get("other_operating_income"),
+        operating_profit=v.get("operating_profit"),
+        finance_income=v.get("finance_income"),
+        finance_costs=v.get("finance_costs"),
+        profit_before_tax=v.get("profit_before_tax"),
+        tax_expense=v.get("tax_expense"),
+        profit_after_tax=v.get("profit_after_tax"),
+        exceptional_items=v.get("exceptional_items"),
+        depreciation=v.get("depreciation"),
+        amortisation=v.get("amortisation"),
+        employee_costs=v.get("employee_costs"),
+        dividends=v.get("dividends"),
+        # Balance Sheet: Non-current assets
+        intangible_assets=v.get("intangible_assets"),
+        goodwill=v.get("goodwill"),
+        tangible_fixed_assets=v.get("tangible_fixed_assets"),
+        right_of_use_assets=v.get("right_of_use_assets"),
+        investment_properties=v.get("investment_properties"),
+        investments_fixed=v.get("investments_fixed"),
+        total_fixed_assets=v.get("total_fixed_assets"),
+        # Balance Sheet: Current assets
+        inventories=v.get("inventories"),
+        trade_receivables=v.get("trade_receivables"),
+        other_receivables=v.get("other_receivables"),
+        cash=v.get("cash"),
+        short_term_investments=v.get("short_term_investments"),
+        total_current_assets=v.get("total_current_assets"),
+        # Balance Sheet: Totals
+        total_assets=v.get("total_assets"),
+        # Balance Sheet: Current liabilities
+        trade_payables=v.get("trade_payables"),
+        other_payables=v.get("other_payables"),
+        accruals_deferred_income=v.get("accruals_deferred_income"),
+        short_term_borrowings=v.get("short_term_borrowings"),
+        current_tax_liability=v.get("current_tax_liability"),
+        total_current_liabilities=v.get("total_current_liabilities"),
+        # Balance Sheet: Non-current liabilities
+        long_term_borrowings=v.get("long_term_borrowings"),
+        lease_liabilities_noncurrent=v.get("lease_liabilities_noncurrent"),
+        provisions=v.get("provisions"),
+        pension_obligations=v.get("pension_obligations"),
+        deferred_tax=v.get("deferred_tax"),
+        total_noncurrent_liabilities=v.get("total_noncurrent_liabilities"),
+        # Balance Sheet: Equity
+        total_liabilities=v.get("total_liabilities"),
+        net_assets=v.get("net_assets"),
+        share_capital=v.get("share_capital"),
+        share_premium=v.get("share_premium"),
+        retained_earnings=v.get("retained_earnings"),
+        other_reserves=v.get("other_reserves"),
+        total_equity=v.get("total_equity"),
+        minority_interest=v.get("minority_interest"),
+        # Cash Flow
+        cash_from_operations=v.get("cash_from_operations"),
+        tax_paid=v.get("tax_paid"),
+        net_cash_operating=v.get("net_cash_operating"),
+        capex_ppe=v.get("capex_ppe"),
+        capex_intangibles=v.get("capex_intangibles"),
+        proceeds_disposal_ppe=v.get("proceeds_disposal_ppe"),
+        acquisitions=v.get("acquisitions"),
+        investment_income_received=v.get("investment_income_received"),
+        net_cash_investing=v.get("net_cash_investing"),
+        proceeds_borrowings=v.get("proceeds_borrowings"),
+        repayment_borrowings=v.get("repayment_borrowings"),
+        dividends_paid_cf=v.get("dividends_paid_cf"),
+        lease_payments=v.get("lease_payments"),
+        net_cash_financing=v.get("net_cash_financing"),
+        net_change_cash=v.get("net_change_cash"),
+        opening_cash=v.get("opening_cash"),
+        closing_cash=v.get("closing_cash"),
+        # Supplementary
+        employee_count=v.get("employee_count"),
+        director_remuneration=v.get("director_remuneration"),
+        audit_fees=v.get("audit_fees"),
+        # Derived
+        gross_margin_pct=v.get("gross_margin_pct"),
+        operating_margin_pct=v.get("operating_margin_pct"),
+        net_margin_pct=v.get("net_margin_pct"),
+        ebitda=v.get("ebitda"),
+        ebitda_margin=v.get("ebitda_margin"),
+        total_capex=v.get("total_capex"),
+        fcf=v.get("fcf"),
+        net_debt=v.get("net_debt"),
+        current_ratio=v.get("current_ratio"),
+    )
+
+
 async def _ingest_financials(
     company: Company,
     db_filing: Filing,
@@ -347,7 +454,7 @@ async def _ingest_financials(
     session: AsyncSession,
 ):
     if db_filing.filing_format == FilingFormat.pdf:
-        logger.info("Skipping financial extraction for PDF filing: %s", db_filing.local_file_path)
+        await _ingest_pdf_financials(company, db_filing, is_group, session)
         return
 
     parse_result = parse_ixbrl_file(
@@ -377,41 +484,96 @@ async def _ingest_financials(
         )
         fin = result.scalar_one_or_none()
 
-        v = period.values
+        v = {**period.values, "period_end_date": period.period_end_date,
+             "period_start_date": period.period_start_date, "extraction_source": "ixbrl"}
         if fin is None:
-            fin = Financial(
-                company_id=company.id,
-                period_end_date=period.period_end_date,
-                period_start_date=period.period_start_date,
-                filing_date=db_filing.filing_date,
-                data_quality=v.get("data_quality"),
-                is_consolidated=is_group,
-                is_comparative=v.get("is_comparative", False),
-                revenue=v.get("revenue"),
-                cost_of_sales=v.get("cost_of_sales"),
-                gross_profit=v.get("gross_profit"),
-                operating_profit=v.get("operating_profit"),
-                net_profit=v.get("net_profit"),
-                depreciation=v.get("depreciation"),
-                amortisation=v.get("amortisation"),
-                total_assets=v.get("total_assets"),
-                total_liabilities=v.get("total_liabilities"),
-                net_assets=v.get("net_assets"),
-                fixed_assets=v.get("fixed_assets"),
-                current_assets=v.get("current_assets"),
-                creditors=v.get("creditors"),
-                cash=v.get("cash"),
-                employee_count=v.get("employee_count"),
-                gross_margin_pct=v.get("gross_margin_pct"),
-                ebitda=v.get("ebitda"),
-                ebitda_margin=v.get("ebitda_margin"),
-            )
+            fin = _build_financial_row(company.id, db_filing.filing_date, is_group, v)
             session.add(fin)
         else:
             # Only overwrite comparative rows with dedicated filing data
-            if fin.is_comparative and not v.get("is_comparative"):
-                fin.revenue = v.get("revenue") or fin.revenue
+            if fin.is_comparative and not period.values.get("is_comparative"):
+                fin.revenue = period.values.get("revenue") or fin.revenue
                 fin.is_comparative = False
+                fin.extraction_source = "ixbrl"
+
+
+async def _ingest_pdf_financials(
+    company: Company,
+    db_filing: Filing,
+    is_group: bool,
+    session: AsyncSession,
+):
+    """Extract financials from a PDF filing via LLM and upsert to DB."""
+    success = False
+    detected_unit = None
+    warnings = []
+    error_message = None
+
+    try:
+        pdf_data = parse_pdf_with_llm(
+            db_filing.local_file_path,
+            company.company_number,
+            db_filing.filing_date,
+        )
+
+        if pdf_data is None:
+            error_message = "parse_pdf_with_llm returned None"
+        else:
+            detected_unit = pdf_data.get("unit")
+            warnings = pdf_data.get("validation_warnings", [])
+            period_end = pdf_data.get("period_end_date")
+
+            result = await session.execute(
+                select(Financial).where(
+                    Financial.company_id == company.id,
+                    Financial.period_end_date == period_end,
+                    Financial.is_consolidated == is_group,
+                )
+            )
+            fin = result.scalar_one_or_none()
+
+            if fin is not None and fin.extraction_source == "ixbrl":
+                # iXBRL data takes priority — never overwrite with PDF extraction
+                logger.info(
+                    "Skipping PDF upsert for %s period %s: iXBRL data already present",
+                    company.company_number, period_end,
+                )
+                success = True
+            else:
+                derived = _derive_fields(pdf_data)
+                pdf_data.update(derived)
+                pdf_data.setdefault("is_comparative", False)
+
+                if fin is None:
+                    fin = _build_financial_row(
+                        company.id, db_filing.filing_date, is_group, pdf_data
+                    )
+                    session.add(fin)
+                else:
+                    # Overwrite existing pdf_llm row
+                    for attr, val in pdf_data.items():
+                        if hasattr(fin, attr) and attr not in ("id", "company_id"):
+                            setattr(fin, attr, val)
+
+                success = True
+
+    except Exception as exc:
+        error_message = str(exc)
+        logger.error(
+            "PDF financial ingestion failed for %s: %s",
+            company.company_number, exc, exc_info=True,
+        )
+
+    log_entry = PdfExtractionLog(
+        company_number=company.company_number,
+        filing_date=db_filing.filing_date,
+        attempted_at=datetime.utcnow(),
+        success=success,
+        detected_unit=detected_unit,
+        validation_warnings=warnings or None,
+        error_message=error_message,
+    )
+    session.add(log_entry)
 
 
 async def _extract_narratives(
