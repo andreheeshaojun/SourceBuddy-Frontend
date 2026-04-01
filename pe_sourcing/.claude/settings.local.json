@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.venv/Scripts/alembic upgrade:*)",
+      "Bash(python -m alembic upgrade head)",
+      "Bash(python -c \"import asyncpg; print\\('asyncpg ok'\\)\")",
+      "Bash(python -c ':*)",
+      "Bash(python:*)",
+      "Bash(nslookup db.eynhywwdozuomvthzlqz.supabase.co)",
+      "Bash(ipconfig:*)"
+    ]
+  }
+}

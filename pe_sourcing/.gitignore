@@ -1,0 +1,14 @@
+.env
+models/
+filings/
+faiss_index/
+__pycache__/
+*.gguf
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
