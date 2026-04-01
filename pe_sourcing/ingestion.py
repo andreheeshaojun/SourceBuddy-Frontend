@@ -50,6 +50,7 @@ from db import (
     TagAudit,
 )
 from dedup import run_dedup
+import financial_computations
 from ixbrl_parser import _derive_fields, parse_ixbrl_file
 from pdf_parser import parse_pdf_with_llm
 
@@ -488,6 +489,11 @@ async def _ingest_financials(
              "period_start_date": period.period_start_date, "extraction_source": "ixbrl"}
         if fin is None:
             fin = _build_financial_row(company.id, db_filing.filing_date, is_group, v)
+            audit_entries = financial_computations.compute(
+                fin, company.company_number, db_filing.filing_date
+            )
+            for ae in audit_entries:
+                session.add(TagAudit(**ae))
             session.add(fin)
         else:
             # Only overwrite comparative rows with dedicated filing data
@@ -495,6 +501,11 @@ async def _ingest_financials(
                 fin.revenue = period.values.get("revenue") or fin.revenue
                 fin.is_comparative = False
                 fin.extraction_source = "ixbrl"
+                audit_entries = financial_computations.compute(
+                    fin, company.company_number, db_filing.filing_date
+                )
+                for ae in audit_entries:
+                    session.add(TagAudit(**ae))
 
 
 async def _ingest_pdf_financials(
@@ -554,6 +565,12 @@ async def _ingest_pdf_financials(
                     for attr, val in pdf_data.items():
                         if hasattr(fin, attr) and attr not in ("id", "company_id"):
                             setattr(fin, attr, val)
+
+                audit_entries = financial_computations.compute(
+                    fin, company.company_number, db_filing.filing_date
+                )
+                for ae in audit_entries:
+                    session.add(TagAudit(**ae))
 
                 success = True
 
@@ -710,6 +727,9 @@ async def ingest_company(company_number: str, semaphore: asyncio.Semaphore) -> b
                     await _ingest_financials(company, db_filing, is_group, session)
                     await _extract_narratives(company, db_filing, session)
 
+            # Flush so cross-period query sees all newly written Financial rows
+            await session.flush()
+            await financial_computations.compute_cross_period(company.id, session)
             await session.commit()
             return True
 

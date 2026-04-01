@@ -142,32 +142,132 @@ class Financial(Base):
     period_start_date: Mapped[Optional[date]] = mapped_column()
     filing_date: Mapped[Optional[date]] = mapped_column()
     data_quality: Mapped[Optional[str]] = mapped_column(Enum(DataQuality))
+    currency: Mapped[Optional[str]] = mapped_column(String(3))
     is_consolidated: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     is_comparative: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    extraction_source: Mapped[Optional[str]] = mapped_column(String(20), server_default="ixbrl")
 
-    # P&L
+    # ── Income Statement ───────────────────────────────────────────────────────
     revenue: Mapped[Optional[float]] = mapped_column(Float)
     cost_of_sales: Mapped[Optional[float]] = mapped_column(Float)
     gross_profit: Mapped[Optional[float]] = mapped_column(Float)
+    distribution_costs: Mapped[Optional[float]] = mapped_column(Float)
+    admin_expenses: Mapped[Optional[float]] = mapped_column(Float)
+    other_operating_income: Mapped[Optional[float]] = mapped_column(Float)
     operating_profit: Mapped[Optional[float]] = mapped_column(Float)
-    net_profit: Mapped[Optional[float]] = mapped_column(Float)
+    finance_income: Mapped[Optional[float]] = mapped_column(Float)
+    finance_costs: Mapped[Optional[float]] = mapped_column(Float)
+    profit_before_tax: Mapped[Optional[float]] = mapped_column(Float)
+    tax_expense: Mapped[Optional[float]] = mapped_column(Float)
+    profit_after_tax: Mapped[Optional[float]] = mapped_column(Float)
+    exceptional_items: Mapped[Optional[float]] = mapped_column(Float)
     depreciation: Mapped[Optional[float]] = mapped_column(Float)
     amortisation: Mapped[Optional[float]] = mapped_column(Float)
+    employee_costs: Mapped[Optional[float]] = mapped_column(Float)
+    dividends: Mapped[Optional[float]] = mapped_column(Float)
 
-    # Balance sheet
+    # ── Balance Sheet: Non-current assets ─────────────────────────────────────
+    intangible_assets: Mapped[Optional[float]] = mapped_column(Float)
+    goodwill: Mapped[Optional[float]] = mapped_column(Float)
+    tangible_fixed_assets: Mapped[Optional[float]] = mapped_column(Float)
+    right_of_use_assets: Mapped[Optional[float]] = mapped_column(Float)
+    investment_properties: Mapped[Optional[float]] = mapped_column(Float)
+    investments_fixed: Mapped[Optional[float]] = mapped_column(Float)
+    total_fixed_assets: Mapped[Optional[float]] = mapped_column(Float)
+
+    # ── Balance Sheet: Current assets ─────────────────────────────────────────
+    inventories: Mapped[Optional[float]] = mapped_column(Float)
+    trade_receivables: Mapped[Optional[float]] = mapped_column(Float)
+    other_receivables: Mapped[Optional[float]] = mapped_column(Float)
+    cash: Mapped[Optional[float]] = mapped_column(Float)
+    short_term_investments: Mapped[Optional[float]] = mapped_column(Float)
+    total_current_assets: Mapped[Optional[float]] = mapped_column(Float)
+
+    # ── Balance Sheet: Totals ─────────────────────────────────────────────────
     total_assets: Mapped[Optional[float]] = mapped_column(Float)
+
+    # ── Balance Sheet: Current liabilities ────────────────────────────────────
+    trade_payables: Mapped[Optional[float]] = mapped_column(Float)
+    other_payables: Mapped[Optional[float]] = mapped_column(Float)
+    accruals_deferred_income: Mapped[Optional[float]] = mapped_column(Float)
+    short_term_borrowings: Mapped[Optional[float]] = mapped_column(Float)
+    current_tax_liability: Mapped[Optional[float]] = mapped_column(Float)
+    total_current_liabilities: Mapped[Optional[float]] = mapped_column(Float)
+
+    # ── Balance Sheet: Non-current liabilities ────────────────────────────────
+    long_term_borrowings: Mapped[Optional[float]] = mapped_column(Float)
+    lease_liabilities_noncurrent: Mapped[Optional[float]] = mapped_column(Float)
+    provisions: Mapped[Optional[float]] = mapped_column(Float)
+    pension_obligations: Mapped[Optional[float]] = mapped_column(Float)
+    deferred_tax: Mapped[Optional[float]] = mapped_column(Float)
+    total_noncurrent_liabilities: Mapped[Optional[float]] = mapped_column(Float)
+
+    # ── Balance Sheet: Equity ─────────────────────────────────────────────────
     total_liabilities: Mapped[Optional[float]] = mapped_column(Float)
     net_assets: Mapped[Optional[float]] = mapped_column(Float)
-    fixed_assets: Mapped[Optional[float]] = mapped_column(Float)
-    current_assets: Mapped[Optional[float]] = mapped_column(Float)
-    creditors: Mapped[Optional[float]] = mapped_column(Float)
-    cash: Mapped[Optional[float]] = mapped_column(Float)
-    employee_count: Mapped[Optional[float]] = mapped_column(Float)
+    share_capital: Mapped[Optional[float]] = mapped_column(Float)
+    share_premium: Mapped[Optional[float]] = mapped_column(Float)
+    retained_earnings: Mapped[Optional[float]] = mapped_column(Float)
+    other_reserves: Mapped[Optional[float]] = mapped_column(Float)
+    total_equity: Mapped[Optional[float]] = mapped_column(Float)
+    minority_interest: Mapped[Optional[float]] = mapped_column(Float)
 
-    # Derived
+    # ── Cash Flow Statement ────────────────────────────────────────────────────
+    cash_from_operations: Mapped[Optional[float]] = mapped_column(Float)
+    tax_paid: Mapped[Optional[float]] = mapped_column(Float)
+    net_cash_operating: Mapped[Optional[float]] = mapped_column(Float)
+    capex_ppe: Mapped[Optional[float]] = mapped_column(Float)
+    capex_intangibles: Mapped[Optional[float]] = mapped_column(Float)
+    proceeds_disposal_ppe: Mapped[Optional[float]] = mapped_column(Float)
+    acquisitions: Mapped[Optional[float]] = mapped_column(Float)
+    investment_income_received: Mapped[Optional[float]] = mapped_column(Float)
+    net_cash_investing: Mapped[Optional[float]] = mapped_column(Float)
+    proceeds_borrowings: Mapped[Optional[float]] = mapped_column(Float)
+    repayment_borrowings: Mapped[Optional[float]] = mapped_column(Float)
+    dividends_paid_cf: Mapped[Optional[float]] = mapped_column(Float)
+    lease_payments: Mapped[Optional[float]] = mapped_column(Float)
+    net_cash_financing: Mapped[Optional[float]] = mapped_column(Float)
+    net_change_cash: Mapped[Optional[float]] = mapped_column(Float)
+    opening_cash: Mapped[Optional[float]] = mapped_column(Float)
+    closing_cash: Mapped[Optional[float]] = mapped_column(Float)
+
+    # ── Supplementary ─────────────────────────────────────────────────────────
+    employee_count: Mapped[Optional[float]] = mapped_column(Float)
+    director_remuneration: Mapped[Optional[float]] = mapped_column(Float)
+    audit_fees: Mapped[Optional[float]] = mapped_column(Float)
+
+    # ── Derived metrics (single-row) ──────────────────────────────────────────
     gross_margin_pct: Mapped[Optional[float]] = mapped_column(Float)
+    operating_margin_pct: Mapped[Optional[float]] = mapped_column(Float)
+    net_margin_pct: Mapped[Optional[float]] = mapped_column(Float)
     ebitda: Mapped[Optional[float]] = mapped_column(Float)
     ebitda_margin: Mapped[Optional[float]] = mapped_column(Float)
+    return_on_assets: Mapped[Optional[float]] = mapped_column(Float)
+    return_on_equity: Mapped[Optional[float]] = mapped_column(Float)
+    total_capex: Mapped[Optional[float]] = mapped_column(Float)
+    fcf: Mapped[Optional[float]] = mapped_column(Float)
+    fcf_fallback: Mapped[Optional[float]] = mapped_column(Float)
+    cash_conversion: Mapped[Optional[float]] = mapped_column(Float)
+    capex_to_revenue: Mapped[Optional[float]] = mapped_column(Float)
+    net_debt: Mapped[Optional[float]] = mapped_column(Float)
+    net_debt_to_ebitda: Mapped[Optional[float]] = mapped_column(Float)
+    current_ratio: Mapped[Optional[float]] = mapped_column(Float)
+    quick_ratio: Mapped[Optional[float]] = mapped_column(Float)
+    debt_to_equity: Mapped[Optional[float]] = mapped_column(Float)
+    interest_cover: Mapped[Optional[float]] = mapped_column(Float)
+    asset_turnover: Mapped[Optional[float]] = mapped_column(Float)
+    revenue_per_employee: Mapped[Optional[float]] = mapped_column(Float)
+    profit_per_employee: Mapped[Optional[float]] = mapped_column(Float)
+
+    # ── Derived metrics (cross-period; stored on the more recent row) ─────────
+    revenue_yoy_growth: Mapped[Optional[float]] = mapped_column(Float)
+    profit_yoy_growth: Mapped[Optional[float]] = mapped_column(Float)
+    ebitda_yoy_growth: Mapped[Optional[float]] = mapped_column(Float)
+    revenue_cagr_3yr: Mapped[Optional[float]] = mapped_column(Float)
+    revenue_cagr_5yr: Mapped[Optional[float]] = mapped_column(Float)
+
+    # ── Validation ────────────────────────────────────────────────────────────
+    validation_warnings: Mapped[Optional[dict]] = mapped_column(JSONB)
 
     company: Mapped["Company"] = relationship(back_populates="financials")
 
@@ -249,6 +349,19 @@ class TagAudit(Base):
     raw_tag_name: Mapped[Optional[str]] = mapped_column(Text)
     mapped_to_field: Mapped[Optional[str]] = mapped_column(String(100))
     context_period: Mapped[Optional[str]] = mapped_column(String(50))
+
+
+class PdfExtractionLog(Base):
+    __tablename__ = "pdf_extraction_log"
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    company_number: Mapped[Optional[str]] = mapped_column(String(20), index=True)
+    filing_date: Mapped[Optional[date]] = mapped_column()
+    attempted_at: Mapped[datetime] = mapped_column(DateTime, nullable=False)
+    success: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    detected_unit: Mapped[Optional[str]] = mapped_column(String(20))
+    validation_warnings: Mapped[Optional[list]] = mapped_column(JSONB)
+    error_message: Mapped[Optional[str]] = mapped_column(Text)
 
 
 # ─── DB helpers ───────────────────────────────────────────────────────────────
