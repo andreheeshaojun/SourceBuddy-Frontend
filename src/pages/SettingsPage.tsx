@@ -138,7 +138,7 @@ function PipelineStagesTab() {
               type="text"
               value={stage.name}
               onChange={e => updateStage(stage.id, { name: e.target.value })}
-              className="text-sm font-medium text-slate-800 border border-transparent rounded-md px-2 py-1 focus:outline-none focus:border-indigo-400 focus:bg-indigo-50 hover:border-slate-300 hover:bg-white transition-colors bg-transparent"
+              className="text-sm font-medium text-slate-800 border border-transparent rounded-md px-2 py-1 focus:outline-none focus:border-gray-500 focus:bg-gray-100 hover:border-slate-300 hover:bg-white transition-colors bg-transparent"
             />
             <input
               type="number"
@@ -168,7 +168,7 @@ function PipelineStagesTab() {
 
       <button
         onClick={addStage}
-        className="mt-3 flex items-center gap-2 text-sm font-medium text-indigo-600 hover:text-indigo-800 px-3 py-2 rounded-lg hover:bg-indigo-50 transition-colors"
+        className="mt-3 flex items-center gap-2 text-sm font-medium text-gray-900 hover:text-black px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors"
       >
         <Plus size={15} /> Add stage
       </button>
@@ -193,7 +193,7 @@ function PipelineStagesTab() {
                   <select
                     value={moveTo}
                     onChange={e => setMoveTo(e.target.value)}
-                    className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm appearance-none pr-8 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm appearance-none pr-8 focus:outline-none focus:ring-2 focus:ring-gray-900"
                   >
                     {stages
                       .filter(s => s.id !== deleteModal.stage.id)
@@ -238,7 +238,7 @@ const ROLE_LABELS: Record<TeamMember['role'], string> = {
 };
 
 const ROLE_COLORS: Record<TeamMember['role'], string> = {
-  admin: 'text-indigo-700 bg-indigo-50',
+  admin: 'text-gray-900 bg-gray-100',
   member: 'text-emerald-700 bg-emerald-50',
   viewer: 'text-slate-600 bg-slate-100',
 };
@@ -284,7 +284,7 @@ function TeamTab() {
       {/* Invite form */}
       <div className="bg-white rounded-xl border border-slate-200 p-5 mb-6">
         <h3 className="text-sm font-semibold text-slate-800 mb-4 flex items-center gap-2">
-          <UserPlus size={15} className="text-indigo-500" /> Invite team member
+          <UserPlus size={15} className="text-gray-700" /> Invite team member
         </h3>
         <div className="flex items-end gap-3">
           <div className="flex-1">
@@ -295,7 +295,7 @@ function TeamTab() {
               onChange={e => setInviteEmail(e.target.value)}
               onKeyDown={e => { if (e.key === 'Enter') sendInvite(); }}
               placeholder="colleague@firm.com"
-              className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-800 placeholder-slate-400"
+              className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900 text-slate-800 placeholder-slate-400"
             />
           </div>
           <div className="w-36">
@@ -304,7 +304,7 @@ function TeamTab() {
               <select
                 value={inviteRole}
                 onChange={e => setInviteRole(e.target.value as TeamMember['role'])}
-                className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm appearance-none pr-7 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm appearance-none pr-7 focus:outline-none focus:ring-2 focus:ring-gray-900"
               >
                 <option value="admin">Admin</option>
                 <option value="member">Member</option>
@@ -315,7 +315,7 @@ function TeamTab() {
           </div>
           <button
             onClick={sendInvite}
-            className="flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 transition-colors shrink-0"
+            className="flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-gray-900 rounded-lg hover:bg-black transition-colors shrink-0"
           >
             <Send size={13} /> Send invite
           </button>
@@ -392,7 +392,7 @@ interface IntegrationCard {
 const integrationCards: IntegrationCard[] = [
   {
     id: 'email',
-    icon: <Mail size={22} className="text-blue-500" />,
+    icon: <Mail size={22} className="text-gray-700" />,
     title: 'Email',
     subtitle: 'Outlook / Gmail',
     description: 'Sync email threads with deals and contacts automatically.',
@@ -474,7 +474,7 @@ function IntegrationsTab() {
               ) : card.status === 'not_connected' ? (
                 <button
                   onClick={() => showToast(`${card.title} connection not yet implemented`, 'info')}
-                  className="w-full text-sm font-medium text-white bg-indigo-600 rounded-lg py-1.5 hover:bg-indigo-700 transition-colors"
+                  className="w-full text-sm font-medium text-white bg-gray-900 rounded-lg py-1.5 hover:bg-black transition-colors"
                 >
                   Connect
                 </button>
@@ -522,7 +522,7 @@ export default function SettingsPage() {
             onClick={() => setActiveTab(tab.id)}
             className={`px-4 py-2.5 text-sm font-medium border-b-2 transition-colors -mb-px ${
               activeTab === tab.id
-                ? 'border-indigo-600 text-indigo-700'
+                ? 'border-gray-900 text-gray-900'
                 : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300'
             }`}
           >

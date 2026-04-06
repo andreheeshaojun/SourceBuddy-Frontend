@@ -1,6 +1,6 @@
 /** Format £ value: e.g. 12500 → "£12.5M", 1200 → "£1.2M", 450 → "£450k" */
 export function formatCurrency(value: number | undefined, unit: '£000s' | '£M' = '£000s'): string {
-  if (value === undefined || value === null) return '—';
+  if (value === undefined || value === null) return '-';
   const v = unit === '£000s' ? value : value * 1000;
   // value is in £000s
   if (Math.abs(v) >= 1_000_000) return `£${(v / 1_000_000).toFixed(1)}B`;
@@ -10,19 +10,19 @@ export function formatCurrency(value: number | undefined, unit: '£000s' | '£M'
 
 /** Format percentage: 12.5 → "12.5%" */
 export function formatPct(value: number | undefined, dp = 1): string {
-  if (value === undefined || value === null) return '—';
+  if (value === undefined || value === null) return '-';
   return `${value.toFixed(dp)}%`;
 }
 
 /** Format multiplier: 2.3 → "2.3x" */
 export function formatMultiple(value: number | undefined, dp = 1): string {
-  if (value === undefined || value === null) return '—';
+  if (value === undefined || value === null) return '-';
   return `${value.toFixed(dp)}x`;
 }
 
 /** Format number with commas */
 export function formatNumber(value: number | undefined): string {
-  if (value === undefined || value === null) return '—';
+  if (value === undefined || value === null) return '-';
   return value.toLocaleString('en-GB');
 }
 

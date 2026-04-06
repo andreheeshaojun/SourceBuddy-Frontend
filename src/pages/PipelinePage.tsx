@@ -78,7 +78,7 @@ function DealCard({ deal, stageConfig, onClick, onDragStart }: {
         <span className={`w-2.5 h-2.5 rounded-full flex-shrink-0 mt-0.5 ${priorityDot(deal.priority)}`} />
       </div>
       <div className="flex items-center gap-1 mb-1.5 flex-wrap">
-        <span className="text-xs bg-indigo-50 text-indigo-700 px-1.5 py-0.5 rounded font-medium truncate max-w-[120px]">
+        <span className="text-xs bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded font-medium truncate max-w-[120px]">
           {company.sector.split(' - ')[0]}
         </span>
         <span className="text-xs text-gray-500">Rev: {formatCurrency(latest?.revenue)}</span>
@@ -164,16 +164,16 @@ function AddToPipelineModal({
         <div className="mb-3 relative">
           <label className="block text-xs font-medium text-gray-700 mb-1">Company</label>
           {selectedCompany ? (
-            <div className="flex items-center justify-between bg-indigo-50 border border-indigo-200 rounded-lg px-3 py-2">
-              <span className="text-sm font-medium text-indigo-800">{selectedCompany.name}</span>
-              <button onClick={() => setSelectedCompany(null)} className="text-indigo-400 hover:text-indigo-600"><X size={14} /></button>
+            <div className="flex items-center justify-between bg-gray-100 border border-gray-300 rounded-lg px-3 py-2">
+              <span className="text-sm font-medium text-gray-900">{selectedCompany.name}</span>
+              <button onClick={() => setSelectedCompany(null)} className="text-gray-500 hover:text-gray-900"><X size={14} /></button>
             </div>
           ) : (
             <>
               <div className="relative">
                 <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                 <input
-                  className="w-full pl-8 pr-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-300"
+                  className="w-full pl-8 pr-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-400"
                   placeholder="Search companies..."
                   value={search}
                   onChange={e => setSearch(e.target.value)}
@@ -184,7 +184,7 @@ function AddToPipelineModal({
                   {filtered.map(c => (
                     <button
                       key={c.id}
-                      className="w-full text-left px-3 py-2 text-sm hover:bg-indigo-50 flex items-center justify-between"
+                      className="w-full text-left px-3 py-2 text-sm hover:bg-gray-50 flex items-center justify-between"
                       onClick={() => { setSelectedCompany(c); setSearch('') }}
                     >
                       <span className="font-medium text-gray-900">{c.name}</span>
@@ -201,7 +201,7 @@ function AddToPipelineModal({
         <div className="mb-3">
           <label className="block text-xs font-medium text-gray-700 mb-1">Stage</label>
           <select
-            className="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-300"
+            className="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-400"
             value={stage}
             onChange={e => setStage(e.target.value as PipelineStage)}
           >
@@ -217,7 +217,7 @@ function AddToPipelineModal({
               <button
                 key={p}
                 onClick={() => setPriority(p)}
-                className={`flex-1 text-sm py-1.5 rounded-lg border font-medium transition-colors ${priority === p ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-gray-600 border-gray-200 hover:border-indigo-300'}`}
+                className={`flex-1 text-sm py-1.5 rounded-lg border font-medium transition-colors ${priority === p ? 'bg-gray-900 text-white border-gray-900' : 'bg-white text-gray-600 border-gray-200 hover:border-gray-400'}`}
               >
                 {p}
               </button>
@@ -230,7 +230,7 @@ function AddToPipelineModal({
           <label className="block text-xs font-medium text-gray-700 mb-1">Estimated EV (£M)</label>
           <input
             type="number"
-            className="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-300"
+            className="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-400"
             placeholder="e.g. 45"
             value={estimatedEV}
             onChange={e => setEstimatedEV(e.target.value)}
@@ -245,7 +245,7 @@ function AddToPipelineModal({
               <button
                 key={tm.id}
                 onClick={() => toggleAssign(tm.id)}
-                className={`flex items-center gap-1.5 px-2 py-1 rounded-full text-xs border transition-colors ${assigned.includes(tm.id) ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-gray-600 border-gray-200 hover:border-indigo-300'}`}
+                className={`flex items-center gap-1.5 px-2 py-1 rounded-full text-xs border transition-colors ${assigned.includes(tm.id) ? 'bg-gray-900 text-white border-gray-900' : 'bg-white text-gray-600 border-gray-200 hover:border-gray-400'}`}
               >
                 <Avatar initials={tm.avatarInitials} color={assigned.includes(tm.id) ? '#fff' : tm.avatarColor} size={4} />
                 {tm.name.split(' ')[0]}
@@ -259,7 +259,7 @@ function AddToPipelineModal({
           <button
             onClick={handleSubmit}
             disabled={!selectedCompany}
-            className="flex-1 py-2 text-sm bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed"
+            className="flex-1 py-2 text-sm bg-gray-900 text-white rounded-lg font-medium hover:bg-black disabled:opacity-40 disabled:cursor-not-allowed"
           >
             Add to Pipeline
           </button>
@@ -365,7 +365,7 @@ export default function PipelinePage() {
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-3">
             <h1 className="text-xl font-bold text-gray-900">Pipeline</h1>
-            <span className="bg-indigo-100 text-indigo-700 text-xs font-semibold px-2 py-0.5 rounded-full">
+            <span className="bg-gray-200 text-gray-900 text-xs font-semibold px-2 py-0.5 rounded-full">
               {activeDeals.length} active
             </span>
           </div>
@@ -379,13 +379,13 @@ export default function PipelinePage() {
             <div className="flex rounded-lg border border-gray-200 overflow-hidden">
               <button
                 onClick={() => setViewMode('kanban')}
-                className={`px-3 py-1.5 text-sm flex items-center gap-1.5 transition-colors ${viewMode === 'kanban' ? 'bg-indigo-600 text-white' : 'bg-white text-gray-600 hover:bg-gray-50'}`}
+                className={`px-3 py-1.5 text-sm flex items-center gap-1.5 transition-colors ${viewMode === 'kanban' ? 'bg-gray-900 text-white' : 'bg-white text-gray-600 hover:bg-gray-50'}`}
               >
                 <LayoutGrid size={14} /> Kanban
               </button>
               <button
                 onClick={() => setViewMode('list')}
-                className={`px-3 py-1.5 text-sm flex items-center gap-1.5 transition-colors ${viewMode === 'list' ? 'bg-indigo-600 text-white' : 'bg-white text-gray-600 hover:bg-gray-50'}`}
+                className={`px-3 py-1.5 text-sm flex items-center gap-1.5 transition-colors ${viewMode === 'list' ? 'bg-gray-900 text-white' : 'bg-white text-gray-600 hover:bg-gray-50'}`}
               >
                 <List size={14} /> List
               </button>
@@ -433,7 +433,7 @@ export default function PipelinePage() {
           >
             Assigned to
             {filters.assignedTo.length > 0 && (
-              <span className="bg-indigo-100 text-indigo-700 text-xs rounded-full px-1.5 py-0.5 font-medium">{filters.assignedTo.length}</span>
+              <span className="bg-gray-200 text-gray-900 text-xs rounded-full px-1.5 py-0.5 font-medium">{filters.assignedTo.length}</span>
             )}
             <ChevronDown size={14} className="text-gray-400" />
           </button>
@@ -443,11 +443,11 @@ export default function PipelinePage() {
                 <button
                   key={tm.id}
                   onClick={() => toggleFilter('assignedTo', tm.id)}
-                  className={`w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-sm hover:bg-gray-50 ${filters.assignedTo.includes(tm.id) ? 'bg-indigo-50' : ''}`}
+                  className={`w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-sm hover:bg-gray-50 ${filters.assignedTo.includes(tm.id) ? 'bg-gray-100' : ''}`}
                 >
                   <Avatar initials={tm.avatarInitials} color={tm.avatarColor} size={5} />
                   <span className="flex-1 text-left text-gray-700">{tm.name}</span>
-                  {filters.assignedTo.includes(tm.id) && <span className="text-indigo-600 text-xs">✓</span>}
+                  {filters.assignedTo.includes(tm.id) && <span className="text-gray-900 text-xs">✓</span>}
                 </button>
               ))}
             </div>
@@ -462,7 +462,7 @@ export default function PipelinePage() {
           >
             Sector
             {filters.sectors.length > 0 && (
-              <span className="bg-indigo-100 text-indigo-700 text-xs rounded-full px-1.5 py-0.5 font-medium">{filters.sectors.length}</span>
+              <span className="bg-gray-200 text-gray-900 text-xs rounded-full px-1.5 py-0.5 font-medium">{filters.sectors.length}</span>
             )}
             <ChevronDown size={14} className="text-gray-400" />
           </button>
@@ -472,10 +472,10 @@ export default function PipelinePage() {
                 <button
                   key={s}
                   onClick={() => toggleFilter('sectors', s)}
-                  className={`w-full flex items-center justify-between px-2 py-1.5 rounded-lg text-xs hover:bg-gray-50 ${filters.sectors.includes(s) ? 'bg-indigo-50' : ''}`}
+                  className={`w-full flex items-center justify-between px-2 py-1.5 rounded-lg text-xs hover:bg-gray-50 ${filters.sectors.includes(s) ? 'bg-gray-100' : ''}`}
                 >
                   <span className="text-gray-700 text-left">{s}</span>
-                  {filters.sectors.includes(s) && <span className="text-indigo-600">✓</span>}
+                  {filters.sectors.includes(s) && <span className="text-gray-900">✓</span>}
                 </button>
               ))}
             </div>
@@ -489,15 +489,15 @@ export default function PipelinePage() {
             placeholder="Rev min £M"
             value={filters.revenueMin}
             onChange={e => setFilters(p => ({ ...p, revenueMin: e.target.value }))}
-            className="w-24 text-sm border border-gray-200 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-300"
+            className="w-24 text-sm border border-gray-200 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-gray-400"
           />
-          <span className="text-gray-400 text-xs">–</span>
+          <span className="text-gray-400 text-xs">-</span>
           <input
             type="number"
             placeholder="max £M"
             value={filters.revenueMax}
             onChange={e => setFilters(p => ({ ...p, revenueMax: e.target.value }))}
-            className="w-24 text-sm border border-gray-200 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-300"
+            className="w-24 text-sm border border-gray-200 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-gray-400"
           />
         </div>
 
@@ -505,7 +505,7 @@ export default function PipelinePage() {
         <select
           value={sortKey}
           onChange={e => setSortKey(e.target.value as SortKey)}
-          className="text-sm border border-gray-200 rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-300 bg-white"
+          className="text-sm border border-gray-200 rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-gray-400 bg-white"
         >
           <option value="newest">Newest first</option>
           <option value="oldest">Oldest first</option>
@@ -513,7 +513,7 @@ export default function PipelinePage() {
         </select>
 
         {hasFilters && (
-          <button onClick={clearFilters} className="text-sm text-indigo-600 hover:text-indigo-800 font-medium">
+          <button onClick={clearFilters} className="text-sm text-gray-900 hover:text-black font-medium">
             Clear filters
           </button>
         )}
@@ -550,7 +550,7 @@ export default function PipelinePage() {
                       </div>
                       <button
                         onClick={() => setAddModal(stageConfig.name as PipelineStage)}
-                        className="text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg p-1 transition-colors"
+                        className="text-gray-400 hover:text-gray-900 hover:bg-gray-100 rounded-lg p-1 transition-colors"
                         title={`Add to ${stageConfig.name}`}
                       >
                         <Plus size={14} />
@@ -606,7 +606,7 @@ export default function PipelinePage() {
                     return (
                       <tr
                         key={deal.id}
-                        className="border-b border-gray-100 hover:bg-indigo-50/30 cursor-pointer transition-colors"
+                        className="border-b border-gray-100 hover:bg-gray-50 cursor-pointer transition-colors"
                         onClick={() => navigate(`/pipeline/${deal.id}`)}
                       >
                         <td className="px-4 py-3">
@@ -636,7 +636,7 @@ export default function PipelinePage() {
                           </span>
                         </td>
                         <td className="px-4 py-3 text-gray-500 text-xs">
-                          {lastActivity ? formatDate(lastActivity.date) : '—'}
+                          {lastActivity ? formatDate(lastActivity.date) : '-'}
                         </td>
                       </tr>
                     )

@@ -30,6 +30,10 @@ interface Filters {
   ebitdaMarginMax: string
   revenueGrowthMin: string
   revenueGrowthMax: string
+  fcfMin: string
+  fcfMax: string
+  cashConversionMin: string
+  cashConversionMax: string
   ownerships: OwnershipType[]
   regions: UKRegion[]
   pipeline: PipelineFilter
@@ -41,6 +45,8 @@ const EMPTY_FILTERS: Filters = {
   ebitdaMin: '', ebitdaMax: '',
   ebitdaMarginMin: '', ebitdaMarginMax: '',
   revenueGrowthMin: '', revenueGrowthMax: '',
+  fcfMin: '', fcfMax: '',
+  cashConversionMin: '', cashConversionMax: '',
   ownerships: [],
   regions: [],
   pipeline: 'all',
@@ -50,23 +56,25 @@ const EMPTY_FILTERS: Filters = {
 // Constants
 // ─────────────────────────────────────────────────────────────────────────────
 const ALL_SECTORS: Sector[] = [
-  'Technology - Software/SaaS', 'Technology - IT Services',
-  'Healthcare - Services', 'Healthcare - Pharma/Medtech',
-  'Financial Services - Banking', 'Financial Services - Insurance', 'Financial Services - Wealth/AM',
-  'Business Services', 'Industrials', 'Consumer - Retail', 'Consumer - F&B/Brands',
-  'Energy', 'Real Estate', 'Education',
+  'Technology - Software', 'Technology - Hardware & Semiconductors', 'Technology - Telecommunications', 'Technology - Media & Digital Content',
+  'Financials - Banking & Lending', 'Financials - Asset Management', 'Financials - Insurance & Pensions', 'Financials - Capital Markets & Brokerages',
+  'Healthcare - Pharma & Biotech', 'Healthcare - Healthcare Services', 'Healthcare - Medical Devices & Equipment', 'Healthcare - Care & Social Services',
+  'Consumer - Food & Beverage', 'Consumer - Retail & E-commerce', 'Consumer - Leisure & Hospitality', 'Consumer - Consumer Products', 'Consumer - Personal Services', 'Consumer - Education',
+  'Business Services - Professional Services', 'Business Services - Staffing & HR', 'Business Services - Marketing & Communications', 'Business Services - Facilities & Support Services',
+  'Industrial - Engineering & Manufacturing', 'Industrial - Chemicals & Materials', 'Industrial - Aerospace & Defence', 'Industrial - Automotive & Transport Equipment', 'Industrial - Construction',
+  'Real Assets - Real Estate', 'Real Assets - Energy', 'Real Assets - Infrastructure & Utilities', 'Real Assets - Agriculture & Natural Resources',
+  'Public Services - Public Administration & Defence',
 ]
 
 const SECTOR_GROUPS: { label: string; sectors: Sector[] }[] = [
-  { label: 'Technology', sectors: ['Technology - Software/SaaS', 'Technology - IT Services'] },
-  { label: 'Healthcare', sectors: ['Healthcare - Services', 'Healthcare - Pharma/Medtech'] },
-  { label: 'Financial Services', sectors: ['Financial Services - Banking', 'Financial Services - Insurance', 'Financial Services - Wealth/AM'] },
-  { label: 'Consumer', sectors: ['Consumer - Retail', 'Consumer - F&B/Brands'] },
-  { label: 'Business Services', sectors: ['Business Services'] },
-  { label: 'Industrials', sectors: ['Industrials'] },
-  { label: 'Energy', sectors: ['Energy'] },
-  { label: 'Real Estate', sectors: ['Real Estate'] },
-  { label: 'Education', sectors: ['Education'] },
+  { label: 'Technology', sectors: ['Technology - Software', 'Technology - Hardware & Semiconductors', 'Technology - Telecommunications', 'Technology - Media & Digital Content'] },
+  { label: 'Financials', sectors: ['Financials - Banking & Lending', 'Financials - Asset Management', 'Financials - Insurance & Pensions', 'Financials - Capital Markets & Brokerages'] },
+  { label: 'Healthcare', sectors: ['Healthcare - Pharma & Biotech', 'Healthcare - Healthcare Services', 'Healthcare - Medical Devices & Equipment', 'Healthcare - Care & Social Services'] },
+  { label: 'Consumer', sectors: ['Consumer - Food & Beverage', 'Consumer - Retail & E-commerce', 'Consumer - Leisure & Hospitality', 'Consumer - Consumer Products', 'Consumer - Personal Services', 'Consumer - Education'] },
+  { label: 'Business Services', sectors: ['Business Services - Professional Services', 'Business Services - Staffing & HR', 'Business Services - Marketing & Communications', 'Business Services - Facilities & Support Services'] },
+  { label: 'Industrial', sectors: ['Industrial - Engineering & Manufacturing', 'Industrial - Chemicals & Materials', 'Industrial - Aerospace & Defence', 'Industrial - Automotive & Transport Equipment', 'Industrial - Construction'] },
+  { label: 'Real Assets', sectors: ['Real Assets - Real Estate', 'Real Assets - Energy', 'Real Assets - Infrastructure & Utilities', 'Real Assets - Agriculture & Natural Resources'] },
+  { label: 'Public Services', sectors: ['Public Services - Public Administration & Defence'] },
 ]
 
 const ALL_OWNERSHIPS: OwnershipType[] = ['Founder-led', 'Family-owned', 'PE-backed', 'Corporate', 'Other']
@@ -78,53 +86,90 @@ const ALL_REGIONS: UKRegion[] = [
 
 const PAGE_SIZE_OPTIONS = [25, 50, 100]
 
-// Sector → short display label
+// Sector - short display label
 const SECTOR_SHORT: Record<Sector, string> = {
-  'Technology - Software/SaaS': 'SaaS',
-  'Technology - IT Services': 'IT Svcs',
-  'Healthcare - Services': 'HC Svcs',
-  'Healthcare - Pharma/Medtech': 'Pharma',
-  'Financial Services - Banking': 'Banking',
-  'Financial Services - Insurance': 'Insurance',
-  'Financial Services - Wealth/AM': 'Wealth/AM',
-  'Business Services': 'Biz Svcs',
-  'Industrials': 'Industrials',
-  'Consumer - Retail': 'Retail',
-  'Consumer - F&B/Brands': 'F&B',
-  'Energy': 'Energy',
-  'Real Estate': 'Real Estate',
-  'Education': 'Education',
+  'Technology - Software': 'Software',
+  'Technology - Hardware & Semiconductors': 'Hardware',
+  'Technology - Telecommunications': 'Telecoms',
+  'Technology - Media & Digital Content': 'Media',
+  'Financials - Banking & Lending': 'Banking',
+  'Financials - Asset Management': 'Asset Mgmt',
+  'Financials - Insurance & Pensions': 'Insurance',
+  'Financials - Capital Markets & Brokerages': 'Capital Mkts',
+  'Healthcare - Pharma & Biotech': 'Pharma',
+  'Healthcare - Healthcare Services': 'HC Svcs',
+  'Healthcare - Medical Devices & Equipment': 'Med Devices',
+  'Healthcare - Care & Social Services': 'Care Svcs',
+  'Consumer - Food & Beverage': 'F&B',
+  'Consumer - Retail & E-commerce': 'Retail',
+  'Consumer - Leisure & Hospitality': 'Leisure',
+  'Consumer - Consumer Products': 'Products',
+  'Consumer - Personal Services': 'Personal Svcs',
+  'Consumer - Education': 'Education',
+  'Business Services - Professional Services': 'Prof Svcs',
+  'Business Services - Staffing & HR': 'Staffing',
+  'Business Services - Marketing & Communications': 'Marketing',
+  'Business Services - Facilities & Support Services': 'Facilities',
+  'Industrial - Engineering & Manufacturing': 'Eng & Mfg',
+  'Industrial - Chemicals & Materials': 'Chemicals',
+  'Industrial - Aerospace & Defence': 'Aerospace',
+  'Industrial - Automotive & Transport Equipment': 'Automotive',
+  'Industrial - Construction': 'Construction',
+  'Real Assets - Real Estate': 'Real Estate',
+  'Real Assets - Energy': 'Energy',
+  'Real Assets - Infrastructure & Utilities': 'Infra',
+  'Real Assets - Agriculture & Natural Resources': 'Agriculture',
+  'Public Services - Public Administration & Defence': 'Public Admin',
 }
 
+// One distinct color per main sector group
 const SECTOR_COLORS: Record<Sector, string> = {
-  'Technology - Software/SaaS': 'bg-violet-100 text-violet-700',
-  'Technology - IT Services': 'bg-blue-100 text-blue-700',
-  'Healthcare - Services': 'bg-emerald-100 text-emerald-700',
-  'Healthcare - Pharma/Medtech': 'bg-teal-100 text-teal-700',
-  'Financial Services - Banking': 'bg-sky-100 text-sky-700',
-  'Financial Services - Insurance': 'bg-cyan-100 text-cyan-700',
-  'Financial Services - Wealth/AM': 'bg-indigo-100 text-indigo-700',
-  'Business Services': 'bg-orange-100 text-orange-700',
-  'Industrials': 'bg-stone-100 text-stone-700',
-  'Consumer - Retail': 'bg-pink-100 text-pink-700',
-  'Consumer - F&B/Brands': 'bg-rose-100 text-rose-700',
-  'Energy': 'bg-yellow-100 text-yellow-700',
-  'Real Estate': 'bg-lime-100 text-lime-700',
-  'Education': 'bg-purple-100 text-purple-700',
+  'Technology - Software': 'bg-violet-100 text-violet-700',
+  'Technology - Hardware & Semiconductors': 'bg-violet-100 text-violet-700',
+  'Technology - Telecommunications': 'bg-violet-100 text-violet-700',
+  'Technology - Media & Digital Content': 'bg-violet-100 text-violet-700',
+  'Financials - Banking & Lending': 'bg-gray-200 text-gray-700',
+  'Financials - Asset Management': 'bg-gray-200 text-gray-700',
+  'Financials - Insurance & Pensions': 'bg-gray-200 text-gray-700',
+  'Financials - Capital Markets & Brokerages': 'bg-gray-200 text-gray-700',
+  'Healthcare - Pharma & Biotech': 'bg-emerald-100 text-emerald-700',
+  'Healthcare - Healthcare Services': 'bg-emerald-100 text-emerald-700',
+  'Healthcare - Medical Devices & Equipment': 'bg-emerald-100 text-emerald-700',
+  'Healthcare - Care & Social Services': 'bg-emerald-100 text-emerald-700',
+  'Consumer - Food & Beverage': 'bg-pink-100 text-pink-700',
+  'Consumer - Retail & E-commerce': 'bg-pink-100 text-pink-700',
+  'Consumer - Leisure & Hospitality': 'bg-pink-100 text-pink-700',
+  'Consumer - Consumer Products': 'bg-pink-100 text-pink-700',
+  'Consumer - Personal Services': 'bg-pink-100 text-pink-700',
+  'Consumer - Education': 'bg-pink-100 text-pink-700',
+  'Business Services - Professional Services': 'bg-orange-100 text-orange-700',
+  'Business Services - Staffing & HR': 'bg-orange-100 text-orange-700',
+  'Business Services - Marketing & Communications': 'bg-orange-100 text-orange-700',
+  'Business Services - Facilities & Support Services': 'bg-orange-100 text-orange-700',
+  'Industrial - Engineering & Manufacturing': 'bg-stone-100 text-stone-700',
+  'Industrial - Chemicals & Materials': 'bg-stone-100 text-stone-700',
+  'Industrial - Aerospace & Defence': 'bg-stone-100 text-stone-700',
+  'Industrial - Automotive & Transport Equipment': 'bg-stone-100 text-stone-700',
+  'Industrial - Construction': 'bg-stone-100 text-stone-700',
+  'Real Assets - Real Estate': 'bg-amber-100 text-amber-700',
+  'Real Assets - Energy': 'bg-amber-100 text-amber-700',
+  'Real Assets - Infrastructure & Utilities': 'bg-amber-100 text-amber-700',
+  'Real Assets - Agriculture & Natural Resources': 'bg-amber-100 text-amber-700',
+  'Public Services - Public Administration & Defence': 'bg-slate-100 text-slate-700',
 }
 
 const OWNERSHIP_COLORS: Record<OwnershipType, string> = {
   'Founder-led': 'bg-violet-100 text-violet-700',
   'Family-owned': 'bg-amber-100 text-amber-700',
-  'PE-backed': 'bg-blue-100 text-blue-700',
+  'PE-backed': 'bg-gray-200 text-gray-700',
   'Corporate': 'bg-slate-100 text-slate-700',
   'Other': 'bg-gray-100 text-gray-600',
 }
 
 const PIPELINE_STAGE_COLORS: Record<PipelineStage, string> = {
   'Initial Review': 'bg-gray-100 text-gray-700',
-  'In Dialogue': 'bg-blue-100 text-blue-700',
-  'Management Meeting': 'bg-purple-100 text-purple-700',
+  'In Dialogue': 'bg-gray-200 text-gray-700',
+  'Management Meeting': 'bg-[#dce8f5] text-[#0a2540]',
   'Due Diligence': 'bg-amber-100 text-amber-700',
   'Heads of Terms': 'bg-emerald-100 text-emerald-700',
   'Completion': 'bg-green-100 text-green-700',
@@ -143,73 +188,76 @@ interface SectorColumn {
 }
 
 const SECTOR_COLUMNS: Partial<Record<Sector, SectorColumn[]>> = {
-  'Technology - Software/SaaS': [
-    { key: 'arr', header: 'ARR £', render: c => formatCurrency(c.sectorKPIs.arr), colorMetric: undefined },
+  'Technology - Software': [
+    { key: 'arr', header: 'ARR £', render: c => formatCurrency(c.sectorKPIs.arr) },
     { key: 'arrGrowth', header: 'ARR Gr%', render: c => formatPct(c.sectorKPIs.arrGrowth), colorMetric: 'arrGrowth', getValue: c => c.sectorKPIs.arrGrowth },
     { key: 'ndr', header: 'NDR %', render: c => formatPct(c.sectorKPIs.ndr), colorMetric: 'ndr', getValue: c => c.sectorKPIs.ndr },
-    { key: 'ruleOf40', header: 'Rule of 40', render: c => c.sectorKPIs.ruleOf40 !== undefined ? `${c.sectorKPIs.ruleOf40}` : '—', colorMetric: 'ruleOf40', getValue: c => c.sectorKPIs.ruleOf40 },
+    { key: 'ruleOf40', header: 'Rule of 40', render: c => c.sectorKPIs.ruleOf40 !== undefined ? `${c.sectorKPIs.ruleOf40}` : '-', colorMetric: 'ruleOf40', getValue: c => c.sectorKPIs.ruleOf40 },
   ],
-  'Technology - IT Services': [
-    { key: 'recurringRevenuePct', header: 'Recurring %', render: c => formatPct(c.sectorKPIs.recurringRevenuePct), colorMetric: 'revenueGrowth', getValue: c => c.sectorKPIs.recurringRevenuePct },
-    { key: 'revenuePerEmployee', header: 'Rev/Emp £', render: c => formatCurrency(c.sectorKPIs.revenuePerEmployee) },
-    { key: 'contractRenewalPct', header: 'Renewal %', render: c => formatPct(c.sectorKPIs.contractRenewalPct) },
+  'Technology - Hardware & Semiconductors': [
+    { key: 'grossMargin', header: 'GM %', render: c => formatPct(c.sectorKPIs.grossMargin) },
+    { key: 'capexRevenue', header: 'Capex/Rev %', render: c => formatPct(c.sectorKPIs.capexRevenue) },
   ],
-  'Healthcare - Services': [
-    { key: 'revenuePerSite', header: 'Rev/Site £', render: c => formatCurrency(c.sectorKPIs.revenuePerSite) },
-    { key: 'occupancy', header: 'Occupancy %', render: c => formatPct(c.sectorKPIs.occupancy) },
-    { key: 'nhsMix', header: 'NHS Mix %', render: c => formatPct(c.sectorKPIs.nhsMix) },
-    { key: 'staffCostRatio', header: 'Staff Cost %', render: c => formatPct(c.sectorKPIs.staffCostRatio) },
-  ],
-  'Financial Services - Banking': [
+  'Financials - Banking & Lending': [
     { key: 'nim', header: 'NIM %', render: c => formatPct(c.sectorKPIs.nim) },
     { key: 'cet1', header: 'CET1 %', render: c => formatPct(c.sectorKPIs.cet1) },
     { key: 'costToIncome', header: 'C/I %', render: c => formatPct(c.sectorKPIs.costToIncome), colorMetric: 'costToIncome', getValue: c => c.sectorKPIs.costToIncome },
     { key: 'nplRatio', header: 'NPL %', render: c => formatPct(c.sectorKPIs.nplRatio), colorMetric: 'nplRatio', getValue: c => c.sectorKPIs.nplRatio },
   ],
-  'Financial Services - Insurance': [
+  'Financials - Asset Management': [
+    { key: 'aum', header: 'AUM £', render: c => formatCurrency(c.sectorKPIs.aum) },
+    { key: 'aumGrowth', header: 'AUM Gr%', render: c => formatPct(c.sectorKPIs.aumGrowth), colorMetric: 'aumGrowth', getValue: c => c.sectorKPIs.aumGrowth },
+    { key: 'revenuePerAumBps', header: 'Rev/AUM bps', render: c => c.sectorKPIs.revenuePerAumBps !== undefined ? `${c.sectorKPIs.revenuePerAumBps}bps` : '-' },
+  ],
+  'Financials - Insurance & Pensions': [
     { key: 'combinedRatio', header: 'Combined %', render: c => formatPct(c.sectorKPIs.combinedRatio), colorMetric: 'combinedRatio', getValue: c => c.sectorKPIs.combinedRatio },
     { key: 'lossRatio', header: 'Loss %', render: c => formatPct(c.sectorKPIs.lossRatio), colorMetric: 'lossRatio', getValue: c => c.sectorKPIs.lossRatio },
     { key: 'solvencyRatio', header: 'Solvency %', render: c => formatPct(c.sectorKPIs.solvencyRatio) },
   ],
-  'Financial Services - Wealth/AM': [
-    { key: 'aum', header: 'AUM £', render: c => formatCurrency(c.sectorKPIs.aum) },
-    { key: 'aumGrowth', header: 'AUM Gr%', render: c => formatPct(c.sectorKPIs.aumGrowth), colorMetric: 'aumGrowth', getValue: c => c.sectorKPIs.aumGrowth },
-    { key: 'revenuePerAumBps', header: 'Rev/AUM bps', render: c => c.sectorKPIs.revenuePerAumBps !== undefined ? `${c.sectorKPIs.revenuePerAumBps}bps` : '—' },
+  'Healthcare - Healthcare Services': [
+    { key: 'revenuePerSite', header: 'Rev/Site £', render: c => formatCurrency(c.sectorKPIs.revenuePerSite) },
+    { key: 'occupancy', header: 'Occupancy %', render: c => formatPct(c.sectorKPIs.occupancy) },
+    { key: 'nhsMix', header: 'NHS Mix %', render: c => formatPct(c.sectorKPIs.nhsMix) },
+    { key: 'staffCostRatio', header: 'Staff Cost %', render: c => formatPct(c.sectorKPIs.staffCostRatio) },
   ],
-  'Business Services': [
+  'Healthcare - Pharma & Biotech': [
+    { key: 'rdPct', header: 'R&D %', render: c => formatPct(c.sectorKPIs.rdPct) },
+    { key: 'grossMargin', header: 'GM %', render: c => formatPct(c.sectorKPIs.grossMargin) },
+  ],
+  'Consumer - Retail & E-commerce': [
+    { key: 'lflGrowth', header: 'LFL Gr%', render: c => formatPct(c.sectorKPIs.lflGrowth), colorMetric: 'lflGrowth', getValue: c => c.sectorKPIs.lflGrowth },
+    { key: 'onlineMix', header: 'Online Mix %', render: c => formatPct(c.sectorKPIs.onlineMix) },
+    { key: 'storeCount', header: 'Stores', render: c => c.sectorKPIs.storeCount !== undefined ? `${c.sectorKPIs.storeCount}` : '-' },
+  ],
+  'Consumer - Food & Beverage': [
+    { key: 'grossMargin', header: 'GM %', render: c => formatPct(c.sectorKPIs.grossMargin) },
+    { key: 'brandCount', header: 'Brands', render: c => c.sectorKPIs.brandCount !== undefined ? `${c.sectorKPIs.brandCount}` : '-' },
+    { key: 'distributionPoints', header: 'Distrib. Pts', render: c => c.sectorKPIs.distributionPoints !== undefined ? formatNumber(c.sectorKPIs.distributionPoints) : '-' },
+  ],
+  'Consumer - Education': [
+    { key: 'revenuePerStudent', header: 'Rev/Student £', render: c => formatCurrency(c.sectorKPIs.revenuePerStudent) },
+    { key: 'enrolmentGrowth', header: 'Enrol Gr%', render: c => formatPct(c.sectorKPIs.enrolmentGrowth), colorMetric: 'enrolmentGrowth', getValue: c => c.sectorKPIs.enrolmentGrowth },
+    { key: 'completionRate', header: 'Completion %', render: c => formatPct(c.sectorKPIs.completionRate) },
+  ],
+  'Business Services - Professional Services': [
     { key: 'recurringRevenuePct', header: 'Recurring %', render: c => formatPct(c.sectorKPIs.recurringRevenuePct) },
     { key: 'clientRetention', header: 'Retention %', render: c => formatPct(c.sectorKPIs.clientRetention) },
     { key: 'grossMargin', header: 'GM %', render: c => formatPct(c.sectorKPIs.grossMargin) },
   ],
-  'Industrials': [
+  'Industrial - Engineering & Manufacturing': [
     { key: 'grossMargin', header: 'GM %', render: c => formatPct(c.sectorKPIs.grossMargin) },
     { key: 'capexRevenue', header: 'Capex/Rev %', render: c => formatPct(c.sectorKPIs.capexRevenue) },
     { key: 'orderBook', header: 'Order Book £', render: c => formatCurrency(c.sectorKPIs.orderBook) },
   ],
-  'Consumer - Retail': [
-    { key: 'lflGrowth', header: 'LFL Gr%', render: c => formatPct(c.sectorKPIs.lflGrowth), colorMetric: 'lflGrowth', getValue: c => c.sectorKPIs.lflGrowth },
-    { key: 'onlineMix', header: 'Online Mix %', render: c => formatPct(c.sectorKPIs.onlineMix) },
-    { key: 'storeCount', header: 'Stores', render: c => c.sectorKPIs.storeCount !== undefined ? `${c.sectorKPIs.storeCount}` : '—' },
-  ],
-  'Consumer - F&B/Brands': [
-    { key: 'grossMargin', header: 'GM %', render: c => formatPct(c.sectorKPIs.grossMargin) },
-    { key: 'brandCount', header: 'Brands', render: c => c.sectorKPIs.brandCount !== undefined ? `${c.sectorKPIs.brandCount}` : '—' },
-    { key: 'distributionPoints', header: 'Distrib. Pts', render: c => c.sectorKPIs.distributionPoints !== undefined ? formatNumber(c.sectorKPIs.distributionPoints) : '—' },
-  ],
-  'Energy': [
-    { key: 'capacityMw', header: 'Capacity MW', render: c => c.sectorKPIs.capacityMw !== undefined ? `${c.sectorKPIs.capacityMw}` : '—' },
+  'Real Assets - Energy': [
+    { key: 'capacityMw', header: 'Capacity MW', render: c => c.sectorKPIs.capacityMw !== undefined ? `${c.sectorKPIs.capacityMw}` : '-' },
     { key: 'utilisation', header: 'Utilisation %', render: c => formatPct(c.sectorKPIs.utilisation) },
     { key: 'revenuePerMw', header: 'Rev/MW £', render: c => formatCurrency(c.sectorKPIs.revenuePerMw) },
   ],
-  'Real Estate': [
+  'Real Assets - Real Estate': [
     { key: 'noi', header: 'NOI £', render: c => formatCurrency(c.sectorKPIs.noi) },
     { key: 'occupancy', header: 'Occupancy %', render: c => formatPct(c.sectorKPIs.occupancy) },
-    { key: 'wault', header: 'WAULT yrs', render: c => c.sectorKPIs.wault !== undefined ? `${c.sectorKPIs.wault}` : '—' },
-  ],
-  'Education': [
-    { key: 'revenuePerStudent', header: 'Rev/Student £', render: c => formatCurrency(c.sectorKPIs.revenuePerStudent) },
-    { key: 'enrolmentGrowth', header: 'Enrol Gr%', render: c => formatPct(c.sectorKPIs.enrolmentGrowth), colorMetric: 'enrolmentGrowth', getValue: c => c.sectorKPIs.enrolmentGrowth },
-    { key: 'completionRate', header: 'Completion %', render: c => formatPct(c.sectorKPIs.completionRate) },
+    { key: 'wault', header: 'WAULT yrs', render: c => c.sectorKPIs.wault !== undefined ? `${c.sectorKPIs.wault}` : '-' },
   ],
 }
 
@@ -240,13 +288,13 @@ function FilterDropdown({ label, activeCount, children }: FilterDropdownProps) {
         onClick={() => setOpen(o => !o)}
         className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-sm font-medium transition-colors
           ${open || (activeCount && activeCount > 0)
-            ? 'border-indigo-400 bg-indigo-50 text-indigo-700'
+            ? 'border-gray-500 bg-gray-100 text-gray-900'
             : 'border-gray-200 bg-white text-gray-600 hover:border-gray-300 hover:bg-gray-50'
           }`}
       >
         {label}
         {activeCount && activeCount > 0 ? (
-          <span className="bg-indigo-600 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center leading-none">
+          <span className="bg-gray-900 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center leading-none">
             {activeCount}
           </span>
         ) : null}
@@ -268,15 +316,15 @@ function FilterDropdown({ label, activeCount, children }: FilterDropdownProps) {
 function SortIcon({ col, sortKey, sortDir }: { col: SortKey; sortKey: SortKey; sortDir: SortDir }) {
   if (col !== sortKey) return <ChevronDown size={12} className="text-gray-300 ml-0.5" />
   return sortDir === 'asc'
-    ? <ChevronUp size={12} className="text-indigo-500 ml-0.5" />
-    : <ChevronDown size={12} className="text-indigo-500 ml-0.5" />
+    ? <ChevronUp size={12} className="text-gray-700 ml-0.5" />
+    : <ChevronDown size={12} className="text-gray-700 ml-0.5" />
 }
 
 function Chip({ label, onRemove }: { label: string; onRemove: () => void }) {
   return (
-    <span className="inline-flex items-center gap-1 bg-indigo-100 text-indigo-700 text-xs px-2 py-0.5 rounded-full">
+    <span className="inline-flex items-center gap-1 bg-gray-200 text-gray-900 text-xs px-2 py-0.5 rounded-full">
       {label}
-      <button onClick={onRemove} className="hover:text-indigo-900 ml-0.5">
+      <button onClick={onRemove} className="hover:text-black ml-0.5">
         <X size={10} />
       </button>
     </span>
@@ -386,18 +434,21 @@ export default function DiscoverPage() {
       }
     }
 
-    // Financial ranges — use latest year (fins[0])
+    // Financial ranges - use latest year (fins[0])
     const parseF = (s: string) => s === '' ? undefined : parseFloat(s)
     const rMin = parseF(filters.revenueMin), rMax = parseF(filters.revenueMax)
     const eMin = parseF(filters.ebitdaMin), eMax = parseF(filters.ebitdaMax)
     const emMin = parseF(filters.ebitdaMarginMin), emMax = parseF(filters.ebitdaMarginMax)
     const rgMin = parseF(filters.revenueGrowthMin), rgMax = parseF(filters.revenueGrowthMax)
+    const fMin = parseF(filters.fcfMin), fMax = parseF(filters.fcfMax)
+    const ccMin = parseF(filters.cashConversionMin), ccMax = parseF(filters.cashConversionMax)
 
     list = list.filter(c => {
       const fin = c.financials?.[0]
       if (!fin) return true
       const revM = fin.revenue / 1000
       const ebitdaM = fin.ebitda / 1000
+      const fcfM = fin.fcf / 1000
       if (rMin !== undefined && revM < rMin) return false
       if (rMax !== undefined && revM > rMax) return false
       if (eMin !== undefined && ebitdaM < eMin) return false
@@ -406,6 +457,10 @@ export default function DiscoverPage() {
       if (emMax !== undefined && fin.ebitdaMargin > emMax) return false
       if (rgMin !== undefined && (fin.revenueGrowth ?? 0) < rgMin) return false
       if (rgMax !== undefined && (fin.revenueGrowth ?? 0) > rgMax) return false
+      if (fMin !== undefined && fcfM < fMin) return false
+      if (fMax !== undefined && fcfM > fMax) return false
+      if (ccMin !== undefined && fin.cashConversion < ccMin) return false
+      if (ccMax !== undefined && fin.cashConversion > ccMax) return false
       return true
     })
 
@@ -491,10 +546,12 @@ export default function DiscoverPage() {
   filters.sectors.forEach(s => activeChips.push({ label: SECTOR_SHORT[s], remove: () => toggleSector(s) }))
   filters.ownerships.forEach(o => activeChips.push({ label: o, remove: () => toggleOwnership(o) }))
   filters.regions.forEach(r => activeChips.push({ label: r, remove: () => toggleRegion(r) }))
-  if (filters.revenueMin || filters.revenueMax) activeChips.push({ label: `Rev: ${filters.revenueMin || '0'}–${filters.revenueMax || '∞'}M`, remove: () => setFilters(f => ({ ...f, revenueMin: '', revenueMax: '' })) })
-  if (filters.ebitdaMin || filters.ebitdaMax) activeChips.push({ label: `EBITDA: ${filters.ebitdaMin || '0'}–${filters.ebitdaMax || '∞'}M`, remove: () => setFilters(f => ({ ...f, ebitdaMin: '', ebitdaMax: '' })) })
-  if (filters.ebitdaMarginMin || filters.ebitdaMarginMax) activeChips.push({ label: `EBITDA Margin: ${filters.ebitdaMarginMin || '0'}–${filters.ebitdaMarginMax || '∞'}%`, remove: () => setFilters(f => ({ ...f, ebitdaMarginMin: '', ebitdaMarginMax: '' })) })
-  if (filters.revenueGrowthMin || filters.revenueGrowthMax) activeChips.push({ label: `Rev Gr: ${filters.revenueGrowthMin || '0'}–${filters.revenueGrowthMax || '∞'}%`, remove: () => setFilters(f => ({ ...f, revenueGrowthMin: '', revenueGrowthMax: '' })) })
+  if (filters.revenueMin || filters.revenueMax) activeChips.push({ label: `Rev: ${filters.revenueMin || '0'}-${filters.revenueMax || '∞'}M`, remove: () => setFilters(f => ({ ...f, revenueMin: '', revenueMax: '' })) })
+  if (filters.ebitdaMin || filters.ebitdaMax) activeChips.push({ label: `EBITDA: ${filters.ebitdaMin || '0'}-${filters.ebitdaMax || '∞'}M`, remove: () => setFilters(f => ({ ...f, ebitdaMin: '', ebitdaMax: '' })) })
+  if (filters.ebitdaMarginMin || filters.ebitdaMarginMax) activeChips.push({ label: `EBITDA Margin: ${filters.ebitdaMarginMin || '0'}-${filters.ebitdaMarginMax || '∞'}%`, remove: () => setFilters(f => ({ ...f, ebitdaMarginMin: '', ebitdaMarginMax: '' })) })
+  if (filters.revenueGrowthMin || filters.revenueGrowthMax) activeChips.push({ label: `Rev Gr: ${filters.revenueGrowthMin || '0'}-${filters.revenueGrowthMax || '∞'}%`, remove: () => setFilters(f => ({ ...f, revenueGrowthMin: '', revenueGrowthMax: '' })) })
+  if (filters.fcfMin || filters.fcfMax) activeChips.push({ label: `FCF: ${filters.fcfMin || '0'}-${filters.fcfMax || '∞'}M`, remove: () => setFilters(f => ({ ...f, fcfMin: '', fcfMax: '' })) })
+  if (filters.cashConversionMin || filters.cashConversionMax) activeChips.push({ label: `Cash Conv: ${filters.cashConversionMin || '0'}-${filters.cashConversionMax || '∞'}%`, remove: () => setFilters(f => ({ ...f, cashConversionMin: '', cashConversionMax: '' })) })
   if (filters.pipeline !== 'all') {
     const labels: Record<PipelineFilter, string> = { all: '', not_in_pipeline: 'Not in pipeline', in_pipeline: 'In pipeline', passed: 'Passed' }
     activeChips.push({ label: labels[filters.pipeline], remove: () => setFilters(f => ({ ...f, pipeline: 'all' })) })
@@ -527,7 +584,7 @@ export default function DiscoverPage() {
               placeholder="Search companies..."
               value={search}
               onChange={e => { setSearch(e.target.value); setPage(1) }}
-              className="w-full pl-8 pr-3 py-1.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:border-indigo-400"
+              className="w-full pl-8 pr-3 py-1.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-400 focus:border-gray-500"
             />
           </div>
 
@@ -548,7 +605,7 @@ export default function DiscoverPage() {
                         type="checkbox"
                         checked={filters.sectors.includes(s)}
                         onChange={() => toggleSector(s)}
-                        className="accent-indigo-600"
+                        className="accent-gray-900"
                       />
                       <span className="text-sm text-gray-700">{SECTOR_SHORT[s]}</span>
                     </label>
@@ -564,10 +621,10 @@ export default function DiscoverPage() {
               <p className="text-xs text-gray-500 mb-2">Revenue (£M)</p>
               <div className="flex items-center gap-2">
                 <input type="number" placeholder="Min" value={filters.revenueMin} onChange={e => setRange('revenueMin', e.target.value)}
-                  className="w-20 px-2 py-1 text-sm border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-indigo-300" />
-                <span className="text-gray-400 text-sm">–</span>
+                  className="w-20 px-2 py-1 text-sm border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-gray-400" />
+                <span className="text-gray-400 text-sm">-</span>
                 <input type="number" placeholder="Max" value={filters.revenueMax} onChange={e => setRange('revenueMax', e.target.value)}
-                  className="w-20 px-2 py-1 text-sm border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-indigo-300" />
+                  className="w-20 px-2 py-1 text-sm border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-gray-400" />
               </div>
             </div>
           </FilterDropdown>
@@ -578,10 +635,10 @@ export default function DiscoverPage() {
               <p className="text-xs text-gray-500 mb-2">EBITDA (£M)</p>
               <div className="flex items-center gap-2">
                 <input type="number" placeholder="Min" value={filters.ebitdaMin} onChange={e => setRange('ebitdaMin', e.target.value)}
-                  className="w-20 px-2 py-1 text-sm border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-indigo-300" />
-                <span className="text-gray-400 text-sm">–</span>
+                  className="w-20 px-2 py-1 text-sm border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-gray-400" />
+                <span className="text-gray-400 text-sm">-</span>
                 <input type="number" placeholder="Max" value={filters.ebitdaMax} onChange={e => setRange('ebitdaMax', e.target.value)}
-                  className="w-20 px-2 py-1 text-sm border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-indigo-300" />
+                  className="w-20 px-2 py-1 text-sm border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-gray-400" />
               </div>
             </div>
           </FilterDropdown>
@@ -592,10 +649,10 @@ export default function DiscoverPage() {
               <p className="text-xs text-gray-500 mb-2">EBITDA Margin (%)</p>
               <div className="flex items-center gap-2">
                 <input type="number" placeholder="Min" value={filters.ebitdaMarginMin} onChange={e => setRange('ebitdaMarginMin', e.target.value)}
-                  className="w-20 px-2 py-1 text-sm border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-indigo-300" />
-                <span className="text-gray-400 text-sm">–</span>
+                  className="w-20 px-2 py-1 text-sm border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-gray-400" />
+                <span className="text-gray-400 text-sm">-</span>
                 <input type="number" placeholder="Max" value={filters.ebitdaMarginMax} onChange={e => setRange('ebitdaMarginMax', e.target.value)}
-                  className="w-20 px-2 py-1 text-sm border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-indigo-300" />
+                  className="w-20 px-2 py-1 text-sm border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-gray-400" />
               </div>
             </div>
           </FilterDropdown>
@@ -606,10 +663,38 @@ export default function DiscoverPage() {
               <p className="text-xs text-gray-500 mb-2">Revenue Growth (%)</p>
               <div className="flex items-center gap-2">
                 <input type="number" placeholder="Min" value={filters.revenueGrowthMin} onChange={e => setRange('revenueGrowthMin', e.target.value)}
-                  className="w-20 px-2 py-1 text-sm border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-indigo-300" />
-                <span className="text-gray-400 text-sm">–</span>
+                  className="w-20 px-2 py-1 text-sm border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-gray-400" />
+                <span className="text-gray-400 text-sm">-</span>
                 <input type="number" placeholder="Max" value={filters.revenueGrowthMax} onChange={e => setRange('revenueGrowthMax', e.target.value)}
-                  className="w-20 px-2 py-1 text-sm border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-indigo-300" />
+                  className="w-20 px-2 py-1 text-sm border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-gray-400" />
+              </div>
+            </div>
+          </FilterDropdown>
+
+          {/* FCF filter */}
+          <FilterDropdown label="FCF" activeCount={(filters.fcfMin || filters.fcfMax) ? 1 : 0}>
+            <div className="p-3">
+              <p className="text-xs text-gray-500 mb-2">Free Cash Flow (£M)</p>
+              <div className="flex items-center gap-2">
+                <input type="number" placeholder="Min" value={filters.fcfMin} onChange={e => setRange('fcfMin', e.target.value)}
+                  className="w-20 px-2 py-1 text-sm border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-gray-400" />
+                <span className="text-gray-400 text-sm">-</span>
+                <input type="number" placeholder="Max" value={filters.fcfMax} onChange={e => setRange('fcfMax', e.target.value)}
+                  className="w-20 px-2 py-1 text-sm border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-gray-400" />
+              </div>
+            </div>
+          </FilterDropdown>
+
+          {/* Cash Conversion filter */}
+          <FilterDropdown label="Cash Conv%" activeCount={(filters.cashConversionMin || filters.cashConversionMax) ? 1 : 0}>
+            <div className="p-3">
+              <p className="text-xs text-gray-500 mb-2">Cash Conversion (%)</p>
+              <div className="flex items-center gap-2">
+                <input type="number" placeholder="Min" value={filters.cashConversionMin} onChange={e => setRange('cashConversionMin', e.target.value)}
+                  className="w-20 px-2 py-1 text-sm border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-gray-400" />
+                <span className="text-gray-400 text-sm">-</span>
+                <input type="number" placeholder="Max" value={filters.cashConversionMax} onChange={e => setRange('cashConversionMax', e.target.value)}
+                  className="w-20 px-2 py-1 text-sm border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-gray-400" />
               </div>
             </div>
           </FilterDropdown>
@@ -619,7 +704,7 @@ export default function DiscoverPage() {
             <div className="p-2">
               {ALL_OWNERSHIPS.map(o => (
                 <label key={o} className="flex items-center gap-2 px-2 py-1 hover:bg-gray-50 rounded cursor-pointer">
-                  <input type="checkbox" checked={filters.ownerships.includes(o)} onChange={() => toggleOwnership(o)} className="accent-indigo-600" />
+                  <input type="checkbox" checked={filters.ownerships.includes(o)} onChange={() => toggleOwnership(o)} className="accent-gray-900" />
                   <span className="text-sm text-gray-700">{o}</span>
                 </label>
               ))}
@@ -631,7 +716,7 @@ export default function DiscoverPage() {
             <div className="p-2">
               {ALL_REGIONS.map(r => (
                 <label key={r} className="flex items-center gap-2 px-2 py-1 hover:bg-gray-50 rounded cursor-pointer">
-                  <input type="checkbox" checked={filters.regions.includes(r)} onChange={() => toggleRegion(r)} className="accent-indigo-600" />
+                  <input type="checkbox" checked={filters.regions.includes(r)} onChange={() => toggleRegion(r)} className="accent-gray-900" />
                   <span className="text-sm text-gray-700">{r}</span>
                 </label>
               ))}
@@ -653,7 +738,7 @@ export default function DiscoverPage() {
                     name="pipeline-filter"
                     checked={filters.pipeline === opt.value}
                     onChange={() => { setFilters(f => ({ ...f, pipeline: opt.value })); setPage(1) }}
-                    className="accent-indigo-600"
+                    className="accent-gray-900"
                   />
                   <span className="text-sm text-gray-700">{opt.label}</span>
                 </label>
@@ -672,7 +757,7 @@ export default function DiscoverPage() {
               <Chip key={i} label={chip.label} onRemove={chip.remove} />
             ))}
             {hasFilters && (
-              <button onClick={clearAllFilters} className="text-xs text-indigo-600 hover:text-indigo-800 font-medium ml-1">
+              <button onClick={clearAllFilters} className="text-xs text-gray-900 hover:text-black font-medium ml-1">
                 Clear all
               </button>
             )}
@@ -693,7 +778,7 @@ export default function DiscoverPage() {
           <p className="text-gray-400 text-sm mb-4">Try adjusting or clearing your search criteria</p>
           <button
             onClick={clearAllFilters}
-            className="px-4 py-2 bg-indigo-600 text-white text-sm rounded-lg hover:bg-indigo-700 transition-colors"
+            className="px-4 py-2 bg-gray-900 text-white text-sm rounded-lg hover:bg-black transition-colors"
           >
             Clear all filters
           </button>
@@ -711,7 +796,7 @@ export default function DiscoverPage() {
                       <th colSpan={11} />
                       <th
                         colSpan={extraCols.length}
-                        className="text-xs font-semibold text-indigo-600 uppercase tracking-wide px-3 py-1 text-left border-l-2 border-indigo-200"
+                        className="text-xs font-semibold text-gray-900 uppercase tracking-wide px-3 py-1 text-left border-l-2 border-gray-300"
                       >
                         {singleSector}
                       </th>
@@ -721,8 +806,8 @@ export default function DiscoverPage() {
                   <tr className="bg-gray-50 border-b border-gray-200">
                     {/* Checkbox */}
                     <th className="w-10 px-3 py-3">
-                      <button onClick={toggleAll} className="text-gray-400 hover:text-indigo-600">
-                        {isAllSelected ? <CheckSquare size={16} className="text-indigo-600" /> : <Square size={16} />}
+                      <button onClick={toggleAll} className="text-gray-400 hover:text-gray-900">
+                        {isAllSelected ? <CheckSquare size={16} className="text-gray-900" /> : <Square size={16} />}
                       </button>
                     </th>
                     {/* Company */}
@@ -778,7 +863,7 @@ export default function DiscoverPage() {
                       <th
                         key={col.key}
                         className={`text-xs uppercase font-medium text-gray-500 tracking-wide px-3 py-3 text-right min-w-[80px]
-                          ${col === extraCols[0] ? 'border-l-2 border-indigo-100' : ''}`}
+                          ${col === extraCols[0] ? 'border-l-2 border-gray-200' : ''}`}
                       >
                         {col.header}
                       </th>
@@ -816,13 +901,13 @@ export default function DiscoverPage() {
                     return (
                       <tr
                         key={company.id}
-                        className={`hover:bg-gray-50 transition-colors ${isSelected ? 'bg-indigo-50/40' : ''}`}
+                        className={`hover:bg-gray-50 transition-colors ${isSelected ? 'bg-gray-100/60' : ''}`}
                       >
                         {/* Checkbox */}
                         <td className="px-3 py-2.5">
-                          <button onClick={() => toggleRow(company.id)} className="text-gray-400 hover:text-indigo-600">
+                          <button onClick={() => toggleRow(company.id)} className="text-gray-400 hover:text-gray-900">
                             {isSelected
-                              ? <CheckSquare size={16} className="text-indigo-600" />
+                              ? <CheckSquare size={16} className="text-gray-900" />
                               : <Square size={16} />}
                           </button>
                         </td>
@@ -832,7 +917,7 @@ export default function DiscoverPage() {
                           <div className="flex items-center gap-2 min-w-0">
                             <Link
                               to={`/companies/${company.id}`}
-                              className="font-semibold text-gray-900 hover:text-indigo-600 transition-colors truncate max-w-[160px]"
+                              className="font-semibold text-gray-900 hover:text-gray-700 transition-colors truncate max-w-[160px]"
                             >
                               {company.name}
                             </Link>
@@ -858,7 +943,7 @@ export default function DiscoverPage() {
 
                         {/* Revenue */}
                         <td className="px-3 py-2.5 text-right font-medium text-gray-900">
-                          {fin ? formatCurrency(fin.revenue) : '—'}
+                          {fin ? formatCurrency(fin.revenue) : '-'}
                         </td>
 
                         {/* Rev growth */}
@@ -870,12 +955,12 @@ export default function DiscoverPage() {
                                 <span className="text-[9px] text-gray-400 font-normal">{revGrowth.label}</span>
                               )}
                             </span>
-                          ) : '—'}
+                          ) : '-'}
                         </td>
 
                         {/* EBITDA */}
                         <td className="px-3 py-2.5 text-right font-medium text-gray-900">
-                          {fin ? formatCurrency(fin.ebitda) : '—'}
+                          {fin ? formatCurrency(fin.ebitda) : '-'}
                         </td>
 
                         {/* EBITDA margin */}
@@ -884,7 +969,7 @@ export default function DiscoverPage() {
                             <span className={getMetricColor('ebitdaMargin', fin.ebitdaMargin, ebitdaMarginDataset)}>
                               {formatPct(fin.ebitdaMargin)}
                             </span>
-                          ) : '—'}
+                          ) : '-'}
                         </td>
 
                         {/* FCF */}
@@ -893,7 +978,7 @@ export default function DiscoverPage() {
                             <span className={getMetricColor('fcf', fin.fcf)}>
                               {formatCurrency(fin.fcf)}
                             </span>
-                          ) : '—'}
+                          ) : '-'}
                         </td>
 
                         {/* Cash conversion */}
@@ -902,14 +987,14 @@ export default function DiscoverPage() {
                             <span className={getMetricColor('cashConversion', fin.cashConversion)}>
                               {formatPct(fin.cashConversion)}
                             </span>
-                          ) : '—'}
+                          ) : '-'}
                         </td>
 
                         {/* Sector-specific KPI cells */}
                         {extraCols.map((col, ci) => (
                           <td
                             key={col.key}
-                            className={`px-3 py-2.5 text-right ${ci === 0 ? 'border-l-2 border-indigo-100' : ''}
+                            className={`px-3 py-2.5 text-right ${ci === 0 ? 'border-l-2 border-gray-200' : ''}
                               ${col.colorMetric && col.getValue
                                 ? getMetricColor(col.colorMetric, col.getValue(company))
                                 : 'text-gray-700'}`}
@@ -941,7 +1026,7 @@ export default function DiscoverPage() {
                             <button
                               title="Add to pipeline"
                               onClick={() => navigate(`/companies/${company.id}`)}
-                              className="p-1.5 rounded-lg text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 transition-colors"
+                              className="p-1.5 rounded-lg text-gray-400 hover:text-gray-900 hover:bg-gray-100 transition-colors"
                             >
                               <Plus size={14} />
                             </button>
@@ -976,7 +1061,7 @@ export default function DiscoverPage() {
                     key={n}
                     onClick={() => { setPageSize(n); setPage(1) }}
                     className={`px-2 py-0.5 rounded text-sm font-medium transition-colors
-                      ${pageSize === n ? 'bg-indigo-100 text-indigo-700' : 'hover:bg-gray-200 text-gray-600'}`}
+                      ${pageSize === n ? 'bg-gray-200 text-gray-900' : 'hover:bg-gray-200 text-gray-600'}`}
                   >
                     {n}
                   </button>
@@ -985,7 +1070,7 @@ export default function DiscoverPage() {
 
               <div className="flex items-center gap-3 text-sm text-gray-500">
                 <span>
-                  Showing <span className="font-medium text-gray-900">{sorted.length === 0 ? 0 : pageStart + 1}</span>–
+                  Showing <span className="font-medium text-gray-900">{sorted.length === 0 ? 0 : pageStart + 1}</span>-
                   <span className="font-medium text-gray-900">{pageEnd}</span> of{' '}
                   <span className="font-medium text-gray-900">{sorted.length.toLocaleString()}</span> companies
                 </span>
@@ -1021,7 +1106,7 @@ export default function DiscoverPage() {
           <div className="w-px h-4 bg-gray-600" />
           <button
             onClick={() => navigate('/pipeline')}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-sm font-medium transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-gray-900 hover:bg-gray-200 text-sm font-medium transition-colors"
           >
             <Plus size={13} /> Add to pipeline
           </button>

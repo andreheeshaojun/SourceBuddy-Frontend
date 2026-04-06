@@ -1,18 +1,44 @@
 export type Sector =
-  | 'Technology - Software/SaaS'
-  | 'Technology - IT Services'
-  | 'Healthcare - Services'
-  | 'Healthcare - Pharma/Medtech'
-  | 'Financial Services - Banking'
-  | 'Financial Services - Insurance'
-  | 'Financial Services - Wealth/AM'
-  | 'Business Services'
-  | 'Industrials'
-  | 'Consumer - Retail'
-  | 'Consumer - F&B/Brands'
-  | 'Energy'
-  | 'Real Estate'
-  | 'Education';
+  // Technology
+  | 'Technology - Software'
+  | 'Technology - Hardware & Semiconductors'
+  | 'Technology - Telecommunications'
+  | 'Technology - Media & Digital Content'
+  // Financials
+  | 'Financials - Banking & Lending'
+  | 'Financials - Asset Management'
+  | 'Financials - Insurance & Pensions'
+  | 'Financials - Capital Markets & Brokerages'
+  // Healthcare
+  | 'Healthcare - Pharma & Biotech'
+  | 'Healthcare - Healthcare Services'
+  | 'Healthcare - Medical Devices & Equipment'
+  | 'Healthcare - Care & Social Services'
+  // Consumer
+  | 'Consumer - Food & Beverage'
+  | 'Consumer - Retail & E-commerce'
+  | 'Consumer - Leisure & Hospitality'
+  | 'Consumer - Consumer Products'
+  | 'Consumer - Personal Services'
+  | 'Consumer - Education'
+  // Business Services
+  | 'Business Services - Professional Services'
+  | 'Business Services - Staffing & HR'
+  | 'Business Services - Marketing & Communications'
+  | 'Business Services - Facilities & Support Services'
+  // Industrial
+  | 'Industrial - Engineering & Manufacturing'
+  | 'Industrial - Chemicals & Materials'
+  | 'Industrial - Aerospace & Defence'
+  | 'Industrial - Automotive & Transport Equipment'
+  | 'Industrial - Construction'
+  // Real Assets
+  | 'Real Assets - Real Estate'
+  | 'Real Assets - Energy'
+  | 'Real Assets - Infrastructure & Utilities'
+  | 'Real Assets - Agriculture & Natural Resources'
+  // Public Services
+  | 'Public Services - Public Administration & Defence';
 
 export type OwnershipType = 'Founder-led' | 'Family-owned' | 'PE-backed' | 'Corporate' | 'Other';
 

@@ -3,7 +3,7 @@ import TopBar from './TopBar'
 import Sidebar from './Sidebar'
 
 /**
- * AppShell — wraps all authenticated pages.
+ * AppShell - wraps all authenticated pages.
  *
  * Layout:
  *  ┌────────────────────────────────────────┐
@@ -20,7 +20,7 @@ import Sidebar from './Sidebar'
  */
 export default function AppShell() {
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#f6f9fc]">
       {/* Fixed top bar */}
       <TopBar />
 
@@ -29,8 +29,8 @@ export default function AppShell() {
 
       {/* Scrollable content area */}
       <main
-        className="min-h-screen bg-slate-50"
-        style={{ marginLeft: 64, paddingTop: 56 }}
+        className="min-h-screen bg-[#f6f9fc]"
+        style={{ marginLeft: 56, paddingTop: 56 }}
       >
         <div className="max-w-[1440px] mx-auto">
           <Outlet />

@@ -15,7 +15,7 @@ import type {
 // ---------------------------------------------------------------------------
 const REL_CHIP: Record<RelationshipStrength, string> = {
   Cold:   'bg-gray-100 text-gray-600',
-  Warm:   'bg-blue-100 text-blue-700',
+  Warm:   'bg-gray-200 text-gray-900',
   Active: 'bg-amber-100 text-amber-700',
   Close:  'bg-emerald-100 text-emerald-700',
 }
@@ -23,9 +23,9 @@ const REL_CHIP: Record<RelationshipStrength, string> = {
 const INTERACTION_TYPES: InteractionType[] = ['Email', 'Call', 'Meeting', 'LinkedIn', 'Event', 'Intro']
 
 const INTERACTION_COLORS: Record<InteractionType, { dot: string; bg: string; text: string; border: string }> = {
-  Email:    { dot: 'bg-blue-500',   bg: 'bg-blue-50',   text: 'text-blue-700',   border: 'border-blue-200' },
+  Email:    { dot: 'bg-gray-700',   bg: 'bg-gray-100',   text: 'text-gray-700',   border: 'border-gray-300' },
   Call:     { dot: 'bg-green-500',  bg: 'bg-green-50',  text: 'text-green-700',  border: 'border-green-200' },
-  Meeting:  { dot: 'bg-purple-500', bg: 'bg-purple-50', text: 'text-purple-700', border: 'border-purple-200' },
+  Meeting:  { dot: 'bg-[#0a2540]', bg: 'bg-[#f0f6fb]', text: 'text-[#0a2540]', border: 'border-[#b8d0e8]' },
   LinkedIn: { dot: 'bg-sky-500',    bg: 'bg-sky-50',    text: 'text-sky-700',    border: 'border-sky-200' },
   Event:    { dot: 'bg-orange-500', bg: 'bg-orange-50', text: 'text-orange-700', border: 'border-orange-200' },
   Intro:    { dot: 'bg-pink-500',   bg: 'bg-pink-50',   text: 'text-pink-700',   border: 'border-pink-200' },
@@ -35,8 +35,8 @@ const REL_STRENGTHS: RelationshipStrength[] = ['Cold', 'Warm', 'Active', 'Close'
 
 const DEAL_STAGE_COLORS: Record<string, string> = {
   'Initial Review':     'bg-gray-100 text-gray-600',
-  'In Dialogue':        'bg-blue-100 text-blue-700',
-  'Management Meeting': 'bg-purple-100 text-purple-700',
+  'In Dialogue':        'bg-gray-200 text-gray-700',
+  'Management Meeting': 'bg-[#dce8f5] text-[#0a2540]',
   'Due Diligence':      'bg-amber-100 text-amber-700',
   'Heads of Terms':     'bg-emerald-100 text-emerald-700',
   'Completion':         'bg-green-100 text-green-700',
@@ -281,7 +281,7 @@ export default function PersonDetailPage() {
             {/* Contact links */}
             <div className="flex items-center gap-4 mt-3">
               {person.email && (
-                <a href={`mailto:${person.email}`} className="flex items-center gap-1.5 text-xs text-slate-500 hover:text-blue-600 transition-colors">
+                <a href={`mailto:${person.email}`} className="flex items-center gap-1.5 text-xs text-slate-500 hover:text-gray-900 transition-colors">
                   <Mail size={14} /> {person.email}
                 </a>
               )}

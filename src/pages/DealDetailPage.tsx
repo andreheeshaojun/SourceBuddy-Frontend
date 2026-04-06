@@ -32,7 +32,7 @@ function strengthConfig(s: string) {
   const map: Record<string, string> = {
     Cold:   'bg-gray-100 text-gray-500',
     Warm:   'bg-yellow-100 text-yellow-700',
-    Active: 'bg-blue-100 text-blue-700',
+    Active: 'bg-gray-200 text-gray-700',
     Close:  'bg-green-100 text-green-700',
   }
   return map[s] ?? 'bg-gray-100 text-gray-500'
@@ -42,10 +42,10 @@ function activityIcon(type: DealActivity['type']) {
   const cls = 'flex-shrink-0'
   switch (type) {
     case 'note':         return <MessageSquare size={14} className={`${cls} text-gray-500`} />
-    case 'email':        return <Mail           size={14} className={`${cls} text-blue-500`} />
+    case 'email':        return <Mail           size={14} className={`${cls} text-gray-700`} />
     case 'call':         return <Phone          size={14} className={`${cls} text-green-500`} />
-    case 'meeting':      return <Users          size={14} className={`${cls} text-purple-500`} />
-    case 'stage_change': return <GitBranch      size={14} className={`${cls} text-indigo-500`} />
+    case 'meeting':      return <Users          size={14} className={`${cls} text-[#0a2540]`} />
+    case 'stage_change': return <GitBranch      size={14} className={`${cls} text-gray-700`} />
     case 'document':     return <FileText       size={14} className={`${cls} text-amber-500`} />
     default:             return <MessageSquare  size={14} className={`${cls} text-gray-400`} />
   }
@@ -238,7 +238,7 @@ export default function DealDetailPage() {
           {/* Company name */}
           <Link
             to={`/companies/${company.id}`}
-            className="text-xl font-bold text-gray-900 hover:text-indigo-600 transition-colors"
+            className="text-xl font-bold text-gray-900 hover:text-gray-700 transition-colors"
           >
             {company.name}
           </Link>
@@ -268,7 +268,7 @@ export default function DealDetailPage() {
                       >
                         <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: sc?.color }} />
                         {s}
-                        {deal.stage === s && <Check size={12} className="ml-auto text-indigo-600" />}
+                        {deal.stage === s && <Check size={12} className="ml-auto text-gray-900" />}
                       </button>
                     )
                   })}
@@ -293,19 +293,19 @@ export default function DealDetailPage() {
                   value={evDraft}
                   onChange={e => setEvDraft(e.target.value)}
                   onKeyDown={e => { if (e.key === 'Enter') saveEV(); if (e.key === 'Escape') setEditingEV(false) }}
-                  className="w-24 text-sm border border-indigo-300 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-indigo-300"
+                  className="w-24 text-sm border border-gray-400 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-gray-400"
                   placeholder="£M"
                 />
-                <button onClick={saveEV} className="text-indigo-600 hover:text-indigo-800"><Check size={14} /></button>
+                <button onClick={saveEV} className="text-gray-900 hover:text-black"><Check size={14} /></button>
                 <button onClick={() => setEditingEV(false)} className="text-gray-400 hover:text-gray-600"><X size={14} /></button>
               </>
             ) : (
               <button
                 onClick={() => { setEvDraft(String(deal.estimatedEV ?? '')); setEditingEV(true) }}
-                className="flex items-center gap-1 text-sm text-gray-700 hover:text-indigo-600 font-medium group"
+                className="flex items-center gap-1 text-sm text-gray-700 hover:text-gray-900 font-medium group"
               >
-                EV: <span className="text-indigo-700">{deal.estimatedEV ? `£${deal.estimatedEV}M` : '—'}</span>
-                <Pencil size={12} className="text-gray-400 group-hover:text-indigo-400 ml-0.5" />
+                EV: <span className="text-gray-900">{deal.estimatedEV ? `£${deal.estimatedEV}M` : '-'}</span>
+                <Pencil size={12} className="text-gray-400 group-hover:text-gray-700 ml-0.5" />
               </button>
             )}
           </div>
@@ -319,7 +319,7 @@ export default function DealDetailPage() {
             </div>
             <button
               onClick={() => setShowAssignDropdown(v => !v)}
-              className="w-7 h-7 rounded-full border-2 border-dashed border-gray-300 flex items-center justify-center text-gray-400 hover:border-indigo-400 hover:text-indigo-400 transition-colors"
+              className="w-7 h-7 rounded-full border-2 border-dashed border-gray-300 flex items-center justify-center text-gray-400 hover:border-gray-500 hover:text-gray-500 transition-colors"
             >
               <Plus size={12} />
             </button>
@@ -331,11 +331,11 @@ export default function DealDetailPage() {
                     <button
                       key={tm.id}
                       onClick={() => toggleAssigned(tm.id)}
-                      className={`w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-sm hover:bg-gray-50 ${deal.assignedTo.includes(tm.id) ? 'bg-indigo-50' : ''}`}
+                      className={`w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-sm hover:bg-gray-50 ${deal.assignedTo.includes(tm.id) ? 'bg-gray-100' : ''}`}
                     >
                       <Avatar initials={tm.avatarInitials} color={tm.avatarColor} size={5} />
                       <span className="flex-1 text-left text-gray-700">{tm.name}</span>
-                      {deal.assignedTo.includes(tm.id) && <Check size={12} className="text-indigo-600" />}
+                      {deal.assignedTo.includes(tm.id) && <Check size={12} className="text-gray-900" />}
                     </button>
                   ))}
                 </div>
@@ -356,19 +356,19 @@ export default function DealDetailPage() {
               placeholder="Add a note..."
               value={noteText}
               onChange={e => setNoteText(e.target.value)}
-              className="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-300 resize-none"
+              className="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-400 resize-none"
             />
             <div className="flex items-center justify-between mt-2">
               <button
                 onClick={() => setShowLogForm(v => !v)}
-                className="text-sm text-indigo-600 hover:text-indigo-800 font-medium flex items-center gap-1"
+                className="text-sm text-gray-900 hover:text-black font-medium flex items-center gap-1"
               >
                 <Plus size={14} /> Log activity
               </button>
               <button
                 onClick={logNote}
                 disabled={!noteText.trim()}
-                className="px-4 py-1.5 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed"
+                className="px-4 py-1.5 bg-gray-900 text-white text-sm font-medium rounded-lg hover:bg-black disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 Log note
               </button>
@@ -380,7 +380,7 @@ export default function DealDetailPage() {
                 <select
                   value={logType}
                   onChange={e => setLogType(e.target.value as 'email' | 'call' | 'meeting')}
-                  className="text-sm border border-gray-200 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-300"
+                  className="text-sm border border-gray-200 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-gray-400"
                 >
                   <option value="email">Email</option>
                   <option value="call">Call</option>
@@ -390,17 +390,17 @@ export default function DealDetailPage() {
                   type="date"
                   value={logDate}
                   onChange={e => setLogDate(e.target.value)}
-                  className="text-sm border border-gray-200 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-300"
+                  className="text-sm border border-gray-200 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-gray-400"
                 />
                 <button
                   onClick={logActivity}
                   disabled={!logDesc.trim()}
-                  className="bg-indigo-600 text-white text-sm rounded-lg hover:bg-indigo-700 disabled:opacity-40"
+                  className="bg-gray-900 text-white text-sm rounded-lg hover:bg-black disabled:opacity-40"
                 >
                   Save
                 </button>
                 <input
-                  className="col-span-3 text-sm border border-gray-200 rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-300"
+                  className="col-span-3 text-sm border border-gray-200 rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-gray-400"
                   placeholder="Description..."
                   value={logDesc}
                   onChange={e => setLogDesc(e.target.value)}
@@ -415,7 +415,7 @@ export default function DealDetailPage() {
               <button
                 key={f}
                 onClick={() => setActivityFilter(f)}
-                className={`flex-1 text-xs py-1.5 rounded-md font-medium capitalize transition-colors ${activityFilter === f ? 'bg-indigo-600 text-white' : 'text-gray-500 hover:bg-gray-100'}`}
+                className={`flex-1 text-xs py-1.5 rounded-md font-medium capitalize transition-colors ${activityFilter === f ? 'bg-gray-900 text-white' : 'text-gray-500 hover:bg-gray-100'}`}
               >
                 {f === 'all' ? 'All' : f.charAt(0).toUpperCase() + f.slice(1) + 's'}
               </button>
@@ -445,7 +445,7 @@ export default function DealDetailPage() {
                     </div>
                     <p className="text-sm text-gray-700 leading-snug">{act.description}</p>
                     {linkedPerson && (
-                      <Link to={`/network/${linkedPerson.id}`} className="text-xs text-indigo-600 hover:underline mt-0.5 block">
+                      <Link to={`/network/${linkedPerson.id}`} className="text-xs text-gray-900 hover:underline mt-0.5 block">
                         {linkedPerson.name}
                       </Link>
                     )}
@@ -474,7 +474,7 @@ export default function DealDetailPage() {
               </div>
               <div>
                 <dt className="text-xs text-gray-500">First contact</dt>
-                <dd className="font-medium text-gray-900">{daysSinceFirstContact !== null ? `${daysSinceFirstContact}d ago` : '—'}</dd>
+                <dd className="font-medium text-gray-900">{daysSinceFirstContact !== null ? `${daysSinceFirstContact}d ago` : '-'}</dd>
               </div>
               <div>
                 <dt className="text-xs text-gray-500">Priority</dt>
@@ -484,7 +484,7 @@ export default function DealDetailPage() {
               </div>
               <div>
                 <dt className="text-xs text-gray-500">Est. EV</dt>
-                <dd className="font-medium text-indigo-700">{deal.estimatedEV ? `£${deal.estimatedEV}M` : '—'}</dd>
+                <dd className="font-medium text-gray-900">{deal.estimatedEV ? `£${deal.estimatedEV}M` : '-'}</dd>
               </div>
               <div>
                 <dt className="text-xs text-gray-500">Created</dt>
@@ -529,7 +529,7 @@ export default function DealDetailPage() {
               <h3 className="text-sm font-semibold text-gray-900">Key People</h3>
               <button
                 onClick={() => setShowLinkPerson(true)}
-                className="text-xs text-indigo-600 hover:text-indigo-800 flex items-center gap-1 font-medium"
+                className="text-xs text-gray-900 hover:text-black flex items-center gap-1 font-medium"
               >
                 <Plus size={12} /> Link person
               </button>
@@ -546,7 +546,7 @@ export default function DealDetailPage() {
                     <div className="min-w-0">
                       <Link
                         to={`/network/${person.id}`}
-                        className="text-sm font-medium text-indigo-700 hover:underline truncate block"
+                        className="text-sm font-medium text-gray-900 hover:underline truncate block"
                       >
                         {person.name}
                       </Link>
@@ -570,7 +570,7 @@ export default function DealDetailPage() {
                   </div>
                   <div className="relative mb-2">
                     <input
-                      className="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-300"
+                      className="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-400"
                       placeholder="Search people..."
                       value={personSearch}
                       onChange={e => setPersonSearch(e.target.value)}
@@ -581,7 +581,7 @@ export default function DealDetailPage() {
                           <button
                             key={p.id}
                             onClick={() => { setPersonSearch(p.name) }}
-                            className="w-full text-left px-3 py-2 text-sm hover:bg-indigo-50 flex justify-between"
+                            className="w-full text-left px-3 py-2 text-sm hover:bg-gray-50 flex justify-between"
                           >
                             <span className="font-medium text-gray-900">{p.name}</span>
                             <span className="text-xs text-gray-400">{p.organisation}</span>
@@ -591,7 +591,7 @@ export default function DealDetailPage() {
                     )}
                   </div>
                   <input
-                    className="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 mb-3 focus:outline-none focus:ring-2 focus:ring-indigo-300"
+                    className="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 mb-3 focus:outline-none focus:ring-2 focus:ring-gray-400"
                     placeholder="Role (e.g. Lead Adviser)"
                     value={personRole}
                     onChange={e => setPersonRole(e.target.value)}
@@ -604,7 +604,7 @@ export default function DealDetailPage() {
                         if (found) linkPerson(found.id)
                       }}
                       disabled={!personSearch.trim()}
-                      className="flex-1 py-2 text-sm bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 disabled:opacity-40"
+                      className="flex-1 py-2 text-sm bg-gray-900 text-white rounded-lg font-medium hover:bg-black disabled:opacity-40"
                     >
                       Link
                     </button>
@@ -620,7 +620,7 @@ export default function DealDetailPage() {
               <h3 className="text-sm font-semibold text-gray-900">Tasks</h3>
               <button
                 onClick={() => setShowAddTask(v => !v)}
-                className="text-xs text-indigo-600 hover:text-indigo-800 flex items-center gap-1 font-medium"
+                className="text-xs text-gray-900 hover:text-black flex items-center gap-1 font-medium"
               >
                 <Plus size={12} /> Add task
               </button>
@@ -629,7 +629,7 @@ export default function DealDetailPage() {
             {showAddTask && (
               <div className="mb-3 p-3 bg-gray-50 rounded-lg border border-gray-200">
                 <input
-                  className="w-full text-sm border border-gray-200 rounded-lg px-3 py-1.5 mb-2 focus:outline-none focus:ring-2 focus:ring-indigo-300"
+                  className="w-full text-sm border border-gray-200 rounded-lg px-3 py-1.5 mb-2 focus:outline-none focus:ring-2 focus:ring-gray-400"
                   placeholder="Task title..."
                   value={taskTitle}
                   onChange={e => setTaskTitle(e.target.value)}
@@ -638,7 +638,7 @@ export default function DealDetailPage() {
                   <select
                     value={taskAssignee}
                     onChange={e => setTaskAssignee(e.target.value)}
-                    className="flex-1 text-xs border border-gray-200 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-300"
+                    className="flex-1 text-xs border border-gray-200 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-gray-400"
                   >
                     <option value="">Assignee</option>
                     {teamMembers.map(tm => <option key={tm.id} value={tm.id}>{tm.name}</option>)}
@@ -647,7 +647,7 @@ export default function DealDetailPage() {
                     type="date"
                     value={taskDue}
                     onChange={e => setTaskDue(e.target.value)}
-                    className="flex-1 text-xs border border-gray-200 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-300"
+                    className="flex-1 text-xs border border-gray-200 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-gray-400"
                   />
                 </div>
                 <div className="flex gap-2 mt-2">
@@ -655,7 +655,7 @@ export default function DealDetailPage() {
                   <button
                     onClick={addTask}
                     disabled={!taskTitle.trim()}
-                    className="flex-1 py-1.5 text-xs bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 disabled:opacity-40 font-medium"
+                    className="flex-1 py-1.5 text-xs bg-gray-900 text-white rounded-lg hover:bg-black disabled:opacity-40 font-medium"
                   >
                     Add
                   </button>
@@ -672,9 +672,9 @@ export default function DealDetailPage() {
                     key={task.id}
                     className="flex items-center gap-2 group"
                   >
-                    <button onClick={() => toggleTask(task.id)} className="text-gray-400 hover:text-indigo-600 transition-colors flex-shrink-0">
+                    <button onClick={() => toggleTask(task.id)} className="text-gray-400 hover:text-gray-900 transition-colors flex-shrink-0">
                       {task.completed
-                        ? <CheckSquare size={16} className="text-indigo-600" />
+                        ? <CheckSquare size={16} className="text-gray-900" />
                         : <Square size={16} />}
                     </button>
                     <span className={`flex-1 text-sm ${task.completed ? 'line-through text-gray-400' : 'text-gray-700'}`}>
@@ -697,7 +697,7 @@ export default function DealDetailPage() {
             <div className="flex items-center justify-between mb-3">
               <h3 className="text-sm font-semibold text-gray-900">Documents</h3>
               <button
-                className="text-xs text-indigo-600 hover:text-indigo-800 flex items-center gap-1 font-medium"
+                className="text-xs text-gray-900 hover:text-black flex items-center gap-1 font-medium"
                 onClick={() => {/* visual only */}}
               >
                 <Upload size={12} /> Upload
@@ -707,7 +707,7 @@ export default function DealDetailPage() {
               {deal.documents.length === 0 && <p className="text-xs text-gray-400">No documents.</p>}
               {deal.documents.map((doc: DealDocument) => (
                 <div key={doc.id} className="flex items-center gap-2 py-1.5 border-b border-gray-100 last:border-0">
-                  <FileText size={14} className="text-indigo-400 flex-shrink-0" />
+                  <FileText size={14} className="text-gray-500 flex-shrink-0" />
                   <span className="flex-1 text-sm text-gray-800 truncate font-medium">{doc.name}</span>
                   <span className="text-xs text-gray-400 flex-shrink-0">{doc.size}</span>
                   <span className="text-xs text-gray-400 flex-shrink-0">{formatDate(doc.uploadDate)}</span>

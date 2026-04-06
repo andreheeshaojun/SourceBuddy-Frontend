@@ -63,7 +63,7 @@ function calcCAGR(start: number | undefined, end: number | undefined, years: num
 }
 
 function pctCell(value: number | undefined, metric = 'revenueGrowth') {
-  if (value === undefined || value === null) return <td className="px-3 py-2 text-center text-gray-400">—</td>
+  if (value === undefined || value === null) return <td className="px-3 py-2 text-center text-gray-400">-</td>
   const cls = getMetricColor(metric, value)
   return (
     <td className={`px-3 py-2 text-center font-medium ${cls}`}>
@@ -73,7 +73,7 @@ function pctCell(value: number | undefined, metric = 'revenueGrowth') {
 }
 
 function currCell(value: number | undefined) {
-  if (value === undefined || value === null) return <td className="px-3 py-2 text-center text-gray-400">—</td>
+  if (value === undefined || value === null) return <td className="px-3 py-2 text-center text-gray-400">-</td>
   return <td className="px-3 py-2 text-center text-gray-800">{formatCurrency(value)}</td>
 }
 
@@ -81,49 +81,49 @@ function currCell(value: number | undefined) {
 const ownershipColors: Record<string, string> = {
   'Founder-led': 'bg-violet-100 text-violet-800',
   'Family-owned': 'bg-amber-100 text-amber-800',
-  'PE-backed': 'bg-blue-100 text-blue-800',
+  'PE-backed': 'bg-gray-200 text-gray-900',
   'Corporate': 'bg-slate-100 text-slate-700',
   'Other': 'bg-gray-100 text-gray-700',
 }
 
 // Sector badge colors
 const sectorColors: Record<string, string> = {
-  'Technology - Software/SaaS': 'bg-indigo-100 text-indigo-700',
-  'Technology - IT Services': 'bg-cyan-100 text-cyan-700',
-  'Healthcare - Services': 'bg-teal-100 text-teal-700',
-  'Healthcare - Pharma/Medtech': 'bg-green-100 text-green-700',
-  'Financial Services - Banking': 'bg-blue-100 text-blue-700',
-  'Financial Services - Insurance': 'bg-sky-100 text-sky-700',
-  'Financial Services - Wealth/AM': 'bg-violet-100 text-violet-700',
-  'Business Services': 'bg-orange-100 text-orange-700',
-  'Industrials': 'bg-stone-100 text-stone-700',
-  'Consumer - Retail': 'bg-pink-100 text-pink-700',
-  'Consumer - F&B/Brands': 'bg-rose-100 text-rose-700',
-  'Energy': 'bg-yellow-100 text-yellow-700',
-  'Real Estate': 'bg-lime-100 text-lime-700',
-  'Education': 'bg-emerald-100 text-emerald-700',
+  'Technology - Software': 'bg-gray-200 text-gray-700',
+  'Technology - Hardware & Semiconductors': 'bg-cyan-100 text-cyan-700',
+  'Healthcare - Healthcare Services': 'bg-teal-100 text-teal-700',
+  'Healthcare - Pharma & Biotech': 'bg-green-100 text-green-700',
+  'Financials - Banking & Lending': 'bg-gray-200 text-gray-700',
+  'Financials - Insurance & Pensions': 'bg-sky-100 text-sky-700',
+  'Financials - Asset Management': 'bg-violet-100 text-violet-700',
+  'Business Services - Professional Services': 'bg-orange-100 text-orange-700',
+  'Industrial - Engineering & Manufacturing': 'bg-stone-100 text-stone-700',
+  'Consumer - Retail & E-commerce': 'bg-pink-100 text-pink-700',
+  'Consumer - Food & Beverage': 'bg-rose-100 text-rose-700',
+  'Real Assets - Energy': 'bg-yellow-100 text-yellow-700',
+  'Real Assets - Real Estate': 'bg-lime-100 text-lime-700',
+  'Consumer - Education': 'bg-emerald-100 text-emerald-700',
 }
 
 const sectorBorderColors: Record<string, string> = {
-  'Technology - Software/SaaS': 'border-indigo-400',
-  'Technology - IT Services': 'border-cyan-400',
-  'Healthcare - Services': 'border-teal-400',
-  'Healthcare - Pharma/Medtech': 'border-green-400',
-  'Financial Services - Banking': 'border-blue-400',
-  'Financial Services - Insurance': 'border-sky-400',
-  'Financial Services - Wealth/AM': 'border-violet-400',
-  'Business Services': 'border-orange-400',
-  'Industrials': 'border-stone-400',
-  'Consumer - Retail': 'border-pink-400',
-  'Consumer - F&B/Brands': 'border-rose-400',
-  'Energy': 'border-yellow-400',
-  'Real Estate': 'border-lime-400',
-  'Education': 'border-emerald-400',
+  'Technology - Software': 'border-gray-500',
+  'Technology - Hardware & Semiconductors': 'border-cyan-400',
+  'Healthcare - Healthcare Services': 'border-teal-400',
+  'Healthcare - Pharma & Biotech': 'border-green-400',
+  'Financials - Banking & Lending': 'border-gray-500',
+  'Financials - Insurance & Pensions': 'border-sky-400',
+  'Financials - Asset Management': 'border-violet-400',
+  'Business Services - Professional Services': 'border-orange-400',
+  'Industrial - Engineering & Manufacturing': 'border-stone-400',
+  'Consumer - Retail & E-commerce': 'border-pink-400',
+  'Consumer - Food & Beverage': 'border-rose-400',
+  'Real Assets - Energy': 'border-yellow-400',
+  'Real Assets - Real Estate': 'border-lime-400',
+  'Consumer - Education': 'border-emerald-400',
 }
 
 const stageColors: Record<string, string> = {
   'Initial Review': 'bg-gray-100 text-gray-700',
-  'In Dialogue': 'bg-blue-100 text-blue-700',
+  'In Dialogue': 'bg-gray-200 text-gray-700',
   'Management Meeting': 'bg-violet-100 text-violet-700',
   'Due Diligence': 'bg-amber-100 text-amber-800',
   'Heads of Terms': 'bg-emerald-100 text-emerald-700',
@@ -143,89 +143,89 @@ interface KPIConfig {
 
 function getSectorKPIs(sector: Sector): KPIConfig[] {
   switch (sector) {
-    case 'Technology - Software/SaaS':
+    case 'Technology - Software':
       return [
         { key: 'arr', label: 'ARR', format: v => formatCurrency(v) },
         { key: 'ndr', label: 'NDR', format: v => formatPct(v), metric: 'ndr' },
         { key: 'gdr', label: 'GDR', format: v => formatPct(v), metric: 'gdr' },
-        { key: 'ruleOf40', label: 'Rule of 40', format: v => v !== undefined ? `${v.toFixed(0)}` : '—', metric: 'ruleOf40' },
+        { key: 'ruleOf40', label: 'Rule of 40', format: v => v !== undefined ? `${v.toFixed(0)}` : '-', metric: 'ruleOf40' },
       ]
-    case 'Technology - IT Services':
+    case 'Technology - Hardware & Semiconductors':
       return [
         { key: 'revenuePerEmployee', label: 'Rev / Employee', format: v => formatCurrency(v) },
         { key: 'contractRenewalPct', label: 'Contract Renewal', format: v => formatPct(v) },
         { key: 'recurringRevenuePct', label: '% Recurring', format: v => formatPct(v) },
       ]
-    case 'Healthcare - Services':
+    case 'Healthcare - Healthcare Services':
       return [
         { key: 'revenuePerSite', label: 'Rev / Site', format: v => formatCurrency(v) },
         { key: 'occupancy', label: 'Occupancy', format: v => formatPct(v) },
         { key: 'nhsMix', label: 'NHS Mix', format: v => formatPct(v) },
         { key: 'staffCostRatio', label: 'Staff Cost Ratio', format: v => formatPct(v) },
       ]
-    case 'Healthcare - Pharma/Medtech':
+    case 'Healthcare - Pharma & Biotech':
       return [
         { key: 'rdPct', label: 'R&D %', format: v => formatPct(v) },
         { key: 'grossMargin', label: 'Gross Margin', format: v => formatPct(v) },
       ]
-    case 'Financial Services - Banking':
+    case 'Financials - Banking & Lending':
       return [
         { key: 'nim', label: 'NIM', format: v => formatPct(v), metric: 'nim' },
         { key: 'cet1', label: 'CET1', format: v => formatPct(v) },
         { key: 'costToIncome', label: 'Cost/Income', format: v => formatPct(v), metric: 'costToIncome' },
         { key: 'nplRatio', label: 'NPL Ratio', format: v => formatPct(v), metric: 'nplRatio' },
       ]
-    case 'Financial Services - Insurance':
+    case 'Financials - Insurance & Pensions':
       return [
         { key: 'combinedRatio', label: 'Combined Ratio', format: v => formatPct(v), metric: 'combinedRatio' },
         { key: 'lossRatio', label: 'Loss Ratio', format: v => formatPct(v), metric: 'lossRatio' },
         { key: 'solvencyRatio', label: 'Solvency Ratio', format: v => formatPct(v) },
         { key: 'gwp', label: 'GWP', format: v => formatCurrency(v) },
       ]
-    case 'Financial Services - Wealth/AM':
+    case 'Financials - Asset Management':
       return [
         { key: 'aum', label: 'AUM', format: v => formatCurrency(v) },
         { key: 'aumGrowth', label: 'AUM Growth', format: v => formatPct(v), metric: 'aumGrowth' },
-        { key: 'revenuePerAumBps', label: 'Rev/AUM (bps)', format: v => v !== undefined ? `${v.toFixed(0)} bps` : '—' },
+        { key: 'revenuePerAumBps', label: 'Rev/AUM (bps)', format: v => v !== undefined ? `${v.toFixed(0)} bps` : '-' },
         { key: 'netFlows', label: 'Net Flows', format: v => formatCurrency(v) },
       ]
-    case 'Business Services':
+    case 'Business Services - Professional Services':
       return [
         { key: 'clientRetention', label: 'Client Retention', format: v => formatPct(v) },
         { key: 'recurringRevenuePct', label: '% Recurring', format: v => formatPct(v) },
         { key: 'revenuePerEmployee', label: 'Rev / Employee', format: v => formatCurrency(v) },
       ]
-    case 'Industrials':
+    case 'Industrial - Engineering & Manufacturing':
       return [
         { key: 'capexRevenue', label: 'Capex / Rev', format: v => formatPct(v) },
-        { key: 'assetTurnover', label: 'Asset Turnover', format: v => v !== undefined ? `${v.toFixed(2)}x` : '—' },
+        { key: 'assetTurnover', label: 'Asset Turnover', format: v => v !== undefined ? `${v.toFixed(2)}x` : '-' },
         { key: 'orderBook', label: 'Order Book', format: v => formatCurrency(v) },
       ]
-    case 'Consumer - Retail':
+    case 'Consumer - Retail & E-commerce':
       return [
         { key: 'lflGrowth', label: 'LFL Growth', format: v => formatPct(v), metric: 'lflGrowth' },
         { key: 'onlineMix', label: 'Online Mix', format: v => formatPct(v) },
-        { key: 'storeCount', label: 'Store Count', format: v => v !== undefined ? `${v.toFixed(0)}` : '—' },
+        { key: 'storeCount', label: 'Store Count', format: v => v !== undefined ? `${v.toFixed(0)}` : '-' },
       ]
-    case 'Consumer - F&B/Brands':
+    case 'Consumer - Food & Beverage':
       return [
-        { key: 'brandCount', label: 'Brand Count', format: v => v !== undefined ? `${v.toFixed(0)}` : '—' },
-        { key: 'distributionPoints', label: 'Distribution Points', format: v => v !== undefined ? formatNumber(Math.round(v)) : '—' },
+        { key: 'brandCount', label: 'Brand Count', format: v => v !== undefined ? `${v.toFixed(0)}` : '-' },
+        { key: 'distributionPoints', label: 'Distribution Points', format: v => v !== undefined ? formatNumber(Math.round(v)) : '-' },
         { key: 'grossMargin', label: 'Gross Margin', format: v => formatPct(v) },
       ]
-    case 'Energy':
+    case 'Real Assets - Energy':
       return [
-        { key: 'capacityMw', label: 'Capacity (MW)', format: v => v !== undefined ? `${v.toFixed(0)} MW` : '—' },
+        { key: 'capacityMw', label: 'Capacity (MW)', format: v => v !== undefined ? `${v.toFixed(0)} MW` : '-' },
         { key: 'utilisation', label: 'Utilisation', format: v => formatPct(v) },
         { key: 'contractBacklog', label: 'Contract Backlog', format: v => formatCurrency(v) },
       ]
-    case 'Real Estate':
+    case 'Real Assets - Real Estate':
       return [
         { key: 'noi', label: 'NOI', format: v => formatCurrency(v) },
         { key: 'noiMargin', label: 'NOI Margin', format: v => formatPct(v) },
-        { key: 'wault', label: 'WAULT (yrs)', format: v => v !== undefined ? `${v.toFixed(1)} yrs` : '—' },
+        { key: 'wault', label: 'WAULT (yrs)', format: v => v !== undefined ? `${v.toFixed(1)} yrs` : '-' },
       ]
-    case 'Education':
+    case 'Consumer - Education':
       return [
         { key: 'revenuePerStudent', label: 'Rev / Student', format: v => formatCurrency(v) },
         { key: 'enrolmentGrowth', label: 'Enrolment Growth', format: v => formatPct(v), metric: 'enrolmentGrowth' },
@@ -241,18 +241,18 @@ function getSectorKPIs(sector: Sector): KPIConfig[] {
 
 function getSectorDetailKPIs(sector: Sector): KPIConfig[] {
   switch (sector) {
-    case 'Technology - Software/SaaS':
+    case 'Technology - Software':
       return [
         { key: 'churn', label: 'Monthly Churn', format: v => formatPct(v) },
         { key: 'cac', label: 'CAC', format: v => formatCurrency(v) },
         { key: 'ltv', label: 'LTV', format: v => formatCurrency(v) },
-        { key: 'ltvCac', label: 'LTV:CAC', format: v => v !== undefined ? `${v.toFixed(1)}x` : '—' },
-        { key: 'magicNumber', label: 'Magic Number', format: v => v !== undefined ? v.toFixed(2) : '—' },
-        { key: 'paybackMonths', label: 'Payback (months)', format: v => v !== undefined ? `${v.toFixed(0)}m` : '—' },
+        { key: 'ltvCac', label: 'LTV:CAC', format: v => v !== undefined ? `${v.toFixed(1)}x` : '-' },
+        { key: 'magicNumber', label: 'Magic Number', format: v => v !== undefined ? v.toFixed(2) : '-' },
+        { key: 'paybackMonths', label: 'Payback (months)', format: v => v !== undefined ? `${v.toFixed(0)}m` : '-' },
         { key: 'recurringRevenuePct', label: '% Recurring', format: v => formatPct(v) },
         { key: 'arrGrowth', label: 'ARR Growth', format: v => formatPct(v) },
       ]
-    case 'Financial Services - Banking':
+    case 'Financials - Banking & Lending':
       return [
         { key: 'roe', label: 'RoE', format: v => formatPct(v) },
         { key: 'nim', label: 'NIM', format: v => formatPct(v) },
@@ -384,7 +384,7 @@ export default function CompanyDetailPage() {
           <p className="text-gray-500 mb-6">The company you're looking for doesn't exist.</p>
           <button
             onClick={() => navigate('/discover')}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white rounded-lg hover:bg-black transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Discover
@@ -394,7 +394,7 @@ export default function CompanyDetailPage() {
     )
   }
 
-  // Financials — newest first from data
+  // Financials - newest first from data
   const financials = company.financials ?? []
   const fin = financials[0] // latest year
   const fin1 = financials[1]
@@ -460,8 +460,8 @@ export default function CompanyDetailPage() {
 
   const activityIcon = (type: string) => {
     switch (type) {
-      case 'note': return <MessageSquare className="w-4 h-4 text-blue-500" />
-      case 'email': return <Mail className="w-4 h-4 text-indigo-500" />
+      case 'note': return <MessageSquare className="w-4 h-4 text-gray-700" />
+      case 'email': return <Mail className="w-4 h-4 text-gray-700" />
       case 'meeting': return <Users className="w-4 h-4 text-violet-500" />
       case 'call': return <MessageSquare className="w-4 h-4 text-teal-500" />
       case 'stage_change': return <TrendingUp className="w-4 h-4 text-amber-500" />
@@ -554,7 +554,7 @@ export default function CompanyDetailPage() {
                     href={company.website}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 text-blue-600 hover:text-blue-800 transition-colors"
+                    className="flex items-center gap-1.5 text-gray-900 hover:text-black transition-colors"
                   >
                     <Globe className="w-3.5 h-3.5" />
                     Website
@@ -565,7 +565,7 @@ export default function CompanyDetailPage() {
                   href={`https://find-and-update.company-information.service.gov.uk/company/${company.companiesHouseNumber}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-blue-600 hover:text-blue-800 transition-colors"
+                  className="flex items-center gap-1.5 text-gray-900 hover:text-black transition-colors"
                 >
                   <Building2 className="w-3.5 h-3.5" />
                   Companies House
@@ -597,7 +597,7 @@ export default function CompanyDetailPage() {
               ) : (
                 <button
                   onClick={() => navigate('/pipeline')}
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors shadow-sm"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white rounded-lg text-sm font-medium hover:bg-black transition-colors shadow-sm"
                 >
                   <Plus className="w-4 h-4" />
                   Add to pipeline
@@ -607,7 +607,7 @@ export default function CompanyDetailPage() {
           </div>
         </div>
 
-        {/* Tabs — sticky */}
+        {/* Tabs - sticky */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav className="flex gap-0 border-b border-gray-200 -mb-px">
             {tabs.map(tab => (
@@ -616,7 +616,7 @@ export default function CompanyDetailPage() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`px-5 py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap ${
                   activeTab === tab.id
-                    ? 'border-blue-600 text-blue-600'
+                    ? 'border-gray-900 text-gray-900'
                     : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
                 }`}
               >
@@ -651,7 +651,7 @@ export default function CompanyDetailPage() {
               </div>
             </div>
 
-            {/* Stat cards row 2 — sector KPIs */}
+            {/* Stat cards row 2 - sector KPIs */}
             {kpis.length > 0 && (
               <div>
                 <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">Sector KPIs</h2>
@@ -672,16 +672,16 @@ export default function CompanyDetailPage() {
                     <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">Revenue (£000s)</p>
                     <MiniBarChart data={revChartData} color="#3B82F6" />
                     <div className="flex justify-between mt-2">
-                      <span className="text-xs text-gray-400">5yr CAGR: <span className={cagr5 !== undefined ? (cagr5 >= 0 ? 'text-emerald-600 font-medium' : 'text-red-600 font-medium') : 'text-gray-400'}>{cagr5 !== undefined ? `${cagr5 >= 0 ? '+' : ''}${cagr5.toFixed(1)}%` : '—'}</span></span>
-                      <span className="text-xs text-gray-400">3yr CAGR: <span className={cagr3 !== undefined ? (cagr3 >= 0 ? 'text-emerald-600 font-medium' : 'text-red-600 font-medium') : 'text-gray-400'}>{cagr3 !== undefined ? `${cagr3 >= 0 ? '+' : ''}${cagr3.toFixed(1)}%` : '—'}</span></span>
+                      <span className="text-xs text-gray-400">5yr CAGR: <span className={cagr5 !== undefined ? (cagr5 >= 0 ? 'text-emerald-600 font-medium' : 'text-red-600 font-medium') : 'text-gray-400'}>{cagr5 !== undefined ? `${cagr5 >= 0 ? '+' : ''}${cagr5.toFixed(1)}%` : '-'}</span></span>
+                      <span className="text-xs text-gray-400">3yr CAGR: <span className={cagr3 !== undefined ? (cagr3 >= 0 ? 'text-emerald-600 font-medium' : 'text-red-600 font-medium') : 'text-gray-400'}>{cagr3 !== undefined ? `${cagr3 >= 0 ? '+' : ''}${cagr3.toFixed(1)}%` : '-'}</span></span>
                     </div>
                   </div>
                   <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
                     <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">EBITDA (£000s)</p>
                     <MiniBarChart data={ebitdaChartData} color="#10B981" />
                     <div className="flex justify-between mt-2">
-                      <span className="text-xs text-gray-400">5yr CAGR: <span className={ebitdaCagr5 !== undefined ? (ebitdaCagr5 >= 0 ? 'text-emerald-600 font-medium' : 'text-red-600 font-medium') : 'text-gray-400'}>{ebitdaCagr5 !== undefined ? `${ebitdaCagr5 >= 0 ? '+' : ''}${ebitdaCagr5.toFixed(1)}%` : '—'}</span></span>
-                      <span className="text-xs text-gray-400">3yr CAGR: <span className={ebitdaCagr3 !== undefined ? (ebitdaCagr3 >= 0 ? 'text-emerald-600 font-medium' : 'text-red-600 font-medium') : 'text-gray-400'}>{ebitdaCagr3 !== undefined ? `${ebitdaCagr3 >= 0 ? '+' : ''}${ebitdaCagr3.toFixed(1)}%` : '—'}</span></span>
+                      <span className="text-xs text-gray-400">5yr CAGR: <span className={ebitdaCagr5 !== undefined ? (ebitdaCagr5 >= 0 ? 'text-emerald-600 font-medium' : 'text-red-600 font-medium') : 'text-gray-400'}>{ebitdaCagr5 !== undefined ? `${ebitdaCagr5 >= 0 ? '+' : ''}${ebitdaCagr5.toFixed(1)}%` : '-'}</span></span>
+                      <span className="text-xs text-gray-400">3yr CAGR: <span className={ebitdaCagr3 !== undefined ? (ebitdaCagr3 >= 0 ? 'text-emerald-600 font-medium' : 'text-red-600 font-medium') : 'text-gray-400'}>{ebitdaCagr3 !== undefined ? `${ebitdaCagr3 >= 0 ? '+' : ''}${ebitdaCagr3.toFixed(1)}%` : '-'}</span></span>
                     </div>
                   </div>
                 </div>
@@ -714,14 +714,14 @@ export default function CompanyDetailPage() {
                       const strengthColors: Record<string, string> = {
                         'Cold': 'bg-gray-100 text-gray-600',
                         'Warm': 'bg-amber-100 text-amber-700',
-                        'Active': 'bg-blue-100 text-blue-700',
+                        'Active': 'bg-gray-200 text-gray-700',
                         'Close': 'bg-emerald-100 text-emerald-700',
                       }
                       return (
                         <tr key={contact.id} className="hover:bg-gray-50 transition-colors">
                           <td className="px-6 py-3 font-medium text-gray-900">
                             {contact.inNetwork && contact.personId ? (
-                              <Link to={`/network/${contact.personId}`} className="text-blue-600 hover:text-blue-800 hover:underline">
+                              <Link to={`/network/${contact.personId}`} className="text-gray-900 hover:text-black hover:underline">
                                 {contact.name}
                               </Link>
                             ) : (
@@ -735,13 +735,13 @@ export default function CompanyDetailPage() {
                                 href={contact.linkedin}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800 transition-colors"
+                                className="inline-flex items-center gap-1 text-gray-900 hover:text-black transition-colors"
                               >
                                 <Linkedin className="w-4 h-4" />
                                 <ExternalLink className="w-3 h-3" />
                               </a>
                             ) : (
-                              <span className="text-gray-300">—</span>
+                              <span className="text-gray-300">-</span>
                             )}
                           </td>
                           <td className="px-6 py-3">
@@ -750,7 +750,7 @@ export default function CompanyDetailPage() {
                                 {contact.relationshipStrength ?? 'In network'}
                               </span>
                             ) : (
-                              <button className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-blue-600 border border-blue-200 rounded-lg hover:bg-blue-50 transition-colors">
+                              <button className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-gray-900 border border-gray-300 rounded-lg hover:bg-gray-100 transition-colors">
                                 <UserPlus className="w-3.5 h-3.5" />
                                 Add to network
                               </button>
@@ -785,8 +785,8 @@ export default function CompanyDetailPage() {
                       {sortedFin.map(f => (
                         <th key={f.year} className="px-3 py-3 text-center text-xs font-semibold text-gray-500 uppercase tracking-wide">{f.year}</th>
                       ))}
-                      <th className="px-3 py-3 text-center text-xs font-semibold text-gray-500 uppercase tracking-wide bg-blue-50">3yr CAGR</th>
-                      <th className="px-3 py-3 text-center text-xs font-semibold text-gray-500 uppercase tracking-wide bg-blue-50">5yr CAGR</th>
+                      <th className="px-3 py-3 text-center text-xs font-semibold text-gray-500 uppercase tracking-wide bg-gray-100">3yr CAGR</th>
+                      <th className="px-3 py-3 text-center text-xs font-semibold text-gray-500 uppercase tracking-wide bg-gray-100">5yr CAGR</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-gray-100">
@@ -801,29 +801,29 @@ export default function CompanyDetailPage() {
                     <tr className="hover:bg-gray-50 bg-gray-50/50">
                       <td className="px-4 py-2.5 font-medium text-gray-500 text-xs pl-6">↳ Growth %</td>
                       {sortedFin.map(f => pctCell(f.revenueGrowth, 'revenueGrowth'))}
-                      <td className="px-3 py-2.5 text-center text-gray-300">—</td>
-                      <td className="px-3 py-2.5 text-center text-gray-300">—</td>
+                      <td className="px-3 py-2.5 text-center text-gray-300">-</td>
+                      <td className="px-3 py-2.5 text-center text-gray-300">-</td>
                     </tr>
                     {/* CoS */}
                     <tr className="hover:bg-gray-50">
                       <td className="px-4 py-2.5 font-medium text-gray-700">CoS</td>
                       {sortedFin.map(f => currCell(f.cogs))}
-                      <td className="px-3 py-2.5 text-center text-gray-300">—</td>
-                      <td className="px-3 py-2.5 text-center text-gray-300">—</td>
+                      <td className="px-3 py-2.5 text-center text-gray-300">-</td>
+                      <td className="px-3 py-2.5 text-center text-gray-300">-</td>
                     </tr>
                     {/* Gross profit */}
                     <tr className="hover:bg-gray-50">
                       <td className="px-4 py-2.5 font-medium text-gray-700">Gross Profit</td>
                       {sortedFin.map(f => currCell(f.grossProfit))}
-                      <td className="px-3 py-2.5 text-center text-gray-300">—</td>
-                      <td className="px-3 py-2.5 text-center text-gray-300">—</td>
+                      <td className="px-3 py-2.5 text-center text-gray-300">-</td>
+                      <td className="px-3 py-2.5 text-center text-gray-300">-</td>
                     </tr>
                     {/* GP margin */}
                     <tr className="hover:bg-gray-50 bg-gray-50/50">
                       <td className="px-4 py-2.5 font-medium text-gray-500 text-xs pl-6">↳ GP Margin %</td>
                       {sortedFin.map(f => pctCell(f.grossMargin))}
-                      <td className="px-3 py-2.5 text-center text-gray-300">—</td>
-                      <td className="px-3 py-2.5 text-center text-gray-300">—</td>
+                      <td className="px-3 py-2.5 text-center text-gray-300">-</td>
+                      <td className="px-3 py-2.5 text-center text-gray-300">-</td>
                     </tr>
                     {/* EBITDA */}
                     <tr className="hover:bg-gray-50">
@@ -836,22 +836,22 @@ export default function CompanyDetailPage() {
                     <tr className="hover:bg-gray-50 bg-gray-50/50">
                       <td className="px-4 py-2.5 font-medium text-gray-500 text-xs pl-6">↳ EBITDA Margin %</td>
                       {sortedFin.map(f => pctCell(f.ebitdaMargin))}
-                      <td className="px-3 py-2.5 text-center text-gray-300">—</td>
-                      <td className="px-3 py-2.5 text-center text-gray-300">—</td>
+                      <td className="px-3 py-2.5 text-center text-gray-300">-</td>
+                      <td className="px-3 py-2.5 text-center text-gray-300">-</td>
                     </tr>
                     {/* EBITDA growth */}
                     <tr className="hover:bg-gray-50 bg-gray-50/50">
                       <td className="px-4 py-2.5 font-medium text-gray-500 text-xs pl-6">↳ EBITDA Growth %</td>
                       {sortedFin.map(f => pctCell(f.ebitdaGrowth, 'ebitdaGrowth'))}
-                      <td className="px-3 py-2.5 text-center text-gray-300">—</td>
-                      <td className="px-3 py-2.5 text-center text-gray-300">—</td>
+                      <td className="px-3 py-2.5 text-center text-gray-300">-</td>
+                      <td className="px-3 py-2.5 text-center text-gray-300">-</td>
                     </tr>
                     {/* Net profit */}
                     <tr className="hover:bg-gray-50">
                       <td className="px-4 py-2.5 font-medium text-gray-700">Net Profit</td>
                       {sortedFin.map(f => currCell(f.netProfit))}
-                      <td className="px-3 py-2.5 text-center text-gray-300">—</td>
-                      <td className="px-3 py-2.5 text-center text-gray-300">—</td>
+                      <td className="px-3 py-2.5 text-center text-gray-300">-</td>
+                      <td className="px-3 py-2.5 text-center text-gray-300">-</td>
                     </tr>
                     {/* FCF */}
                     <tr className="hover:bg-gray-50">
@@ -864,8 +864,8 @@ export default function CompanyDetailPage() {
                           </td>
                         )
                       })}
-                      <td className="px-3 py-2.5 text-center text-gray-300">—</td>
-                      <td className="px-3 py-2.5 text-center text-gray-300">—</td>
+                      <td className="px-3 py-2.5 text-center text-gray-300">-</td>
+                      <td className="px-3 py-2.5 text-center text-gray-300">-</td>
                     </tr>
                     {/* Cash conversion */}
                     <tr className="hover:bg-gray-50 bg-gray-50/50">
@@ -878,29 +878,29 @@ export default function CompanyDetailPage() {
                           </td>
                         )
                       })}
-                      <td className="px-3 py-2.5 text-center text-gray-300">—</td>
-                      <td className="px-3 py-2.5 text-center text-gray-300">—</td>
+                      <td className="px-3 py-2.5 text-center text-gray-300">-</td>
+                      <td className="px-3 py-2.5 text-center text-gray-300">-</td>
                     </tr>
                     {/* Total assets */}
                     <tr className="hover:bg-gray-50">
                       <td className="px-4 py-2.5 font-medium text-gray-700">Total Assets</td>
                       {sortedFin.map(f => currCell(f.totalAssets))}
-                      <td className="px-3 py-2.5 text-center text-gray-300">—</td>
-                      <td className="px-3 py-2.5 text-center text-gray-300">—</td>
+                      <td className="px-3 py-2.5 text-center text-gray-300">-</td>
+                      <td className="px-3 py-2.5 text-center text-gray-300">-</td>
                     </tr>
                     {/* Total liabilities */}
                     <tr className="hover:bg-gray-50">
                       <td className="px-4 py-2.5 font-medium text-gray-700">Total Liabilities</td>
                       {sortedFin.map(f => currCell(f.totalLiabilities))}
-                      <td className="px-3 py-2.5 text-center text-gray-300">—</td>
-                      <td className="px-3 py-2.5 text-center text-gray-300">—</td>
+                      <td className="px-3 py-2.5 text-center text-gray-300">-</td>
+                      <td className="px-3 py-2.5 text-center text-gray-300">-</td>
                     </tr>
                     {/* Net assets */}
                     <tr className="hover:bg-gray-50">
                       <td className="px-4 py-2.5 font-medium text-gray-700">Net Assets</td>
                       {sortedFin.map(f => currCell(f.netAssets))}
-                      <td className="px-3 py-2.5 text-center text-gray-300">—</td>
-                      <td className="px-3 py-2.5 text-center text-gray-300">—</td>
+                      <td className="px-3 py-2.5 text-center text-gray-300">-</td>
+                      <td className="px-3 py-2.5 text-center text-gray-300">-</td>
                     </tr>
                   </tbody>
                 </table>
@@ -976,7 +976,7 @@ export default function CompanyDetailPage() {
             <div className="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
               <div className="px-6 py-4 border-b border-gray-100">
                 <h2 className="text-base font-semibold text-gray-800">Shareholders</h2>
-                <p className="text-xs text-gray-400 mt-0.5">Indicative based on ownership type — confirm via Companies House</p>
+                <p className="text-xs text-gray-400 mt-0.5">Indicative based on ownership type - confirm via Companies House</p>
               </div>
               <table className="w-full text-sm">
                 <thead>
@@ -994,7 +994,7 @@ export default function CompanyDetailPage() {
                         <div className="flex items-center justify-center gap-2">
                           <div className="flex-1 max-w-24 bg-gray-100 rounded-full h-1.5 overflow-hidden">
                             <div
-                              className="h-full bg-blue-500 rounded-full"
+                              className="h-full bg-gray-700 rounded-full"
                               style={{ width: `${sh.pct}%` }}
                             />
                           </div>
@@ -1003,7 +1003,7 @@ export default function CompanyDetailPage() {
                       </td>
                       <td className="px-6 py-3">
                         <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${
-                          sh.type === 'PE Fund' ? 'bg-blue-100 text-blue-700' :
+                          sh.type === 'PE Fund' ? 'bg-gray-200 text-gray-700' :
                           sh.type === 'Founder' ? 'bg-violet-100 text-violet-700' :
                           sh.type === 'Family' ? 'bg-amber-100 text-amber-700' :
                           sh.type === 'Management' ? 'bg-teal-100 text-teal-700' :
@@ -1061,7 +1061,7 @@ export default function CompanyDetailPage() {
                     href={`https://find-and-update.company-information.service.gov.uk/company/${company.companiesHouseNumber}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-600 hover:underline"
+                    className="text-gray-900 hover:underline"
                   >
                     {company.companiesHouseNumber}
                   </a>
@@ -1085,7 +1085,7 @@ export default function CompanyDetailPage() {
                           href={filing.link}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800 text-xs transition-colors"
+                          className="inline-flex items-center gap-1 text-gray-900 hover:text-black text-xs transition-colors"
                         >
                           <FileText className="w-3.5 h-3.5" />
                           View filing
@@ -1114,14 +1114,14 @@ export default function CompanyDetailPage() {
                     value={noteText}
                     onChange={e => setNoteText(e.target.value)}
                     placeholder="Add a note about this company..."
-                    className="w-full text-sm text-gray-800 placeholder-gray-400 border border-gray-200 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+                    className="w-full text-sm text-gray-800 placeholder-gray-400 border border-gray-200 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent resize-none"
                     rows={3}
                   />
                   <div className="flex justify-end mt-3">
                     <button
                       onClick={handleAddNote}
                       disabled={!noteText.trim()}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-lg hover:bg-black disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                     >
                       <Plus className="w-4 h-4" />
                       Add note
@@ -1137,7 +1137,7 @@ export default function CompanyDetailPage() {
                       onClick={() => setActivityFilter(f)}
                       className={`px-3 py-1.5 text-xs font-medium rounded-lg capitalize transition-colors ${
                         activityFilter === f
-                          ? 'bg-blue-600 text-white'
+                          ? 'bg-gray-900 text-white'
                           : 'text-gray-500 hover:text-gray-700 hover:bg-gray-100'
                       }`}
                     >
@@ -1179,11 +1179,11 @@ export default function CompanyDetailPage() {
                 </div>
               </div>
             ) : (
-              /* No deal — empty state */
+              /* No deal - empty state */
               <div className="flex items-center justify-center py-20">
                 <div className="text-center max-w-sm">
-                  <div className="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <TrendingUp className="w-8 h-8 text-blue-400" />
+                  <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <TrendingUp className="w-8 h-8 text-gray-500" />
                   </div>
                   <h3 className="text-lg font-semibold text-gray-800 mb-2">Track activity for this company</h3>
                   <p className="text-gray-500 text-sm mb-6 leading-relaxed">
@@ -1191,7 +1191,7 @@ export default function CompanyDetailPage() {
                   </p>
                   <button
                     onClick={() => navigate('/pipeline')}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors shadow-sm"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-gray-900 text-white rounded-lg text-sm font-medium hover:bg-black transition-colors shadow-sm"
                   >
                     <Plus className="w-4 h-4" />
                     Add to pipeline
@@ -1209,7 +1209,7 @@ export default function CompanyDetailPage() {
           <div className="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
             <div className="px-6 py-4 border-b border-gray-100">
               <h2 className="text-base font-semibold text-gray-800">Similar Companies</h2>
-              <p className="text-xs text-gray-400 mt-0.5">{company.sector} — sorted by revenue</p>
+              <p className="text-xs text-gray-400 mt-0.5">{company.sector} - sorted by revenue</p>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
@@ -1234,11 +1234,11 @@ export default function CompanyDetailPage() {
                       return (
                         <tr
                           key={c.id}
-                          className="hover:bg-blue-50/40 cursor-pointer transition-colors"
+                          className="hover:bg-gray-50 cursor-pointer transition-colors"
                           onClick={() => navigate(`/companies/${c.id}`)}
                         >
                           <td className="px-4 py-3">
-                            <span className="font-medium text-blue-700 hover:text-blue-900">{c.name}</span>
+                            <span className="font-medium text-gray-900 hover:text-black">{c.name}</span>
                           </td>
                           <td className="px-4 py-3 text-gray-500 text-xs">{c.location}</td>
                           <td className="px-4 py-3 text-right text-gray-800">{formatCurrency(cf?.revenue)}</td>
@@ -1247,7 +1247,7 @@ export default function CompanyDetailPage() {
                             {formatPct(cf?.ebitdaMargin)}
                           </td>
                           <td className={`px-4 py-3 text-right font-medium ${getMetricColor('revenueGrowth', revGrowth)}`}>
-                            {revGrowth !== undefined ? `${revGrowth >= 0 ? '+' : ''}${revGrowth.toFixed(1)}%` : '—'}
+                            {revGrowth !== undefined ? `${revGrowth >= 0 ? '+' : ''}${revGrowth.toFixed(1)}%` : '-'}
                           </td>
                           <td className="px-4 py-3">
                             <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${ownershipColors[c.ownership] ?? 'bg-gray-100 text-gray-600'}`}>
@@ -1260,7 +1260,7 @@ export default function CompanyDetailPage() {
                                 {c.pipelineStatus}
                               </span>
                             ) : (
-                              <span className="text-gray-300 text-xs">—</span>
+                              <span className="text-gray-300 text-xs">-</span>
                             )}
                           </td>
                         </tr>

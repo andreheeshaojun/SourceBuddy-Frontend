@@ -3,7 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import AppShell from './components/AppShell'
 import LoadingSpinner from './components/LoadingSpinner'
 
-// Pages — imported directly (swap to React.lazy for code-splitting when ready)
+// Pages - imported directly (swap to React.lazy for code-splitting when ready)
 import LandingPage from './pages/LandingPage'
 import DiscoverPage from './pages/DiscoverPage'
 import ComparePage from './pages/ComparePage'
@@ -14,6 +14,8 @@ import DealDetailPage from './pages/DealDetailPage'
 import CompanyDetailPage from './pages/CompanyDetailPage'
 import WatchlistsPage from './pages/WatchlistsPage'
 import SettingsPage from './pages/SettingsPage'
+import AboutPage from './pages/AboutPage'
+import AIPage from './pages/AIPage'
 
 export default function App() {
   return (
@@ -22,6 +24,7 @@ export default function App() {
         <Routes>
           {/* ── Public (no shell) ─────────────────────────────────── */}
           <Route path="/" element={<LandingPage />} />
+          <Route path="/about" element={<AboutPage />} />
 
           {/* ── Authenticated (with AppShell) ─────────────────────── */}
           <Route element={<AppShell />}>
@@ -33,6 +36,7 @@ export default function App() {
             <Route path="/pipeline/:dealId"      element={<DealDetailPage />} />
             <Route path="/companies/:companyId"  element={<CompanyDetailPage />} />
             <Route path="/watchlists"            element={<WatchlistsPage />} />
+            <Route path="/ai"                    element={<AIPage />} />
             <Route path="/settings"              element={<SettingsPage />} />
           </Route>
 

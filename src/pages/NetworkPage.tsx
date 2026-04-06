@@ -17,7 +17,7 @@ const REL_STRENGTHS: RelationshipStrength[] = ['Cold', 'Warm', 'Active', 'Close'
 
 const REL_CHIP: Record<RelationshipStrength, string> = {
   Cold:   'bg-gray-100 text-gray-600',
-  Warm:   'bg-blue-100 text-blue-700',
+  Warm:   'bg-gray-200 text-gray-700',
   Active: 'bg-amber-100 text-amber-700',
   Close:  'bg-emerald-100 text-emerald-700',
 }
@@ -562,7 +562,7 @@ export default function NetworkPage() {
             </span>
           ))}
           {filterStrengths.map(t => (
-            <span key={t} className="flex items-center gap-1 text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">
+            <span key={t} className="flex items-center gap-1 text-xs bg-gray-200 text-gray-700 px-2 py-0.5 rounded-full">
               {t} <button onClick={() => setFilterStrengths(filterStrengths.filter(x => x !== t))}><X size={10} /></button>
             </span>
           ))}

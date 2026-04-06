@@ -10,7 +10,12 @@
       "Bash(node -e \":*)",
       "Bash(wc -l src/data/mockData.ts src/pages/*.tsx src/components/*.tsx)",
       "Bash(npm run:*)",
-      "Bash(wc:*)"
+      "Bash(wc:*)",
+      "WebFetch(domain:www.copperlane.ai)",
+      "Bash(sed:*)",
+      "WebFetch(domain:stripe.com)",
+      "WebFetch(domain:nebius.com)",
+      "WebFetch(domain:www.brex.com)"
     ]
   }
 }

@@ -55,7 +55,7 @@ function CompanySearchDropdown({
 
   return (
     <div>
-      <div className="flex items-center gap-2 border border-slate-300 rounded-lg px-3 py-2 bg-white focus-within:ring-2 focus-within:ring-indigo-500">
+      <div className="flex items-center gap-2 border border-slate-300 rounded-lg px-3 py-2 bg-white focus-within:ring-2 focus-within:ring-gray-900">
         <Search size={14} className="text-slate-400" />
         <input
           autoFocus
@@ -165,9 +165,9 @@ function WatchlistDetail({
                 value={nameVal}
                 onChange={e => setNameVal(e.target.value)}
                 onKeyDown={e => { if (e.key === 'Enter') saveName(); if (e.key === 'Escape') setEditingName(false); }}
-                className="text-xl font-semibold border-b-2 border-indigo-500 outline-none bg-transparent text-slate-900 w-64"
+                className="text-xl font-semibold border-b-2 border-gray-900 outline-none bg-transparent text-slate-900 w-64"
               />
-              <button onClick={saveName} className="text-indigo-600 hover:text-indigo-800">
+              <button onClick={saveName} className="text-gray-900 hover:text-black">
                 <Check size={16} />
               </button>
               <button onClick={() => setEditingName(false)} className="text-slate-400 hover:text-slate-600">
@@ -179,10 +179,10 @@ function WatchlistDetail({
               onClick={() => setEditingName(true)}
               className="flex items-center gap-2 group"
             >
-              <h2 className="text-xl font-semibold text-slate-900 group-hover:text-indigo-700 transition-colors">
+              <h2 className="text-xl font-semibold text-slate-900 group-hover:text-gray-700 transition-colors">
                 {watchlist.name}
               </h2>
-              <Edit2 size={14} className="text-slate-300 group-hover:text-indigo-500 transition-colors" />
+              <Edit2 size={14} className="text-slate-300 group-hover:text-gray-700 transition-colors" />
             </button>
           )}
           <span className="text-sm text-slate-500">{wlCompanies.length} companies</span>
@@ -191,7 +191,7 @@ function WatchlistDetail({
           {selected.size > 0 && (
             <button
               onClick={() => { showToast(`${selected.size} companies added to pipeline`, 'success'); setSelected(new Set()); }}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 transition-colors"
+              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-gray-900 rounded-lg hover:bg-black transition-colors"
             >
               <ArrowRight size={13} /> Add to pipeline ({selected.size})
             </button>
@@ -204,7 +204,7 @@ function WatchlistDetail({
           </button>
           <button
             onClick={() => setAddOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-indigo-600 border border-indigo-300 rounded-lg hover:bg-indigo-50 transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-gray-900 border border-gray-300 rounded-lg hover:bg-gray-100 transition-colors"
           >
             <Plus size={13} /> Add companies
           </button>
@@ -221,7 +221,7 @@ function WatchlistDetail({
                   type="checkbox"
                   checked={selected.size === wlCompanies.length && wlCompanies.length > 0}
                   onChange={e => setSelected(e.target.checked ? new Set(wlCompanies.map(c => c.id)) : new Set())}
-                  className="rounded border-slate-300 text-indigo-600"
+                  className="rounded border-slate-300 text-gray-900"
                 />
               </th>
               <th className="px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wide">Name</th>
@@ -248,13 +248,13 @@ function WatchlistDetail({
                       type="checkbox"
                       checked={selected.has(c.id)}
                       onChange={() => toggleSelect(c.id)}
-                      className="rounded border-slate-300 text-indigo-600"
+                      className="rounded border-slate-300 text-gray-900"
                     />
                   </td>
                   <td className="px-4 py-3 font-medium text-slate-900">
                     <button
                       onClick={() => navigate(`/companies/${c.id}`)}
-                      className="hover:text-indigo-600 transition-colors text-left"
+                      className="hover:text-gray-900 transition-colors text-left"
                     >
                       {c.name}
                     </button>
@@ -393,7 +393,7 @@ export default function WatchlistsPage() {
           <h2 className="text-base font-semibold text-slate-800">Saved Searches</h2>
           <button
             onClick={() => navigate('/discover')}
-            className="flex items-center gap-1.5 text-sm font-medium text-indigo-600 hover:text-indigo-800 px-3 py-1.5 rounded-lg hover:bg-indigo-50 transition-colors"
+            className="flex items-center gap-1.5 text-sm font-medium text-gray-900 hover:text-black px-3 py-1.5 rounded-lg hover:bg-gray-100 transition-colors"
           >
             <Plus size={15} /> New search
           </button>
@@ -442,7 +442,7 @@ export default function WatchlistsPage() {
                       <div className="flex items-center justify-center gap-1">
                         <button
                           onClick={() => navigate(`/discover?search=${ss.id}`)}
-                          className="px-3 py-1 text-xs font-medium text-indigo-600 border border-indigo-200 rounded-md hover:bg-indigo-50 transition-colors"
+                          className="px-3 py-1 text-xs font-medium text-gray-900 border border-gray-300 rounded-md hover:bg-gray-100 transition-colors"
                         >
                           Load
                         </button>
@@ -468,7 +468,7 @@ export default function WatchlistsPage() {
           <h2 className="text-base font-semibold text-slate-800">Watchlists</h2>
           <button
             onClick={() => { setNewWlName(''); setNewWlOpen(true); }}
-            className="flex items-center gap-1.5 text-sm font-medium text-indigo-600 hover:text-indigo-800 px-3 py-1.5 rounded-lg hover:bg-indigo-50 transition-colors"
+            className="flex items-center gap-1.5 text-sm font-medium text-gray-900 hover:text-black px-3 py-1.5 rounded-lg hover:bg-gray-100 transition-colors"
           >
             <Plus size={15} /> New watchlist
           </button>
@@ -499,7 +499,7 @@ export default function WatchlistsPage() {
                   >
                     <td className="px-5 py-4">
                       <div className="flex items-center gap-2">
-                        <Bookmark size={14} className="text-indigo-400 shrink-0" />
+                        <Bookmark size={14} className="text-gray-500 shrink-0" />
                         <span className="font-medium text-slate-900">{wl.name}</span>
                         <ChevronRight size={14} className="text-slate-300" />
                       </div>
@@ -511,7 +511,7 @@ export default function WatchlistsPage() {
                       <div className="flex items-center justify-center gap-1">
                         <button
                           onClick={() => setActiveWatchlist(wl)}
-                          className="p-1.5 text-slate-400 hover:text-indigo-600 transition-colors rounded-md hover:bg-indigo-50"
+                          className="p-1.5 text-slate-400 hover:text-gray-900 transition-colors rounded-md hover:bg-gray-100"
                           title="View"
                         >
                           <Eye size={14} />
@@ -550,13 +550,13 @@ export default function WatchlistsPage() {
           onChange={e => setNewWlName(e.target.value)}
           onKeyDown={e => { if (e.key === 'Enter') createWatchlist(); }}
           placeholder="e.g. Q3 Healthcare Targets"
-          className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-gray-900"
         />
         <div className="flex justify-end gap-2 mt-4">
           <button onClick={() => setNewWlOpen(false)} className="px-4 py-2 text-sm text-slate-600 border border-slate-300 rounded-lg hover:bg-slate-50">
             Cancel
           </button>
-          <button onClick={createWatchlist} className="px-4 py-2 text-sm text-white bg-indigo-600 rounded-lg hover:bg-indigo-700">
+          <button onClick={createWatchlist} className="px-4 py-2 text-sm text-white bg-gray-900 rounded-lg hover:bg-black">
             Create
           </button>
         </div>
@@ -571,13 +571,13 @@ export default function WatchlistsPage() {
           value={renameVal}
           onChange={e => setRenameVal(e.target.value)}
           onKeyDown={e => { if (e.key === 'Enter') confirmRename(); }}
-          className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-gray-900"
         />
         <div className="flex justify-end gap-2 mt-4">
           <button onClick={() => setRenameOpen(false)} className="px-4 py-2 text-sm text-slate-600 border border-slate-300 rounded-lg hover:bg-slate-50">
             Cancel
           </button>
-          <button onClick={confirmRename} className="px-4 py-2 text-sm text-white bg-indigo-600 rounded-lg hover:bg-indigo-700">
+          <button onClick={confirmRename} className="px-4 py-2 text-sm text-white bg-gray-900 rounded-lg hover:bg-black">
             Rename
           </button>
         </div>

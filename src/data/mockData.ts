@@ -124,67 +124,121 @@ const firstNames = [
 // Sector distributions (200 slots)
 // ---------------------------------------------------------------------------
 const sectorSlots: Sector[] = [
-  ...Array(24).fill('Technology - Software/SaaS'        as Sector),
-  ...Array(16).fill('Technology - IT Services'           as Sector),
-  ...Array(18).fill('Healthcare - Services'              as Sector),
-  ...Array(12).fill('Healthcare - Pharma/Medtech'        as Sector),
-  ...Array(10).fill('Financial Services - Banking'       as Sector),
-  ...Array(10).fill('Financial Services - Insurance'     as Sector),
-  ...Array(10).fill('Financial Services - Wealth/AM'     as Sector),
-  ...Array(30).fill('Business Services'                  as Sector),
-  ...Array(24).fill('Industrials'                        as Sector),
-  ...Array(12).fill('Consumer - Retail'                  as Sector),
-  ...Array(12).fill('Consumer - F&B/Brands'              as Sector),
-  ...Array(10).fill('Energy'                             as Sector),
-  ...Array( 6).fill('Real Estate'                        as Sector),
-  ...Array( 6).fill('Education'                          as Sector),
+  ...Array(12).fill('Technology - Software'                        as Sector),
+  ...Array(6).fill('Technology - Hardware & Semiconductors'         as Sector),
+  ...Array(6).fill('Technology - Telecommunications'                as Sector),
+  ...Array(6).fill('Technology - Media & Digital Content'           as Sector),
+  ...Array(6).fill('Financials - Banking & Lending'                 as Sector),
+  ...Array(6).fill('Financials - Asset Management'                  as Sector),
+  ...Array(6).fill('Financials - Insurance & Pensions'              as Sector),
+  ...Array(4).fill('Financials - Capital Markets & Brokerages'      as Sector),
+  ...Array(8).fill('Healthcare - Pharma & Biotech'                  as Sector),
+  ...Array(10).fill('Healthcare - Healthcare Services'              as Sector),
+  ...Array(4).fill('Healthcare - Medical Devices & Equipment'       as Sector),
+  ...Array(6).fill('Healthcare - Care & Social Services'            as Sector),
+  ...Array(6).fill('Consumer - Food & Beverage'                     as Sector),
+  ...Array(8).fill('Consumer - Retail & E-commerce'                 as Sector),
+  ...Array(6).fill('Consumer - Leisure & Hospitality'               as Sector),
+  ...Array(4).fill('Consumer - Consumer Products'                   as Sector),
+  ...Array(3).fill('Consumer - Personal Services'                   as Sector),
+  ...Array(4).fill('Consumer - Education'                           as Sector),
+  ...Array(10).fill('Business Services - Professional Services'     as Sector),
+  ...Array(6).fill('Business Services - Staffing & HR'              as Sector),
+  ...Array(4).fill('Business Services - Marketing & Communications' as Sector),
+  ...Array(6).fill('Business Services - Facilities & Support Services' as Sector),
+  ...Array(10).fill('Industrial - Engineering & Manufacturing'      as Sector),
+  ...Array(4).fill('Industrial - Chemicals & Materials'             as Sector),
+  ...Array(4).fill('Industrial - Aerospace & Defence'               as Sector),
+  ...Array(3).fill('Industrial - Automotive & Transport Equipment'  as Sector),
+  ...Array(4).fill('Industrial - Construction'                      as Sector),
+  ...Array(4).fill('Real Assets - Real Estate'                      as Sector),
+  ...Array(6).fill('Real Assets - Energy'                           as Sector),
+  ...Array(4).fill('Real Assets - Infrastructure & Utilities'       as Sector),
+  ...Array(3).fill('Real Assets - Agriculture & Natural Resources'  as Sector),
+  ...Array(2).fill('Public Services - Public Administration & Defence' as Sector),
 ];
 
 // ---------------------------------------------------------------------------
 // Margin / growth profiles by sector
 // ---------------------------------------------------------------------------
 const sectorMarginProfiles: Record<string, { ebitda: [number,number]; gross: [number,number]; growthRate: [number,number] }> = {
-  'Technology - Software/SaaS':    { ebitda:[5,28],   gross:[68,88], growthRate:[20,60] },
-  'Technology - IT Services':      { ebitda:[8,18],   gross:[28,48], growthRate:[8,25]  },
-  'Healthcare - Services':         { ebitda:[10,22],  gross:[35,55], growthRate:[5,18]  },
-  'Healthcare - Pharma/Medtech':   { ebitda:[5,20],   gross:[55,82], growthRate:[10,35] },
-  'Financial Services - Banking':  { ebitda:[18,35],  gross:[60,80], growthRate:[5,18]  },
-  'Financial Services - Insurance':{ ebitda:[10,22],  gross:[22,40], growthRate:[5,15]  },
-  'Financial Services - Wealth/AM':{ ebitda:[20,38],  gross:[55,75], growthRate:[8,22]  },
-  'Business Services':             { ebitda:[12,24],  gross:[38,62], growthRate:[8,22]  },
-  'Industrials':                   { ebitda:[8,18],   gross:[20,40], growthRate:[3,15]  },
-  'Consumer - Retail':             { ebitda:[5,15],   gross:[38,58], growthRate:[2,15]  },
-  'Consumer - F&B/Brands':         { ebitda:[8,20],   gross:[42,65], growthRate:[5,25]  },
-  'Energy':                        { ebitda:[30,55],  gross:[55,80], growthRate:[10,30] },
-  'Real Estate':                   { ebitda:[40,65],  gross:[60,80], growthRate:[3,12]  },
-  'Education':                     { ebitda:[8,20],   gross:[35,58], growthRate:[5,18]  },
+  'Technology - Software':                          { ebitda:[5,28],   gross:[68,88], growthRate:[20,60] },
+  'Technology - Hardware & Semiconductors':          { ebitda:[8,20],   gross:[35,55], growthRate:[5,20]  },
+  'Technology - Telecommunications':                 { ebitda:[15,30],  gross:[45,65], growthRate:[3,15]  },
+  'Technology - Media & Digital Content':             { ebitda:[10,25],  gross:[50,75], growthRate:[10,35] },
+  'Financials - Banking & Lending':                  { ebitda:[18,35],  gross:[60,80], growthRate:[5,18]  },
+  'Financials - Asset Management':                   { ebitda:[20,38],  gross:[55,75], growthRate:[8,22]  },
+  'Financials - Insurance & Pensions':               { ebitda:[10,22],  gross:[22,40], growthRate:[5,15]  },
+  'Financials - Capital Markets & Brokerages':       { ebitda:[15,30],  gross:[50,70], growthRate:[5,20]  },
+  'Healthcare - Pharma & Biotech':                   { ebitda:[5,20],   gross:[55,82], growthRate:[10,35] },
+  'Healthcare - Healthcare Services':                { ebitda:[10,22],  gross:[35,55], growthRate:[5,18]  },
+  'Healthcare - Medical Devices & Equipment':        { ebitda:[12,25],  gross:[50,70], growthRate:[8,25]  },
+  'Healthcare - Care & Social Services':             { ebitda:[8,18],   gross:[30,50], growthRate:[3,12]  },
+  'Consumer - Food & Beverage':                      { ebitda:[8,20],   gross:[42,65], growthRate:[5,25]  },
+  'Consumer - Retail & E-commerce':                  { ebitda:[5,15],   gross:[38,58], growthRate:[2,15]  },
+  'Consumer - Leisure & Hospitality':                { ebitda:[8,20],   gross:[40,60], growthRate:[5,18]  },
+  'Consumer - Consumer Products':                    { ebitda:[10,22],  gross:[45,65], growthRate:[5,20]  },
+  'Consumer - Personal Services':                    { ebitda:[10,20],  gross:[40,60], growthRate:[5,15]  },
+  'Consumer - Education':                            { ebitda:[8,20],   gross:[35,58], growthRate:[5,18]  },
+  'Business Services - Professional Services':       { ebitda:[12,24],  gross:[38,62], growthRate:[8,22]  },
+  'Business Services - Staffing & HR':               { ebitda:[5,15],   gross:[20,35], growthRate:[5,20]  },
+  'Business Services - Marketing & Communications':  { ebitda:[10,22],  gross:[40,65], growthRate:[8,25]  },
+  'Business Services - Facilities & Support Services':{ ebitda:[8,18],  gross:[25,45], growthRate:[3,12]  },
+  'Industrial - Engineering & Manufacturing':        { ebitda:[8,18],   gross:[20,40], growthRate:[3,15]  },
+  'Industrial - Chemicals & Materials':              { ebitda:[10,22],  gross:[30,50], growthRate:[3,12]  },
+  'Industrial - Aerospace & Defence':                { ebitda:[10,20],  gross:[25,45], growthRate:[3,12]  },
+  'Industrial - Automotive & Transport Equipment':   { ebitda:[6,15],   gross:[20,38], growthRate:[2,10]  },
+  'Industrial - Construction':                       { ebitda:[5,14],   gross:[15,30], growthRate:[2,12]  },
+  'Real Assets - Real Estate':                       { ebitda:[40,65],  gross:[60,80], growthRate:[3,12]  },
+  'Real Assets - Energy':                            { ebitda:[30,55],  gross:[55,80], growthRate:[10,30] },
+  'Real Assets - Infrastructure & Utilities':        { ebitda:[20,40],  gross:[40,65], growthRate:[3,10]  },
+  'Real Assets - Agriculture & Natural Resources':   { ebitda:[8,20],   gross:[30,50], growthRate:[2,10]  },
+  'Public Services - Public Administration & Defence':{ ebitda:[5,12],  gross:[20,35], growthRate:[1,5]   },
 };
 
 // ---------------------------------------------------------------------------
 // Company name generation
 // ---------------------------------------------------------------------------
 const sectorNameWords: Record<string, [string[], string[]]> = {
-  'Technology - Software/SaaS':    [['CloudCore','Apex','Vertex','Nexus','Prism','Beacon','Catalyst','Orbit','Pulse','Helix','Cipher','Flux','Lattice','Stratum','Zephyr'],['Systems','Solutions','Technologies','Labs','Digital','Software','Platforms','Analytics','AI','Dynamics']],
-  'Technology - IT Services':      [['InfraPath','TechBridge','DataLink','NetCore','Synapse','Horizon','Clarity','Pinnacle','Bridge','Vantage'],['Consulting','Services','Solutions','IT','Systems','Technologies','Partners']],
-  'Healthcare - Services':         [['Meridian','Vantage','Harmony','Cornerstone','Serenity','Alliance','Fortis','Summit','Crest','Beacon'],['Health','Healthcare','Medical','Care','Clinic','Wellbeing','Therapeutics']],
-  'Healthcare - Pharma/Medtech':   [['PrecisionMed','BioNovus','Clinova','Helix','Vesta','Aethon','Novagen','Celara','Synaptix','Genova'],['Pharma','Medical','Biotech','Sciences','Diagnostics','Therapeutics','Life Sciences']],
-  'Financial Services - Banking':  [['Sterling','Meridian','Arch','Anchor','Compass','Granite','Keystone','Beacon','Crest'],['Bank','Finance','Capital','Lending','Financial']],
-  'Financial Services - Insurance':[['Shield','Sentinel','Landmark','Citadel','Bastion','Apex','Vanguard','Fortis'],['Insurance','Underwriting','Brokers','Risk','Specialty']],
-  'Financial Services - Wealth/AM':[['Stratton','Whitmore','Carrington','Belgravia','Hamilton','Fenchurch','Hartley','Montrose','Grosvenor'],['Wealth','Capital','Investments','Asset Management','Partners','Advisory']],
-  'Business Services':             [['Elevate','Kestrel','Conduit','Streamline','Acumen','Pinnacle','Redwood','Oakfield','Ember','Clearway'],['Consulting','Services','Solutions','Partners','Advisory','Group']],
-  'Industrials':                   [['Precision','Northern','Ironbridge','Midland','Steelcraft','Apex','Titan','Atlas','Vulcan','Forgemaster'],['Engineering','Manufacturing','Industries','Fabrications','Components','Systems']],
-  'Consumer - Retail':             [['Urban','Highstreet','Crescent','Brunswick','Monarch','Portland','Aldgate','Marlowe','Eastgate'],['Retail','Stores','Group','Living','Commerce','Direct']],
-  'Consumer - F&B/Brands':         [['Verdant','Harvest','Roots','Amber','Bloom','Crafted','Grove','Artisan','Forage','Ember'],['Foods','Brands','Drinks','Provisions','Kitchen','Co.']],
-  'Energy':                        [['Solaris','Windmere','Greenfield','Cascade','Luminary','Terra','Volta','Skyfield','Borealis'],['Energy','Power','Renewables','Green','Solutions','Clean Energy']],
-  'Real Estate':                   [['Landmark','Keystone','Bridgepoint','Elevation','Foundation','Capital','Meridian'],['Property','Real Estate','Developments','Estates','Assets','Group']],
-  'Education':                     [['Aspire','Enlighten','Vanguard','Pinnacle','Evergreen','Athena','Forum','Lumina'],['Education','Learning','Academy','Training','Skills','Group']],
+  'Technology - Software':                          [['CloudCore','Apex','Vertex','Nexus','Prism','Beacon','Catalyst','Orbit','Pulse','Helix','Cipher','Flux','Lattice','Stratum','Zephyr'],['Systems','Solutions','Technologies','Labs','Digital','Software','Platforms','Analytics','AI','Dynamics']],
+  'Technology - Hardware & Semiconductors':          [['ChipWorks','Silicon','Quantum','Photon','Circuit','Nanotech','Vertex'],['Electronics','Semiconductor','Components','Hardware','Devices','Tech']],
+  'Technology - Telecommunications':                 [['NetCore','Synapse','Horizon','FibreLink','WavePoint','Relay'],['Telecom','Communications','Networks','Broadband','Connect','Mobile']],
+  'Technology - Media & Digital Content':             [['Pixel','Narrative','Canvas','Spotlight','Signal','Anthem'],['Media','Digital','Studios','Content','Productions','Creative']],
+  'Financials - Banking & Lending':                  [['Sterling','Meridian','Arch','Anchor','Compass','Granite','Keystone','Beacon','Crest'],['Bank','Finance','Capital','Lending','Financial']],
+  'Financials - Asset Management':                   [['Stratton','Whitmore','Carrington','Belgravia','Hamilton','Fenchurch','Hartley','Montrose','Grosvenor'],['Wealth','Capital','Investments','Asset Management','Partners','Advisory']],
+  'Financials - Insurance & Pensions':               [['Shield','Sentinel','Landmark','Citadel','Bastion','Apex','Vanguard','Fortis'],['Insurance','Underwriting','Brokers','Risk','Pensions']],
+  'Financials - Capital Markets & Brokerages':       [['Sterling','Pinnacle','Apex','Mayfair','Threadneedle'],['Securities','Markets','Broking','Capital','Partners']],
+  'Healthcare - Pharma & Biotech':                   [['PrecisionMed','BioNovus','Clinova','Helix','Vesta','Aethon','Novagen','Celara','Synaptix','Genova'],['Pharma','Medical','Biotech','Sciences','Diagnostics','Therapeutics','Life Sciences']],
+  'Healthcare - Healthcare Services':                [['Meridian','Vantage','Harmony','Cornerstone','Serenity','Alliance','Fortis','Summit','Crest','Beacon'],['Health','Healthcare','Medical','Care','Clinic','Wellbeing','Therapeutics']],
+  'Healthcare - Medical Devices & Equipment':        [['MedCore','Precision','Vanguard','Elara','Nexus'],['Devices','Medical','Equipment','Instruments','Surgical']],
+  'Healthcare - Care & Social Services':             [['Haven','Wellspring','Kingsway','Maple','Sunrise'],['Care','Social','Services','Support','Living']],
+  'Consumer - Food & Beverage':                      [['Verdant','Harvest','Roots','Amber','Bloom','Crafted','Grove','Artisan','Forage','Ember'],['Foods','Brands','Drinks','Provisions','Kitchen','Co.']],
+  'Consumer - Retail & E-commerce':                  [['Urban','Highstreet','Crescent','Brunswick','Monarch','Portland','Aldgate','Marlowe','Eastgate'],['Retail','Stores','Group','Living','Commerce','Direct']],
+  'Consumer - Leisure & Hospitality':                [['Harbour','Crest','Vista','Skyline','Summit'],['Leisure','Hotels','Hospitality','Resorts','Entertainment']],
+  'Consumer - Consumer Products':                    [['Bloom','Heritage','Mason','Archer','Crown'],['Products','Brands','Consumer','Lifestyle','Group']],
+  'Consumer - Personal Services':                    [['Aspire','Radiance','Elevated','Premier'],['Services','Personal','Wellness','Care','Beauty']],
+  'Consumer - Education':                            [['Aspire','Enlighten','Vanguard','Pinnacle','Evergreen','Athena','Forum','Lumina'],['Education','Learning','Academy','Training','Skills','Group']],
+  'Business Services - Professional Services':       [['Elevate','Kestrel','Conduit','Streamline','Acumen','Pinnacle','Redwood','Oakfield','Ember','Clearway'],['Consulting','Services','Solutions','Partners','Advisory','Group']],
+  'Business Services - Staffing & HR':               [['Talent','Workforce','Nexus','Bridge','Catalyst'],['Staffing','Recruitment','People','HR','Personnel']],
+  'Business Services - Marketing & Communications':  [['Spark','Signal','Prism','Amplify','Resonance'],['Marketing','Communications','Agency','Media','Creative']],
+  'Business Services - Facilities & Support Services':[['Guardian','Premier','Sterling','Keystone'],['Facilities','Support','Services','Management','Solutions']],
+  'Industrial - Engineering & Manufacturing':        [['Precision','Northern','Ironbridge','Midland','Steelcraft','Apex','Titan','Atlas','Vulcan','Forgemaster'],['Engineering','Manufacturing','Industries','Fabrications','Components','Systems']],
+  'Industrial - Chemicals & Materials':              [['Chromium','Alcrest','Meridian','Solvent','Polymer'],['Chemicals','Materials','Sciences','Composites','Solutions']],
+  'Industrial - Aerospace & Defence':                [['Falcon','Sentinel','Vanguard','Aegis','Horizon'],['Aerospace','Defence','Aviation','Systems','Technologies']],
+  'Industrial - Automotive & Transport Equipment':   [['Apex','Precision','Motion','Drive','Transit'],['Automotive','Motors','Transport','Vehicles','Engineering']],
+  'Industrial - Construction':                       [['Keystone','Foundation','Cornerstone','Summit','Apex'],['Construction','Builders','Developments','Civils','Infrastructure']],
+  'Real Assets - Real Estate':                       [['Landmark','Keystone','Bridgepoint','Elevation','Foundation','Capital','Meridian'],['Property','Real Estate','Developments','Estates','Assets','Group']],
+  'Real Assets - Energy':                            [['Solaris','Windmere','Greenfield','Cascade','Luminary','Terra','Volta','Skyfield','Borealis'],['Energy','Power','Renewables','Green','Solutions','Clean Energy']],
+  'Real Assets - Infrastructure & Utilities':        [['GridPoint','AquaCore','Meridian','Foundation'],['Infrastructure','Utilities','Water','Networks','Services']],
+  'Real Assets - Agriculture & Natural Resources':   [['Harvest','Greenfield','Broadacre','Farmland'],['Agriculture','Natural Resources','Land','Farming','Estates']],
+  'Public Services - Public Administration & Defence':[['Civic','National','Sovereign','Alliance'],['Services','Defence','Public','Solutions','Consulting']],
 };
 
 const locationPrefixes = ['Thames Valley','Northern','Yorkshire','Midland','Scottish','Welsh','East Anglian','South Coast','Cotswold','Pennine','Lakeland','Severn','Tyne','Mersey'];
 
 function generateCompanyName(sector: Sector, r: () => number): string {
   const nameType = Math.floor(r() * 4);
-  const [words0, words1] = sectorNameWords[sector] || sectorNameWords['Business Services'];
+  const [words0, words1] = sectorNameWords[sector] || sectorNameWords['Business Services - Professional Services'];
   const w1 = pick(words0, r);
   const w2 = pick(words1, r);
 
@@ -268,7 +322,7 @@ function generateSectorKPIs(sector: Sector, financials: FinancialYear[], r: () =
   const ebitdaM    = financials[0].ebitdaMargin;
 
   switch (sector) {
-    case 'Technology - Software/SaaS': {
+    case 'Technology - Software': {
       const arr       = Math.round(rev2024 * randFloat(0.75, 0.95, r));
       const arrGrowth = randFloat(15, 80, r);
       const churn     = randFloat(2, 12, r);
@@ -286,14 +340,24 @@ function generateSectorKPIs(sector: Sector, financials: FinancialYear[], r: () =
         grossMargin:         randFloat(68, 88, r),
       };
     }
-    case 'Technology - IT Services':
+    case 'Technology - Hardware & Semiconductors':
       return {
-        revenuePerEmployee:  randInt(80, 180, r),
-        contractRenewalPct:  randFloat(75, 95, r),
-        recurringRevenuePct: randFloat(40, 75, r),
-        grossMargin:         randFloat(28, 48, r),
+        grossMargin:        randFloat(35, 55, r),
+        capexRevenue:       randFloat(5, 18, r),
+        revenuePerEmployee: randInt(100, 250, r),
       };
-    case 'Healthcare - Services': {
+    case 'Technology - Telecommunications':
+      return {
+        recurringRevenuePct: randFloat(60, 90, r),
+        revenuePerEmployee:  randInt(80, 200, r),
+        grossMargin:         randFloat(45, 65, r),
+      };
+    case 'Technology - Media & Digital Content':
+      return {
+        recurringRevenuePct: randFloat(30, 70, r),
+        grossMargin:         randFloat(50, 75, r),
+      };
+    case 'Healthcare - Healthcare Services': {
       const sites = randInt(3, 50, r);
       return {
         revenuePerSite: Math.round(rev2024 / sites),
@@ -303,14 +367,25 @@ function generateSectorKPIs(sector: Sector, financials: FinancialYear[], r: () =
         grossMargin:    randFloat(28, 48, r),
       };
     }
-    case 'Healthcare - Pharma/Medtech':
+    case 'Healthcare - Pharma & Biotech':
       return {
         rdPct:        randFloat(8,  22, r),
         pipelineStage: pick(['Preclinical','Phase I','Phase II','Phase III','Approved'], r),
         patentExpiry: randInt(2026, 2038, r),
         grossMargin:  randFloat(55, 82, r),
       };
-    case 'Financial Services - Banking':
+    case 'Healthcare - Medical Devices & Equipment':
+      return {
+        rdPct:       randFloat(5, 15, r),
+        grossMargin: randFloat(50, 70, r),
+      };
+    case 'Healthcare - Care & Social Services':
+      return {
+        staffCostRatio: randFloat(60, 78, r),
+        occupancy:      randFloat(75, 95, r),
+        grossMargin:    randFloat(25, 45, r),
+      };
+    case 'Financials - Banking & Lending':
       return {
         nim:          randFloat(2.5, 5.5, r),
         cet1:         randFloat(12,  20,  r),
@@ -318,7 +393,7 @@ function generateSectorKPIs(sector: Sector, financials: FinancialYear[], r: () =
         nplRatio:     randFloat(0.8, 4.5, r),
         roe:          randFloat(8,   18,  r),
       };
-    case 'Financial Services - Insurance':
+    case 'Financials - Insurance & Pensions':
       return {
         combinedRatio: randFloat(88,  105, r),
         lossRatio:     randFloat(55,  75,  r),
@@ -326,7 +401,7 @@ function generateSectorKPIs(sector: Sector, financials: FinancialYear[], r: () =
         solvencyRatio: randFloat(140, 220, r),
         grossMargin:   randFloat(22,  40,  r),
       };
-    case 'Financial Services - Wealth/AM': {
+    case 'Financials - Asset Management': {
       const aum = Math.round(rev2024 * randFloat(30, 100, r));
       return {
         aum,
@@ -336,34 +411,97 @@ function generateSectorKPIs(sector: Sector, financials: FinancialYear[], r: () =
         grossMargin:       randFloat(55, 75, r),
       };
     }
-    case 'Business Services':
+    case 'Financials - Capital Markets & Brokerages':
+      return {
+        roe:         randFloat(10, 25, r),
+        grossMargin: randFloat(50, 70, r),
+      };
+    case 'Business Services - Professional Services':
       return {
         clientRetention:     randFloat(78, 96, r),
         recurringRevenuePct: randFloat(45, 80, r),
         revenuePerEmployee:  randInt(60, 160, r),
         grossMargin:         randFloat(35, 60, r),
       };
-    case 'Industrials':
+    case 'Business Services - Staffing & HR':
+      return {
+        revenuePerEmployee:  randInt(100, 250, r),
+        grossMargin:         randFloat(20, 35, r),
+      };
+    case 'Business Services - Marketing & Communications':
+      return {
+        clientRetention:     randFloat(70, 92, r),
+        grossMargin:         randFloat(40, 65, r),
+      };
+    case 'Business Services - Facilities & Support Services':
+      return {
+        clientRetention:     randFloat(80, 95, r),
+        grossMargin:         randFloat(25, 45, r),
+      };
+    case 'Industrial - Engineering & Manufacturing':
       return {
         capexRevenue:  randFloat(3,  12, r),
         assetTurnover: randFloat(0.8, 2.2, r),
         orderBook:     Math.round(rev2024 * randFloat(0.5, 1.8, r)),
         grossMargin:   randFloat(18, 38, r),
       };
-    case 'Consumer - Retail':
+    case 'Industrial - Chemicals & Materials':
+      return {
+        grossMargin:  randFloat(30, 50, r),
+        capexRevenue: randFloat(5, 15, r),
+      };
+    case 'Industrial - Aerospace & Defence':
+      return {
+        orderBook:   Math.round(rev2024 * randFloat(1, 3, r)),
+        grossMargin: randFloat(25, 45, r),
+      };
+    case 'Industrial - Automotive & Transport Equipment':
+      return {
+        capexRevenue: randFloat(4, 12, r),
+        grossMargin:  randFloat(20, 38, r),
+      };
+    case 'Industrial - Construction':
+      return {
+        orderBook:   Math.round(rev2024 * randFloat(0.5, 2, r)),
+        grossMargin: randFloat(15, 30, r),
+      };
+    case 'Consumer - Retail & E-commerce':
       return {
         lflGrowth:  randFloat(-3, 12, r),
         onlineMix:  randFloat(15, 55, r),
         storeCount: randInt(5, 80, r),
         grossMargin: randFloat(38, 58, r),
       };
-    case 'Consumer - F&B/Brands':
+    case 'Consumer - Food & Beverage':
       return {
         brandCount:         randInt(1, 6, r),
         distributionPoints: randInt(500, 25000, r),
         grossMargin:        randFloat(42, 65, r),
       };
-    case 'Energy': {
+    case 'Consumer - Leisure & Hospitality':
+      return {
+        occupancy:   randFloat(60, 90, r),
+        grossMargin: randFloat(40, 60, r),
+      };
+    case 'Consumer - Consumer Products':
+      return {
+        brandCount:  randInt(1, 8, r),
+        grossMargin: randFloat(45, 65, r),
+      };
+    case 'Consumer - Personal Services':
+      return {
+        clientRetention: randFloat(70, 90, r),
+        grossMargin:     randFloat(40, 60, r),
+      };
+    case 'Consumer - Education':
+      return {
+        revenuePerStudent: randInt(3000, 18000, r),
+        enrolmentGrowth:   randFloat(2,  18, r),
+        completionRate:    randFloat(72, 94, r),
+        regulatedPct:      randFloat(20, 80, r),
+        grossMargin:       randFloat(35, 58, r),
+      };
+    case 'Real Assets - Energy': {
       const capacityMw = randFloat(10, 200, r);
       return {
         capacityMw,
@@ -373,20 +511,26 @@ function generateSectorKPIs(sector: Sector, financials: FinancialYear[], r: () =
         grossMargin:     randFloat(55, 80, r),
       };
     }
-    case 'Real Estate':
+    case 'Real Assets - Real Estate':
       return {
         noi:       Math.round(rev2024 * randFloat(0.55, 0.75, r)),
         noiMargin: randFloat(55, 75, r),
         wault:     randFloat(3, 12, r),
         grossMargin: randFloat(60, 80, r),
       };
-    case 'Education':
+    case 'Real Assets - Infrastructure & Utilities':
       return {
-        revenuePerStudent: randInt(3000, 18000, r),
-        enrolmentGrowth:   randFloat(2,  18, r),
-        completionRate:    randFloat(72, 94, r),
-        regulatedPct:      randFloat(20, 80, r),
-        grossMargin:       randFloat(35, 58, r),
+        grossMargin: randFloat(40, 65, r),
+        capexRevenue: randFloat(10, 25, r),
+      };
+    case 'Real Assets - Agriculture & Natural Resources':
+      return {
+        grossMargin: randFloat(30, 50, r),
+      };
+    case 'Public Services - Public Administration & Defence':
+      return {
+        clientRetention: randFloat(85, 98, r),
+        grossMargin:     randFloat(20, 35, r),
       };
     default:
       return { grossMargin: randFloat(30, 60, r) };
@@ -397,20 +541,20 @@ function generateSectorKPIs(sector: Sector, financials: FinancialYear[], r: () =
 // Key contacts
 // ---------------------------------------------------------------------------
 const contactTitlesBySector: Record<string, string[]> = {
-  'Technology - Software/SaaS':    ['CEO','CTO','CFO','VP Sales','Chief Product Officer','Co-founder'],
-  'Technology - IT Services':      ['CEO','MD','CFO','Head of Delivery','Commercial Director'],
-  'Healthcare - Services':         ['CEO','COO','CFO','Medical Director','Operations Director'],
-  'Healthcare - Pharma/Medtech':   ['CEO','CTO','CFO','CSO','Head of Clinical'],
-  'Financial Services - Banking':  ['CEO','CFO','CRO','CCO','MD'],
-  'Financial Services - Insurance':['CEO','CFO','CUO','COO','MD'],
-  'Financial Services - Wealth/AM':['CEO','CIO','CFO','Head of Distribution','MD'],
-  'Business Services':             ['CEO','MD','CFO','COO','Commercial Director'],
-  'Industrials':                   ['CEO','MD','CFO','Operations Director','Sales Director'],
-  'Consumer - Retail':             ['CEO','CFO','COO','Head of E-commerce','Buying Director'],
-  'Consumer - F&B/Brands':         ['CEO','CFO','Head of Sales','Marketing Director','Founder'],
-  'Energy':                        ['CEO','CFO','CTO','Head of Development','COO'],
-  'Real Estate':                   ['CEO','CFO','MD','Head of Asset Management','Development Director'],
-  'Education':                     ['CEO','Principal','CFO','Head of Curriculum','MD'],
+  'Technology - Software':    ['CEO','CTO','CFO','VP Sales','Chief Product Officer','Co-founder'],
+  'Technology - Hardware & Semiconductors':      ['CEO','MD','CFO','Head of Delivery','Commercial Director'],
+  'Healthcare - Healthcare Services':         ['CEO','COO','CFO','Medical Director','Operations Director'],
+  'Healthcare - Pharma & Biotech':   ['CEO','CTO','CFO','CSO','Head of Clinical'],
+  'Financials - Banking & Lending':  ['CEO','CFO','CRO','CCO','MD'],
+  'Financials - Insurance & Pensions':['CEO','CFO','CUO','COO','MD'],
+  'Financials - Asset Management':['CEO','CIO','CFO','Head of Distribution','MD'],
+  'Business Services - Professional Services':             ['CEO','MD','CFO','COO','Commercial Director'],
+  'Industrial - Engineering & Manufacturing':                   ['CEO','MD','CFO','Operations Director','Sales Director'],
+  'Consumer - Retail & E-commerce':             ['CEO','CFO','COO','Head of E-commerce','Buying Director'],
+  'Consumer - Food & Beverage':         ['CEO','CFO','Head of Sales','Marketing Director','Founder'],
+  'Real Assets - Energy':                        ['CEO','CFO','CTO','Head of Development','COO'],
+  'Real Assets - Real Estate':                   ['CEO','CFO','MD','Head of Asset Management','Development Director'],
+  'Consumer - Education':                     ['CEO','Principal','CFO','Head of Curriculum','MD'],
 };
 
 function generateKeyContacts(companyId: string, sector: Sector, companyName: string, r: () => number): KeyContact[] {
@@ -445,7 +589,7 @@ function generateKeyContacts(companyId: string, sector: Sector, companyName: str
 // Descriptions per sector
 // ---------------------------------------------------------------------------
 const sectorDescriptions: Record<string, string[]> = {
-  'Technology - Software/SaaS': [
+  'Technology - Software': [
     'Cloud-based workflow automation platform serving mid-market enterprises across the UK and Europe.',
     'B2B SaaS provider delivering compliance and regulatory management software to financial services firms.',
     'AI-powered analytics platform helping retailers optimise pricing, inventory and customer experience.',
@@ -459,7 +603,7 @@ const sectorDescriptions: Record<string, string[]> = {
     'Construction project management software with BIM integration used by tier-1 contractors.',
     'Environmental and health & safety compliance software serving regulated industries.',
   ],
-  'Technology - IT Services': [
+  'Technology - Hardware & Semiconductors': [
     'Managed IT services provider delivering infrastructure, cloud migration and helpdesk to UK SMEs.',
     'Digital transformation consultancy specialising in legacy modernisation for public sector clients.',
     'Cybersecurity consultancy providing penetration testing, SOC and incident response services.',
@@ -468,7 +612,7 @@ const sectorDescriptions: Record<string, string[]> = {
     'Network infrastructure and connectivity provider serving multi-site retail and hospitality clients.',
     'DevOps and cloud-native engineering consultancy focused on financial services organisations.',
   ],
-  'Healthcare - Services': [
+  'Healthcare - Healthcare Services': [
     'Independent provider of specialist mental health inpatient and community services across England.',
     'Dental group operating 18 mixed NHS/private practices across the Midlands and North West.',
     'Physiotherapy and occupational health services provider with 30+ clinic locations nationwide.',
@@ -477,32 +621,32 @@ const sectorDescriptions: Record<string, string[]> = {
     'Specialist autism and learning disability residential care provider operating 12 residential homes.',
     'Elderly care home operator with 6 homes providing nursing and dementia care in the South East.',
   ],
-  'Healthcare - Pharma/Medtech': [
+  'Healthcare - Pharma & Biotech': [
     'Specialty pharmaceuticals company focused on dermatology and rare skin conditions.',
     'Medical device manufacturer producing minimally invasive surgical instruments for orthopaedic procedures.',
-    'Contract research organisation offering phase I–III clinical trial management for biotech clients.',
+    'Contract research organisation offering phase I-III clinical trial management for biotech clients.',
     'Diagnostics company developing rapid point-of-care tests for infectious disease screening.',
     'Digital therapeutic company delivering CBT-based mental health programmes via mobile application.',
   ],
-  'Financial Services - Banking': [
+  'Financials - Banking & Lending': [
     'Challenger bank offering SME lending, invoice finance and working capital products.',
     'Specialist lender providing bridging loans, development finance and buy-to-let mortgages.',
     'Community development finance institution focused on underserved small businesses in deprived areas.',
     'Asset-based lender providing revolving credit facilities and term loans to UK mid-market companies.',
   ],
-  'Financial Services - Insurance': [
+  'Financials - Insurance & Pensions': [
     'Managing general agent underwriting professional indemnity and D&O for SME clients.',
     "Specialist broker placing complex liability and marine risks in the Lloyd's market.",
     'Insurtech platform using telematics and AI to price motor insurance for fleet operators.',
     'Home and contents insurance distributor focused on non-standard risks and high-net-worth clients.',
   ],
-  'Financial Services - Wealth/AM': [
+  'Financials - Asset Management': [
     'Independent wealth management firm serving HNW individuals and families with bespoke portfolio management.',
     'Discretionary fund manager offering multi-asset and thematic investment strategies to retail investors.',
     'IFA network providing holistic financial planning and investment advice through self-employed advisers.',
     'Multi-family office providing tax planning, estate management and investment services to ultra-HNW clients.',
   ],
-  'Business Services': [
+  'Business Services - Professional Services': [
     'Outsourced accountancy and CFO advisory firm serving founder-led businesses with revenues up to £50M.',
     'Recruitment process outsourcing provider specialising in technology and engineering talent.',
     'Facilities management company delivering cleaning, security and maintenance to commercial property owners.',
@@ -514,7 +658,7 @@ const sectorDescriptions: Record<string, string[]> = {
     'Health and safety compliance consultancy providing risk assessments and training to construction clients.',
     'Debt collection and credit management outsourcing firm serving banks, utilities and telecoms companies.',
   ],
-  'Industrials': [
+  'Industrial - Engineering & Manufacturing': [
     'Precision engineering subcontractor serving aerospace, defence and energy OEM customers.',
     'Specialist packaging manufacturer producing sustainable corrugated and flexible packaging solutions.',
     'Industrial automation integrator designing and installing robotic systems for automotive manufacturers.',
@@ -524,32 +668,32 @@ const sectorDescriptions: Record<string, string[]> = {
     'Electronic manufacturing services provider producing PCBs and assemblies for defence and medical OEMs.',
     'Scaffolding and access solutions provider serving construction and industrial maintenance customers.',
   ],
-  'Consumer - Retail': [
+  'Consumer - Retail & E-commerce': [
     'Omnichannel sports and outdoor retailer with 12 stores and a fast-growing digital channel.',
     'Home furnishings retailer with a curated own-brand product range sold online and in showrooms.',
     'Pharmacy and beauty retailer operating 60 high-street stores and a growing e-commerce business.',
     'Specialist pet supplies retailer with subscription food delivery and in-store grooming services.',
     'Discount homeware retailer operating 25 stores across Northern England with strong own-label range.',
   ],
-  'Consumer - F&B/Brands': [
+  'Consumer - Food & Beverage': [
     'Premium gin distillery with a portfolio of three craft gin brands sold through on-trade and direct-to-consumer.',
     'Better-for-you snack brand sold through major UK grocers with strong repeat purchase rates.',
     'Coffee roastery and subscription service supplying independent cafes and direct-to-consumer customers.',
     'Plant-based meat alternatives brand listed in all major UK supermarkets with EU export ambitions.',
     'Artisan biscuit and confectionery brand with strong gifting proposition and growing export sales.',
   ],
-  'Energy': [
+  'Real Assets - Energy': [
     'Independent renewable energy developer and operator with a portfolio of wind and solar assets.',
     'EV charging network operator managing 600+ charge points across motorway services and retail parks.',
     'Energy efficiency consultancy delivering retrofit programmes for social housing and commercial landlords.',
     'Battery storage developer with 200MW of permitted capacity and long-term grid balancing contracts.',
   ],
-  'Real Estate': [
+  'Real Assets - Real Estate': [
     'PropTech platform digitising commercial property lease management and tenant engagement.',
     'Student accommodation developer and operator with 1,200 beds across five university cities.',
     'Mixed-use regeneration developer with a pipeline of 800+ residential units in Northern cities.',
   ],
-  'Education': [
+  'Consumer - Education': [
     'Independent specialist further education college delivering vocational and apprenticeship programmes.',
     'EdTech company providing adaptive learning platforms to secondary schools across the UK.',
     'Private tutoring marketplace connecting students with vetted tutors online and in person.',
@@ -586,7 +730,7 @@ const pipelineIndices = [2,5,8,11,14,17,20,23,26,29,32,35,38,41,44,47,50,53,56,5
 // ---------------------------------------------------------------------------
 export const companies: Company[] = Array.from({ length: 200 }, (_, i) => {
   const r       = seededRand(i * 41 + 7);
-  const sector  = sectorSlots[i] || ('Business Services' as Sector);
+  const sector  = sectorSlots[i] || ('Business Services - Professional Services' as Sector);
   const profile = sectorMarginProfiles[sector];
 
   // Revenue: skewed low
@@ -1057,7 +1201,7 @@ export const watchlists: Watchlist[] = [
     id:         'wl1',
     name:       'High-Priority Tech Targets',
     companyIds: companies
-      .filter(c => (c.sector === 'Technology - Software/SaaS' || c.sector === 'Technology - IT Services') && !c.pipelineStatus)
+      .filter(c => (c.sector === 'Technology - Software' || c.sector === 'Technology - Hardware & Semiconductors') && !c.pipelineStatus)
       .slice(0, 12)
       .map(c => c.id),
     createdAt:  '2024-06-15',
@@ -1067,7 +1211,7 @@ export const watchlists: Watchlist[] = [
     id:         'wl2',
     name:       'Healthcare Watchlist',
     companyIds: companies
-      .filter(c => (c.sector === 'Healthcare - Services' || c.sector === 'Healthcare - Pharma/Medtech') && !c.pipelineStatus)
+      .filter(c => (c.sector === 'Healthcare - Healthcare Services' || c.sector === 'Healthcare - Pharma & Biotech') && !c.pipelineStatus)
       .slice(0, 10)
       .map(c => c.id),
     createdAt:  '2024-03-10',
@@ -1075,9 +1219,9 @@ export const watchlists: Watchlist[] = [
   },
   {
     id:         'wl3',
-    name:       'Business Services — Revisit 2025',
+    name:       'Business Services - Revisit 2025',
     companyIds: companies
-      .filter(c => c.sector === 'Business Services' && !c.pipelineStatus)
+      .filter(c => c.sector === 'Business Services - Professional Services' && !c.pipelineStatus)
       .slice(0, 15)
       .map(c => c.id),
     createdAt:  '2024-09-01',
@@ -1091,16 +1235,16 @@ export const watchlists: Watchlist[] = [
 export const savedSearches: SavedSearch[] = [
   {
     id:        'ss1',
-    name:      'UK SaaS £5M–£50M Revenue, Founder-led',
+    name:      'UK SaaS £5M-£50M Revenue, Founder-led',
     filters: {
-      sector:     ['Technology - Software/SaaS'],
+      sector:     ['Technology - Software'],
       ownership:  ['Founder-led'],
       revenueMin: 5000,
       revenueMax: 50000,
       region:     [],
     },
     matchCount: companies.filter(
-      c => c.sector === 'Technology - Software/SaaS'
+      c => c.sector === 'Technology - Software'
         && c.ownership === 'Founder-led'
         && c.financials[0].revenue >= 5000
         && c.financials[0].revenue <= 50000,
@@ -1112,12 +1256,12 @@ export const savedSearches: SavedSearch[] = [
     id:        'ss2',
     name:      'Northern England Industrials, EBITDA >£2M',
     filters: {
-      sector:   ['Industrials'],
+      sector:   ['Industrial - Engineering & Manufacturing'],
       region:   ['Yorkshire','North West','North East'],
       ebitdaMin: 2000,
     },
     matchCount: companies.filter(
-      c => c.sector === 'Industrials'
+      c => c.sector === 'Industrial - Engineering & Manufacturing'
         && (['Yorkshire','North West','North East'] as UKRegion[]).includes(c.region)
         && c.financials[0].ebitda >= 2000,
     ).length,

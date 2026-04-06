@@ -13,7 +13,7 @@ import { useToast, ToastContainer } from '../components/Toast';
 // Sparkline helper (inline SVG, 60×24, no axes)
 // ─────────────────────────────────────────────────────────────────────────────
 function Sparkline({ values, positive = true }: { values: number[]; positive?: boolean }) {
-  if (!values || values.length < 2) return <span className="text-slate-300 text-xs">—</span>;
+  if (!values || values.length < 2) return <span className="text-slate-300 text-xs">-</span>;
   const min = Math.min(...values);
   const max = Math.max(...values);
   const range = max - min || 1;
@@ -127,46 +127,46 @@ const universalMetrics: MetricDef[] = [
     key: 'yearFounded', label: 'Year founded',
     getValue: c => c.yearFounded,
     getHistory: c => Array(5).fill(c.yearFounded),
-    format: v => v !== undefined ? String(v) : '—',
+    format: v => v !== undefined ? String(v) : '-',
     lowerIsBetter: false,
   },
   {
     key: 'location', label: 'Location',
     getValue: () => undefined,
     getHistory: () => [],
-    format: () => '—',
+    format: () => '-',
   },
   {
     key: 'ownership', label: 'Ownership',
     getValue: () => undefined,
     getHistory: () => [],
-    format: () => '—',
+    format: () => '-',
   },
 ];
 
 type SectorMetricDef = MetricDef & { sectors: Sector[] };
 
 const sectorMetrics: SectorMetricDef[] = [
-  { key: 'arr',    label: 'ARR',        sectors: ['Technology - Software/SaaS'], getValue: c => c.sectorKPIs.arr,    getHistory: c => (c.sectorKPIHistory || []).map(h => h.arr    || 0), format: v => formatCurrency(v) },
-  { key: 'arrGrowth', label: 'ARR Growth', sectors: ['Technology - Software/SaaS'], getValue: c => c.sectorKPIs.arrGrowth, getHistory: c => (c.sectorKPIHistory || []).map(h => h.arrGrowth || 0), format: v => formatPct(v) },
-  { key: 'ndr',    label: 'NDR',        sectors: ['Technology - Software/SaaS'], getValue: c => c.sectorKPIs.ndr,    getHistory: c => (c.sectorKPIHistory || []).map(h => h.ndr    || 0), format: v => formatPct(v) },
-  { key: 'gdr',    label: 'GDR',        sectors: ['Technology - Software/SaaS'], getValue: c => c.sectorKPIs.gdr,    getHistory: c => (c.sectorKPIHistory || []).map(h => h.gdr    || 0), format: v => formatPct(v) },
-  { key: 'ruleOf40', label: 'Rule of 40', sectors: ['Technology - Software/SaaS'], getValue: c => c.sectorKPIs.ruleOf40, getHistory: c => (c.sectorKPIHistory || []).map(h => h.ruleOf40 || 0), format: v => formatPct(v) },
-  { key: 'churn', label: 'Monthly Churn', sectors: ['Technology - Software/SaaS'], getValue: c => c.sectorKPIs.churn, getHistory: c => (c.sectorKPIHistory || []).map(h => h.churn || 0), format: v => formatPct(v), lowerIsBetter: true },
-  { key: 'ltvCac', label: 'LTV:CAC',    sectors: ['Technology - Software/SaaS'], getValue: c => c.sectorKPIs.ltvCac, getHistory: c => (c.sectorKPIHistory || []).map(h => h.ltvCac || 0), format: v => v !== undefined ? `${v.toFixed(1)}x` : '—' },
-  { key: 'nim',    label: 'NIM',        sectors: ['Financial Services - Banking'], getValue: c => c.sectorKPIs.nim, getHistory: c => (c.sectorKPIHistory || []).map(h => h.nim || 0), format: v => formatPct(v) },
-  { key: 'costToIncome', label: 'Cost-to-income', sectors: ['Financial Services - Banking'], getValue: c => c.sectorKPIs.costToIncome, getHistory: c => (c.sectorKPIHistory || []).map(h => h.costToIncome || 0), format: v => formatPct(v), lowerIsBetter: true },
-  { key: 'nplRatio', label: 'NPL Ratio', sectors: ['Financial Services - Banking'], getValue: c => c.sectorKPIs.nplRatio, getHistory: c => (c.sectorKPIHistory || []).map(h => h.nplRatio || 0), format: v => formatPct(v), lowerIsBetter: true },
-  { key: 'roe',    label: 'ROE',        sectors: ['Financial Services - Banking'], getValue: c => c.sectorKPIs.roe, getHistory: c => (c.sectorKPIHistory || []).map(h => h.roe || 0), format: v => formatPct(v) },
-  { key: 'aum',    label: 'AUM',        sectors: ['Financial Services - Wealth/AM'], getValue: c => c.sectorKPIs.aum, getHistory: c => (c.sectorKPIHistory || []).map(h => h.aum || 0), format: v => formatCurrency(v) },
-  { key: 'aumGrowth', label: 'AUM Growth', sectors: ['Financial Services - Wealth/AM'], getValue: c => c.sectorKPIs.aumGrowth, getHistory: c => (c.sectorKPIHistory || []).map(h => h.aumGrowth || 0), format: v => formatPct(v) },
-  { key: 'combinedRatio', label: 'Combined Ratio', sectors: ['Financial Services - Insurance'], getValue: c => c.sectorKPIs.combinedRatio, getHistory: c => (c.sectorKPIHistory || []).map(h => h.combinedRatio || 0), format: v => formatPct(v), lowerIsBetter: true },
-  { key: 'occupancy', label: 'Occupancy', sectors: ['Healthcare - Services'], getValue: c => c.sectorKPIs.occupancy, getHistory: c => (c.sectorKPIHistory || []).map(h => h.occupancy || 0), format: v => formatPct(v) },
-  { key: 'nhsMix', label: 'NHS Mix',    sectors: ['Healthcare - Services'], getValue: c => c.sectorKPIs.nhsMix, getHistory: c => (c.sectorKPIHistory || []).map(h => h.nhsMix || 0), format: v => formatPct(v) },
-  { key: 'clientRetention', label: 'Client retention', sectors: ['Business Services'], getValue: c => c.sectorKPIs.clientRetention, getHistory: c => (c.sectorKPIHistory || []).map(h => h.clientRetention || 0), format: v => formatPct(v) },
-  { key: 'orderBook', label: 'Order book', sectors: ['Industrials'], getValue: c => c.sectorKPIs.orderBook, getHistory: c => (c.sectorKPIHistory || []).map(h => h.orderBook || 0), format: v => formatCurrency(v) },
-  { key: 'lflGrowth', label: 'LFL Growth', sectors: ['Consumer - Retail'], getValue: c => c.sectorKPIs.lflGrowth, getHistory: c => (c.sectorKPIHistory || []).map(h => h.lflGrowth || 0), format: v => formatPct(v) },
-  { key: 'enrolmentGrowth', label: 'Enrolment growth', sectors: ['Education'], getValue: c => c.sectorKPIs.enrolmentGrowth, getHistory: c => (c.sectorKPIHistory || []).map(h => h.enrolmentGrowth || 0), format: v => formatPct(v) },
+  { key: 'arr',    label: 'ARR',        sectors: ['Technology - Software'], getValue: c => c.sectorKPIs.arr,    getHistory: c => (c.sectorKPIHistory || []).map(h => h.arr    || 0), format: v => formatCurrency(v) },
+  { key: 'arrGrowth', label: 'ARR Growth', sectors: ['Technology - Software'], getValue: c => c.sectorKPIs.arrGrowth, getHistory: c => (c.sectorKPIHistory || []).map(h => h.arrGrowth || 0), format: v => formatPct(v) },
+  { key: 'ndr',    label: 'NDR',        sectors: ['Technology - Software'], getValue: c => c.sectorKPIs.ndr,    getHistory: c => (c.sectorKPIHistory || []).map(h => h.ndr    || 0), format: v => formatPct(v) },
+  { key: 'gdr',    label: 'GDR',        sectors: ['Technology - Software'], getValue: c => c.sectorKPIs.gdr,    getHistory: c => (c.sectorKPIHistory || []).map(h => h.gdr    || 0), format: v => formatPct(v) },
+  { key: 'ruleOf40', label: 'Rule of 40', sectors: ['Technology - Software'], getValue: c => c.sectorKPIs.ruleOf40, getHistory: c => (c.sectorKPIHistory || []).map(h => h.ruleOf40 || 0), format: v => formatPct(v) },
+  { key: 'churn', label: 'Monthly Churn', sectors: ['Technology - Software'], getValue: c => c.sectorKPIs.churn, getHistory: c => (c.sectorKPIHistory || []).map(h => h.churn || 0), format: v => formatPct(v), lowerIsBetter: true },
+  { key: 'ltvCac', label: 'LTV:CAC',    sectors: ['Technology - Software'], getValue: c => c.sectorKPIs.ltvCac, getHistory: c => (c.sectorKPIHistory || []).map(h => h.ltvCac || 0), format: v => v !== undefined ? `${v.toFixed(1)}x` : '-' },
+  { key: 'nim',    label: 'NIM',        sectors: ['Financials - Banking & Lending'], getValue: c => c.sectorKPIs.nim, getHistory: c => (c.sectorKPIHistory || []).map(h => h.nim || 0), format: v => formatPct(v) },
+  { key: 'costToIncome', label: 'Cost-to-income', sectors: ['Financials - Banking & Lending'], getValue: c => c.sectorKPIs.costToIncome, getHistory: c => (c.sectorKPIHistory || []).map(h => h.costToIncome || 0), format: v => formatPct(v), lowerIsBetter: true },
+  { key: 'nplRatio', label: 'NPL Ratio', sectors: ['Financials - Banking & Lending'], getValue: c => c.sectorKPIs.nplRatio, getHistory: c => (c.sectorKPIHistory || []).map(h => h.nplRatio || 0), format: v => formatPct(v), lowerIsBetter: true },
+  { key: 'roe',    label: 'ROE',        sectors: ['Financials - Banking & Lending'], getValue: c => c.sectorKPIs.roe, getHistory: c => (c.sectorKPIHistory || []).map(h => h.roe || 0), format: v => formatPct(v) },
+  { key: 'aum',    label: 'AUM',        sectors: ['Financials - Asset Management'], getValue: c => c.sectorKPIs.aum, getHistory: c => (c.sectorKPIHistory || []).map(h => h.aum || 0), format: v => formatCurrency(v) },
+  { key: 'aumGrowth', label: 'AUM Growth', sectors: ['Financials - Asset Management'], getValue: c => c.sectorKPIs.aumGrowth, getHistory: c => (c.sectorKPIHistory || []).map(h => h.aumGrowth || 0), format: v => formatPct(v) },
+  { key: 'combinedRatio', label: 'Combined Ratio', sectors: ['Financials - Insurance & Pensions'], getValue: c => c.sectorKPIs.combinedRatio, getHistory: c => (c.sectorKPIHistory || []).map(h => h.combinedRatio || 0), format: v => formatPct(v), lowerIsBetter: true },
+  { key: 'occupancy', label: 'Occupancy', sectors: ['Healthcare - Healthcare Services'], getValue: c => c.sectorKPIs.occupancy, getHistory: c => (c.sectorKPIHistory || []).map(h => h.occupancy || 0), format: v => formatPct(v) },
+  { key: 'nhsMix', label: 'NHS Mix',    sectors: ['Healthcare - Healthcare Services'], getValue: c => c.sectorKPIs.nhsMix, getHistory: c => (c.sectorKPIHistory || []).map(h => h.nhsMix || 0), format: v => formatPct(v) },
+  { key: 'clientRetention', label: 'Client retention', sectors: ['Business Services - Professional Services'], getValue: c => c.sectorKPIs.clientRetention, getHistory: c => (c.sectorKPIHistory || []).map(h => h.clientRetention || 0), format: v => formatPct(v) },
+  { key: 'orderBook', label: 'Order book', sectors: ['Industrial - Engineering & Manufacturing'], getValue: c => c.sectorKPIs.orderBook, getHistory: c => (c.sectorKPIHistory || []).map(h => h.orderBook || 0), format: v => formatCurrency(v) },
+  { key: 'lflGrowth', label: 'LFL Growth', sectors: ['Consumer - Retail & E-commerce'], getValue: c => c.sectorKPIs.lflGrowth, getHistory: c => (c.sectorKPIHistory || []).map(h => h.lflGrowth || 0), format: v => formatPct(v) },
+  { key: 'enrolmentGrowth', label: 'Enrolment growth', sectors: ['Consumer - Education'], getValue: c => c.sectorKPIs.enrolmentGrowth, getHistory: c => (c.sectorKPIHistory || []).map(h => h.enrolmentGrowth || 0), format: v => formatPct(v) },
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -223,7 +223,7 @@ function CompanySearch({
 
   return (
     <div className="relative">
-      <div className="flex items-center gap-2 border border-slate-300 rounded-lg px-3 py-2 bg-white focus-within:ring-2 focus-within:ring-indigo-500 focus-within:border-indigo-500">
+      <div className="flex items-center gap-2 border border-slate-300 rounded-lg px-3 py-2 bg-white focus-within:ring-2 focus-within:ring-gray-900 focus-within:border-gray-900">
         <Search size={15} className="text-slate-400" />
         <input
           type="text"
@@ -263,8 +263,8 @@ function EmptyState({ onAdd }: { onAdd: (c: Company) => void }) {
   return (
     <div className="flex flex-col items-center justify-center min-h-[60vh] gap-8 px-4">
       <div className="flex flex-col items-center gap-3 text-center">
-        <div className="p-4 bg-indigo-50 rounded-2xl">
-          <Columns2 size={40} className="text-indigo-500" />
+        <div className="p-4 bg-gray-100 rounded-2xl">
+          <Columns2 size={40} className="text-gray-700" />
         </div>
         <h2 className="text-xl font-semibold text-slate-800">Compare companies side by side</h2>
         <p className="text-slate-500 text-sm max-w-sm">Add up to 6 companies to compare their metrics</p>
@@ -288,7 +288,7 @@ function EmptyState({ onAdd }: { onAdd: (c: Company) => void }) {
                 </div>
                 <button
                   onClick={() => wlCompanies.slice(0, 6).forEach(c => onAdd(c))}
-                  className="text-xs font-medium text-indigo-600 hover:text-indigo-800 px-3 py-1.5 rounded-md hover:bg-indigo-50 transition-colors"
+                  className="text-xs font-medium text-gray-900 hover:text-black px-3 py-1.5 rounded-md hover:bg-gray-100 transition-colors"
                 >
                   Add all
                 </button>
@@ -466,7 +466,7 @@ export default function ComparePage() {
           </button>
           <button
             onClick={moveToPipeline}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-gray-900 rounded-lg hover:bg-black transition-colors"
           >
             <ArrowRight size={14} /> Move all to pipeline
           </button>
@@ -502,7 +502,7 @@ export default function ComparePage() {
                     <div className="flex-1 min-w-0">
                       <Link
                         to={`/companies/${c.id}`}
-                        className="text-sm font-semibold text-slate-900 hover:text-indigo-600 transition-colors block truncate"
+                        className="text-sm font-semibold text-slate-900 hover:text-gray-900 transition-colors block truncate"
                       >
                         {c.name}
                       </Link>
@@ -512,7 +512,7 @@ export default function ComparePage() {
                       <div className="flex items-center gap-1 mt-2">
                         <button
                           onClick={() => navigate(`/pipeline`)}
-                          className="text-xs text-indigo-600 hover:text-indigo-800 font-medium px-2 py-0.5 rounded border border-indigo-200 hover:bg-indigo-50 transition-colors"
+                          className="text-xs text-gray-900 hover:text-black font-medium px-2 py-0.5 rounded border border-gray-300 hover:bg-gray-100 transition-colors"
                         >
                           + Pipeline
                         </button>
@@ -533,7 +533,7 @@ export default function ComparePage() {
                 <th className="px-4 py-4" style={{ minWidth: 80 }}>
                   <button
                     onClick={() => setAddModalOpen(true)}
-                    className="flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-800 px-2 py-1 rounded-md hover:bg-indigo-50 transition-colors whitespace-nowrap"
+                    className="flex items-center gap-1 text-xs font-medium text-gray-900 hover:text-black px-2 py-1 rounded-md hover:bg-gray-100 transition-colors whitespace-nowrap"
                   >
                     <Plus size={14} /> Add
                   </button>
@@ -545,7 +545,7 @@ export default function ComparePage() {
             <MetricSection title="Universal Metrics" metrics={universalMetrics} />
             {visibleSectorMetrics.length > 0 && (
               <MetricSection
-                title={`Sector Metrics — ${sharedSector}`}
+                title={`Sector Metrics - ${sharedSector}`}
                 metrics={visibleSectorMetrics}
               />
             )}
@@ -572,14 +572,14 @@ export default function ComparePage() {
           onChange={e => setNewWlName(e.target.value)}
           onKeyDown={e => { if (e.key === 'Enter') saveAsWatchlist(); }}
           placeholder="e.g. Q2 SaaS Targets"
-          className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-gray-900"
           autoFocus
         />
         <div className="flex justify-end gap-2 mt-4">
           <button onClick={() => setSaveModalOpen(false)} className="px-4 py-2 text-sm text-slate-600 border border-slate-300 rounded-lg hover:bg-slate-50">
             Cancel
           </button>
-          <button onClick={saveAsWatchlist} className="px-4 py-2 text-sm text-white bg-indigo-600 rounded-lg hover:bg-indigo-700">
+          <button onClick={saveAsWatchlist} className="px-4 py-2 text-sm text-white bg-gray-900 rounded-lg hover:bg-black">
             Save
           </button>
         </div>

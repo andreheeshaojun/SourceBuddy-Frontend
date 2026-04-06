@@ -104,14 +104,14 @@ export default function TopBar() {
   // ── Render ──────────────────────────────────────────────────────────────────
 
   return (
-    <header className="fixed top-0 left-0 right-0 h-14 bg-white border-b border-slate-200 z-50 flex items-center px-4 gap-4">
+    <header className="fixed top-0 left-0 right-0 h-14 bg-white border-b border-[#e6ebf1] z-50 flex items-center px-4 gap-4">
       {/* Logo */}
       <button
         onClick={() => navigate('/')}
         className="flex items-center gap-1.5 shrink-0 w-16 justify-center"
         aria-label="Go to home"
       >
-        <span className="text-lg font-extrabold text-blue-600 tracking-tight leading-none">
+        <span className="text-base font-semibold text-[#0a2540] tracking-tight leading-none">
           SB
         </span>
       </button>
@@ -133,7 +133,7 @@ export default function TopBar() {
               if (results.length > 0) setSearchOpen(true)
             }}
             placeholder="Search companies..."
-            className="w-full pl-9 pr-4 py-2 text-sm bg-slate-100 border border-transparent focus:border-blue-400 focus:bg-white focus:outline-none rounded-lg text-slate-800 placeholder:text-slate-400 transition-colors duration-150"
+            className="w-full pl-9 pr-4 py-2 text-sm bg-slate-100 border border-transparent focus:border-gray-400 focus:bg-white focus:outline-none rounded-lg text-slate-800 placeholder:text-slate-400 transition-colors duration-150"
             aria-label="Search companies"
             aria-expanded={searchOpen}
             aria-controls="search-dropdown"
@@ -160,12 +160,12 @@ export default function TopBar() {
                     'w-full text-left px-4 py-3 flex items-start gap-3',
                     'transition-colors duration-100 group',
                     idx === activeIndex
-                      ? 'bg-blue-50'
+                      ? 'bg-gray-100'
                       : 'hover:bg-slate-50',
                   ].join(' ')}
                 >
                   {/* Company initial avatar */}
-                  <span className="w-7 h-7 rounded bg-blue-100 text-blue-700 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-7 h-7 rounded bg-gray-200 text-gray-700 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
                     {company.name.charAt(0)}
                   </span>
                   <div className="min-w-0">
@@ -177,7 +177,7 @@ export default function TopBar() {
                     </p>
                   </div>
                   {company.pipelineStatus && (
-                    <span className="ml-auto shrink-0 text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full font-medium self-center">
+                    <span className="ml-auto shrink-0 text-xs bg-gray-200 text-gray-700 px-2 py-0.5 rounded-full font-medium self-center">
                       {company.pipelineStatus}
                     </span>
                   )}
@@ -211,7 +211,7 @@ export default function TopBar() {
               <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
                 <span className="text-sm font-semibold text-slate-800">Notifications</span>
                 {unreadCount > 0 && (
-                  <span className="text-xs bg-red-100 text-red-600 px-2 py-0.5 rounded-full font-medium">
+                  <span className="text-xs bg-gray-200 text-gray-700 px-2 py-0.5 rounded-full font-medium">
                     {unreadCount} new
                   </span>
                 )}
@@ -222,12 +222,12 @@ export default function TopBar() {
                     key={n.id}
                     className={[
                       'px-4 py-3',
-                      n.read ? 'bg-white' : 'bg-blue-50',
+                      n.read ? 'bg-white' : 'bg-gray-100',
                     ].join(' ')}
                   >
                     <div className="flex items-start gap-2">
                       {!n.read && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5 shrink-0" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#635bff] mt-1.5 shrink-0" />
                       )}
                       <div>
                         <p className="text-sm font-medium text-slate-800">{n.title}</p>
@@ -243,7 +243,7 @@ export default function TopBar() {
 
         {/* User avatar + team */}
         <div className="flex items-center gap-2 pl-1">
-          <div className="w-8 h-8 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center shrink-0 select-none">
+          <div className="w-8 h-8 rounded-full bg-[#0a2540] text-white text-xs font-bold flex items-center justify-center shrink-0 select-none">
             AH
           </div>
           <div className="hidden sm:flex flex-col leading-tight">
